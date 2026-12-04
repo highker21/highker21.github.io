@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>病摘縮寫展開（Chrome 插件）</title>
+<style>
+  :root{ --accent:#19499D; --ink:#1b1f24; --line:#dde2ea; --soft:#f3f6fb; --bg:#eef2f8; --muted:#5d6675; --warn:#b4540a; --warnbg:#fff4e8; }
+  *{box-sizing:border-box;}
+  body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; color:var(--ink); background:var(--bg); margin:0; padding:0 16px 60px; line-height:1.75;}
+  .wrap{max-width:820px; margin:0 auto;}
+  h1{font-size:22px; margin:22px 0 4px;}
+  h2{font-size:17px; margin:0 0 8px;}
+  .sub{color:var(--muted); font-size:14px; margin-bottom:12px;}
+  .card{background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin:14px 0; overflow-wrap:anywhere;}
+  .dl{display:flex; flex-wrap:wrap; gap:10px;}
+  a.btn{display:inline-block; background:var(--accent); color:#fff; text-decoration:none; border-radius:8px; padding:10px 16px; font-weight:600;}
+  ol,ul{padding-left:22px; margin:6px 0;}
+  li{margin:3px 0;}
+  code{background:var(--soft); border:1px solid var(--line); border-radius:4px; padding:0 4px; font-size:13.5px;}
+  .warn{background:var(--warnbg); border-color:#f0c79c;}
+  .small{font-size:13px; color:var(--muted);}
+  footer{font-size:12px; color:var(--muted); margin-top:20px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>病摘縮寫展開（Chrome 插件）</h1>
+  <div class="sub">在院內病摘編輯頁偵測英文縮寫，右下角浮出「縮寫 N」按鈕；點開面板依段列出建議與前後文，<strong>你逐一勾選確認後</strong>才展開成全稱，寫入走追蹤修訂、可退回。只在病摘編輯頁作用、不連網、不碰帳密。</div>
+
+  <div class="card warn">
+    <h2>⚠️ v0.3.0 仍是試用版，請先這樣試一遍再日常用</h2>
+    <ul class="small">
+      <li><strong>v0.3.0（2026-12-02）</strong>：清單分段改用病摘頁上的<strong>欄位標題</strong>（主訴、現在病史、入院臆斷／入院診斷、出院診斷、住院診療經過、Subjective、Problem List…），依病摘由上而下排列；入院、出院、病程、週摘四種病摘都適用。勾選項旁的小字框、家族樹這類<strong>非編輯器欄位</strong>也會列出縮寫並可「跳到」，但不能自動展開（改了無法追蹤修訂），請手動修改；唯讀的過敏欄不掃。</li>
+      <li><strong>v0.2.0（2026-12-02）</strong>：①縮寫後面已經用括號寫出全稱的（例 <code>DM (diabetes mellitus)</code>）不再列出，之後同一個縮寫也不列；括號裡是數值或一般描述（<code>DM (HbA1c 7.2)</code>、<code>HTN (well controlled)</code>）照樣列。②清單每筆有「跳到」鈕（點前後文也可以），會捲到病摘裡那個字並用黃框標出約 2.5 秒——<strong>只是標示，不選取、不改字</strong>。</li>
+      <li>這支會把字寫進<strong>正式病摘</strong>。請<strong>先挑一筆不急的病摘</strong>試：看按鈕有沒有出現、展開後是不是以「追蹤修訂」呈現（刪 DM、加 diabetes mellitus (DM)）、能不能退回、存檔後對不對。</li>
+      <li>預設是<strong>先列建議、你逐一確認</strong>，不會自動改字；一字多義（BS＝呼吸音 or 血糖、CV、PE…）要<strong>先選意思</strong>才能勾。</li>
+      <li>以下幾點<strong>還沒在院內真機完整驗過</strong>，試用時請特別留意：①按鈕是否出現在編輯框內 ②追蹤修訂顯示與退回 ③存檔後內容 ④原本的片語熱鍵是否照常。</li>
+      <li>目前只支援岡山院區的病摘編輯頁，附院尚未支援。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>下載</h2>
+    <div class="dl">
+      <a class="btn" href="downloads/kmu-note-abbrev-v0.3.0.zip" download>插件 v0.3.0（zip）</a>
+    </div>
+    <p class="small">只在院內病摘編輯頁（含 CKEditor 的頁面）作用。不需任何權限、不連網、不處理帳號密碼；偵測與展開都在你的瀏覽器本機完成。</p>
+  </div>
+
+  <div class="card">
+    <h2>安裝（第一次）</h2>
+    <ol>
+      <li>下載 zip，解壓縮到一個固定資料夾（別刪）。</li>
+      <li>Chrome 網址列輸入 <code>chrome://extensions</code>，右上角打開「開發人員模式」。</li>
+      <li>按「載入未封裝項目」，選剛才解壓的資料夾。</li>
+      <li>到病摘編輯頁，重新整理一次。右下角若出現「縮寫 N」按鈕即生效（頁面沒縮寫就不會出現）。</li>
+    </ol>
+    <p class="small">更新版本：下載新 zip 覆蓋原資料夾，回 <code>chrome://extensions</code> 按這個插件的「↻ 重新整理」。</p>
+  </div>
+
+  <div class="card">
+    <h2>怎麼用</h2>
+    <ul>
+      <li>在病摘編輯頁打完字，點右下角「<strong>縮寫 N</strong>」。面板依病摘上的欄位標題（主訴、入院診斷、出院診斷…）由上而下列出偵測到的縮寫＋前後文。</li>
+      <li>單義的預設勾好；<strong>一字多義</strong>的先在下拉選對意思才會讓你勾。</li>
+      <li>按「<strong>展開勾選的</strong>」：選中的縮寫就地換成全稱，並以<strong>追蹤修訂</strong>記下（可在編輯器退回）。</li>
+      <li>展開格式可切「全稱 (縮寫)」或「只換成全稱」；每個縮寫只列第一次出現，已定義過的（含後面已有括號全稱的）之後不再列。</li>
+      <li>要人工核對時，按清單那筆的「<strong>跳到</strong>」（或點前後文），會捲到病摘裡那個字並短暫標黃框。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>隱私與安全</h2>
+    <ul class="small">
+      <li>只在院內病摘編輯頁執行；偵測與展開全在你的瀏覽器本機，<strong>不連任何院外伺服器</strong>。</li>
+      <li>不需任何權限、不碰帳號密碼；沿用你已登入的院內連線。</li>
+      <li>只動你勾選確認的縮寫，寫入走編輯器的追蹤修訂、可退回；不自動改字、不送出。</li>
+    </ul>
+  </div>
+
+  <footer>工具版本：2026-12-04</footer>
+</div>
+</body>
+</html>
