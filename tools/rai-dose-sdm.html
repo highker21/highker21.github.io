@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>放射碘劑量 100 或 150 毫居里：共享決策工具</title>
+<style>
+:root{--ink:#1d2433;--sub:#5b6474;--line:#d9dee7;--bg:#f6f7f9;--card:#fff;--a:#2f6f9f;--a2:#b4561f;--ok:#2e7d4f;--warn:#a15c00;--note:#eef3f8}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:16px}
+header{background:#fff;border-bottom:1px solid var(--line);padding:16px 20px}
+header h1{margin:0;font-size:1.3rem}
+header p{margin:4px 0 0;color:var(--sub);font-size:.9rem}
+nav.tabs{display:flex;gap:8px;padding:12px 20px 0;max-width:980px;margin:0 auto}
+nav.tabs button{border:1px solid var(--line);background:#fff;padding:8px 14px;border-radius:8px 8px 0 0;font-size:1rem;cursor:pointer;color:var(--sub)}
+nav.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);font-weight:600;border-bottom-color:var(--card)}
+main{max-width:980px;margin:0 auto;padding:0 20px 40px}
+section.panel{background:var(--card);border:1px solid var(--line);border-radius:0 10px 10px 10px;padding:18px 20px}
+section.panel[hidden]{display:none}
+h2{font-size:1.15rem;margin:18px 0 8px}
+h2:first-child{margin-top:0}
+h3{font-size:1rem;margin:14px 0 6px}
+fieldset{border:1px solid var(--line);border-radius:8px;margin:10px 0;padding:10px 14px}
+legend{font-weight:600;padding:0 6px}
+label.opt{display:flex;gap:8px;align-items:flex-start;padding:4px 0;cursor:pointer}
+label.opt input{margin-top:5px}
+.tag{display:inline-block;font-size:.75rem;padding:0 6px;border-radius:4px;margin-left:6px;white-space:nowrap}
+.t150{background:#fbe9dd;color:var(--a2)}.t100{background:#e1edf6;color:var(--a)}.tx{background:#f1f1f1;color:#555}
+.result{background:var(--note);border-left:4px solid var(--a);padding:12px 14px;border-radius:6px;margin:12px 0}
+.result.warn{border-left-color:var(--warn);background:#fff6e8}
+.result ul{margin:6px 0;padding-left:1.2em}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:8px;vertical-align:top;text-align:left}
+th{background:#f2f4f7}
+td.c100{background:#f4f8fb}td.c150{background:#fcf6f1}
+.small{font-size:.85rem;color:var(--sub)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.card.c100{border-top:5px solid var(--a)}.card.c150{border-top:5px solid var(--a2)}
+.card h3{margin-top:0}
+.q{margin:12px 0}
+.q .scale{display:flex;justify-content:space-between;gap:4px}
+.q .scale label{flex:1;min-width:0;border:1px solid var(--line);border-radius:6px;padding:6px;text-align:center;cursor:pointer;font-size:.9rem}
+.q .scale input{display:block;margin:0 auto 4px}
+button.act{background:var(--a);color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:1rem;cursor:pointer;margin:6px 6px 6px 0}
+button.act.sec{background:#fff;color:var(--a);border:1px solid var(--a)}
+input[type=text]{font-size:1rem;padding:6px 8px;border:1px solid var(--line);border-radius:6px;width:100%;max-width:320px}
+ol.refs{font-size:.85rem;color:var(--sub);padding-left:1.4em}
+footer{max-width:980px;margin:0 auto;padding:0 20px 30px;color:var(--sub);font-size:.8rem}
+#printArea{display:none}
+@media (max-width:640px){.cards{grid-template-columns:1fr}nav.tabs{padding:10px 12px 0}main{padding:0 12px 30px}section.panel{padding:14px}th,td{padding:6px;font-size:.88rem}}
+@media print{
+  body{background:#fff;font-size:12pt}
+  header,nav.tabs,main,footer{display:none!important}
+  #printArea{display:block;padding:0 6mm}
+  #printArea h1{font-size:15pt;margin:0 0 4px}
+  #printArea table{font-size:10.5pt}
+  .card{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>放射碘劑量 100 或 150 毫居里：共享決策工具</h1>
+  <p>給已決定要做放射碘、劑量在 100～150 毫居里（3.7～5.55 GBq）之間猶豫時使用。依據 2025 ATA 分化型甲狀腺癌指引。本頁不收集、不上傳任何資料。</p>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" id="tabDr" aria-selected="true" aria-controls="pDr">醫師：適應症與證據</button>
+  <button role="tab" id="tabPt" aria-selected="false" aria-controls="pPt">病人：選項說明與在意的事</button>
+</nav>
+
+<main>
+<!-- ========== 醫師頁 ========== -->
+<section class="panel" id="pDr" role="tabpanel" aria-labelledby="tabDr">
+  <h2>1. 這位病人適用 100～150 的區間嗎</h2>
+  <fieldset>
+    <legend>ATA 2025 復發風險（Recommendation 28、Fig. 2）</legend>
+    <label class="opt"><input type="radio" name="risk" value="low"> Low（復發風險 &lt;10%）</label>
+    <label class="opt"><input type="radio" name="risk" value="li"> Low-intermediate（10–15%）</label>
+    <label class="opt"><input type="radio" name="risk" value="ih"> Intermediate-high（16–30%）</label>
+    <label class="opt"><input type="radio" name="risk" value="high" checked> High（&gt;30%）</label>
+    <label class="opt"><input type="radio" name="risk" value="m1"> 已知遠端轉移</label>
+  </fieldset>
+  <fieldset>
+    <legend>治療目的</legend>
+    <label class="opt"><input type="radio" name="goal" value="ablation"> 殘餘組織消融（remnant ablation）</label>
+    <label class="opt"><input type="radio" name="goal" value="adjuvant" checked> 輔助治療：懷疑有顯微殘存（adjuvant）</label>
+    <label class="opt"><input type="radio" name="goal" value="known"> 治療已知病灶（known disease）</label>
+  </fieldset>
+  <div id="rangeOut" class="result"></div>
+
+  <h2>2. 會影響劑量的因素</h2>
+  <p class="small">勾選適用的項目。標籤只表示「指引或研究提到的方向」，不是加權計分；同時出現兩個方向時，正是需要和病人討論的地方。</p>
+  <fieldset id="factors">
+    <legend>腫瘤與病情</legend>
+    <label class="opt"><input type="checkbox" value="gross"> 肉眼可見甲狀腺外侵犯（T3b／T4）、R1 切緣或懷疑顯微殘存<span class="tag t150">指引：輔助治療最多到 150</span></label>
+    <label class="opt"><input type="checkbox" value="nodes"> 淋巴結轉移量大（≥3 cm、多顆、結外侵犯）<span class="tag t150">高風險因子</span></label>
+    <label class="opt"><input type="checkbox" value="hist"> 侵襲性組織亞型（tall cell、hobnail、columnar、diffuse sclerosing 等）<span class="tag t150">高風險因子</span></label>
+    <label class="opt"><input type="checkbox" value="tg"> 術後刺激性 Tg 明顯偏高，但影像未見病灶<span class="tag tx">需另議：先排除遠端轉移</span></label>
+    <label class="opt"><input type="checkbox" value="mol"> BRAF V600E 合併 TERT 或 TP53 突變<span class="tag tx">碘攝取較差，加劑量不一定有用</span></label>
+  </fieldset>
+  <fieldset>
+    <legend>病人狀況</legend>
+    <label class="opt"><input type="checkbox" value="old"> 年齡 &gt;70 歲<span class="tag t100">指引：避免經驗劑量 &gt;150，考慮劑量測定</span></label>
+    <label class="opt"><input type="checkbox" value="renal"> 腎功能不全<span class="tag t100">指引：避免經驗劑量 &gt;150，考慮劑量測定</span></label>
+    <label class="opt"><input type="checkbox" value="young"> 年輕（&lt;45 歲）<span class="tag tx">需另議（推論）：第二癌與累積劑量相關；年齡資料比的是做與不做</span></label>
+    <label class="opt"><input type="checkbox" value="saliva"> 已有口乾、唾液腺疾病或特別在意唾液腺副作用<span class="tag t100">唾液腺腫脹有劑量反應關係</span></label>
+    <label class="opt"><input type="checkbox" value="preg"> 一年內有懷孕或生育計畫<span class="tag tx">兩種劑量都要等：女性 ≥6 個月、男性 ≥120 天</span></label>
+    <label class="opt"><input type="checkbox" value="marrow"> 血球偏低或預期會再接受多次放射碘<span class="tag t100">累積劑量考量</span></label>
+  </fieldset>
+  <div id="factorOut" class="result"></div>
+
+  <h2>3. 100 與 150 的證據比較</h2>
+  <table>
+    <thead><tr><th style="width:22%">項目</th><th class="c100">100 毫居里（3.7 GBq）</th><th class="c150">150 毫居里（5.55 GBq）</th></tr></thead>
+    <tbody>
+      <tr><th>指引位置</th><td class="c100">Intermediate 的上限；High 的下限（Table 10）</td><td class="c150">High 的上限；懷疑顯微殘存的輔助治療「最多到 150」（Rec 32 正文）</td></tr>
+      <tr><th>直接比較 100 對 150 的隨機試驗</th><td colspan="2">ATA 2025 沒有引用任何一篇。High-risk 的 100–150 區間來自 Martinique 共識與觀察性資料，指引說最後劑量由多專科團隊決定。</td></tr>
+      <tr><th>低劑量對高劑量的隨機試驗</th><td colspan="2">HiLo（438 人，中位追蹤 6.5 年）：30 對 100 毫居里的 7 年累積復發 5.9% 對 7.3%（HR 1.10，CI 0.47–2.59）。ESTIMABL1 5 年結果相似。⚠ 兩者收的是低風險為主的病人，不能直接外推到 High-risk 的 100 對 150。</td></tr>
+      <tr><th>唾液腺</th><td colspan="2">Grewal 等（262 人，中位 141 毫居里）：第一年急性唾液腺副作用 39%，多數恢復，7 年後持續者 &lt;5%。唾液腺腫脹與劑量有關（p=0.001）；口乾、味覺改變、疼痛則未見劑量關係。30 毫居里約 14% 有症狀，≥75 毫居里約 40%。</td></tr>
+      <tr><th>第二原發癌</th><td colspan="2">風險隨累積劑量增加，但絕對值小。Rubino 2003：每多 1 GBq，每 10 萬人年多約 14.4 例實體癌、0.8 例白血病。<br>以 150 比 100 多出 1.85 GBq 換算：每 1000 人追蹤 10 年，約多 2.7 例實體癌、0.15 例白血病（粗估，線性外推）。<br>Teng、Seo 等報告 &gt;150 毫居里時白血病風險上升。<span class="small">註：ATA 2025 正文把分母寫成「10,000 人年」，原始論文方法段是 10 萬人年，本表依原始論文。</span></td></tr>
+      <tr><th>骨髓</th><td colspan="2">骨髓劑量 &lt;200 cGy 時，血球只有輕微、暫時變化。指引沒有給 100 或 150 毫居里超過這個門檻的比例（只有 200 毫居里在 &lt;70 歲超過 8–15%、≥70 歲 22–38%）。腎功能差會讓體內停留時間變長；&gt;70 歲或腎衰竭時，Rec 55A 建議 &gt;150 先做劑量測定。</td></tr>
+      <tr><th>生育</th><td colspan="2">單次治療不會造成女性不孕；男性累積 &gt;400 毫居里才需討論精子保存。兩種劑量的等待期相同。</td></tr>
+    </tbody>
+  </table>
+  <p class="small">以上數字逐條出自 ATA 2025 正文（Rec 32、39–43、55、Table 10）與其引用的原始研究；Rubino 的單位依原始論文更正。</p>
+</section>
+
+<!-- ========== 病人頁 ========== -->
+<section class="panel" id="pPt" role="tabpanel" aria-labelledby="tabPt" hidden>
+  <div id="ptWarn" class="result warn" hidden></div>
+  <h2>為什麼要討論劑量</h2>
+  <p id="ptIntro">醫師已經建議您手術後做放射碘治療。國際指引對您這種情況建議的劑量是 100 到 150 毫居里之間，兩種都在建議範圍內。目前沒有研究直接比較這兩種劑量哪一種比較好，所以醫師想聽聽您在意什麼，一起決定。</p>
+
+  <h2>兩種選擇</h2>
+  <div class="cards">
+    <div class="card c100">
+      <h3>100 毫居里</h3>
+      <ul>
+        <li>兩種常用劑量中較低的一種。</li>
+        <li>身體接受的輻射較少，唾液腺腫痛的機會可能稍低。</li>
+        <li>長期多一種癌症的機會比 150 低一點（兩者本來就都很低）。</li>
+        <li>如果之後追蹤發現還有殘留，可能需要再補一次治療。</li>
+      </ul>
+    </div>
+    <div class="card c150">
+      <h3>150 毫居里</h3>
+      <ul>
+        <li>兩種常用劑量中較高的一種，常用在醫師懷疑還有很小的殘留時。</li>
+        <li>希望一次把殘留清乾淨，但目前沒有研究證明比 100 更能減少復發。</li>
+        <li>唾液腺腫痛的機會可能稍高。</li>
+        <li>長期多一種癌症的機會稍高：每 1000 人追蹤 10 年，約多 2～3 人（粗估）。</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>兩種劑量一樣的地方</h3>
+  <ul>
+    <li>治療前的準備（停甲狀腺素或打促甲狀腺素針、低碘飲食）相同。</li>
+    <li>都需要住隔離病房，天數依醫院測到的輻射量決定。</li>
+    <li>女性治療後至少 6 個月不要懷孕，男性至少 4 個月（120 天）後再準備生育。哺乳中不能做，要停餵至少 3 個月。</li>
+    <li>治療後幾週可能口乾、唾液腺腫痛；多數人會慢慢恢復。治療後多喝水、勤上廁所、避免便秘，可以減少身體其他地方接受的輻射。</li>
+  </ul>
+
+  <h2>您比較在意哪些事</h2>
+  <p class="small">沒有標準答案，依您的感覺選。</p>
+  <div id="vals"></div>
+  <div id="valOut" class="result" hidden></div>
+
+  <h2>討論結果</h2>
+  <fieldset>
+    <legend>今天的決定</legend>
+    <label class="opt"><input type="radio" name="choice" value="100"> 選 100 毫居里</label>
+    <label class="opt"><input type="radio" name="choice" value="150"> 選 150 毫居里</label>
+    <label class="opt"><input type="radio" name="choice" value="later"> 還想再想想，下次回診再決定</label>
+  </fieldset>
+  <p><label>想問醫師的問題或備註：<br><input type="text" id="memo" maxlength="120"></label></p>
+  <button class="act" id="btnPrint">列印給病人帶回家</button>
+  <button class="act sec" id="btnReset">清除重來</button>
+</section>
+</main>
+
+<div id="printArea"></div>
+
+<footer>
+  <ol class="refs">
+    <li>Ringel MD, Sosa JA, et al. 2025 American Thyroid Association Management Guidelines for Adult Patients with Differentiated Thyroid Cancer. Thyroid 2025;35(8):841–985.（Rec 32、39–43、55，Table 10）</li>
+    <li>Mallick U, et al. HiLo trial long-term results (low- vs high-activity RAI, 1.1 vs 3.7 GBq). 引自 ATA 2025 ref 771。</li>
+    <li>Schlumberger M, et al. ESTIMABL1／ESTIMABL2. 引自 ATA 2025 ref 764、770。</li>
+    <li>Grewal RK, et al. Salivary gland side effects after RAI. 引自 ATA 2025 ref 844。</li>
+    <li>Rubino C, et al. Second primary malignancies in thyroid cancer patients. Br J Cancer 2003;89:1638–44.</li>
+  </ol>
+  <p>本工具協助醫病討論，不取代醫師判斷。工具版本：2026-12-10</p>
+</footer>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+// 分頁
+function showTab(which) {
+  for (const [t, p] of [["tabDr", "pDr"], ["tabPt", "pPt"]]) {
+    const on = t === which;
+    $("#" + t).setAttribute("aria-selected", on);
+    $("#" + p).hidden = !on;
+  }
+}
+$("#tabDr").onclick = () => showTab("tabDr");
+$("#tabPt").onclick = () => showTab("tabPt");
+
+// 1. 適用區間（Table 10、Rec 32、Rec 55）
+const RANGE = {
+  low: { txt: "Low：不建議常規做（Rec 32A）；若做，30–50 毫居里。", fit: "no" },
+  li: { txt: "Low-intermediate：可考慮（Rec 32B），30–100 毫居里。100 是上限，150 超出建議。", fit: "no" },
+  ih: { txt: "Intermediate-high：可考慮（Rec 32B），30–100 毫居里。100 是上限，150 超出建議。", fit: "no" },
+  high: { txt: "High：建議做（Rec 32C），100–150 毫居里。兩種劑量都在建議範圍內。", fit: "yes" },
+  m1: { txt: "已知遠端轉移：100–200 毫居里，或考慮劑量測定（Table 10、Rec 55）。不在本工具的 100–150 討論範圍。", fit: "partial" },
+};
+const GOAL = {
+  ablation: "目的是殘餘組織消融時，指引用的是較低劑量；若只為消融，100 已在上限端。",
+  adjuvant: "目的是懷疑顯微殘存的輔助治療時，指引說「最多到 150」（無已知遠端轉移時）。",
+  known: "目的是治療已知病灶時，多屬已知轉移的範疇（100–200 或劑量測定）。",
+};
+function renderRange() {
+  const r = $('input[name=risk]:checked').value, g = $('input[name=goal]:checked').value;
+  const R = RANGE[r], box = $("#rangeOut");
+  box.className = "result" + (R.fit === "yes" ? "" : " warn");
+  box.innerHTML = `<strong>${R.fit === "yes" ? "適用" : R.fit === "partial" ? "部分適用" : "不適用"}</strong>：${R.txt}<br>${GOAL[g]}`;
+  // 病人頁跟著醫師頁的風險分層（A 審 r1 Major）：不是 High 時不能寫「兩種都在建議範圍內」
+  const warn = $("#ptWarn"), intro = $("#ptIntro");
+  if (R.fit === "yes") {
+    warn.hidden = true;
+    intro.textContent = "醫師已經建議您手術後做放射碘治療。國際指引對您這種情況建議的劑量是 100 到 150 毫居里之間，兩種都在建議範圍內。目前沒有研究直接比較這兩種劑量哪一種比較好，所以醫師想聽聽您在意什麼，一起決定。";
+  } else {
+    warn.hidden = false;
+    // A 審 r2：Low 另寫（Table 10：不建議常規做；若做 30–50），不能和 Low-int／Int-high 共用「上限 100」
+    warn.textContent = r === "m1"
+      ? "醫師注意：已知遠端轉移的劑量建議是 100–200 毫居里或劑量測定，本頁只比較 100 與 150，請口頭補充。"
+      : r === "low"
+      ? "醫師注意：ATA Low-risk 一般不建議常規做放射碘；若要做，指引建議 30–50 毫居里，100 和 150 都超出建議。本頁的比較只適用 ATA High-risk，請先回醫師頁確認。"
+      : "醫師注意：依目前選的風險分層，指引建議上限是 100 毫居里，150 超出建議範圍。本頁的比較只適用 ATA High-risk，請先回醫師頁確認。";
+    intro.textContent = r === "m1"
+      ? "醫師已經建議您手術後做放射碘治療。您的情況國際指引建議 100 毫居里以上，可能更高；下面先比較 100 和 150 這兩種常用劑量的差別。"
+      : r === "low"
+      ? "您的甲狀腺癌屬於復發風險低的一類。國際指引一般不建議這類病人常規做放射碘；如果醫師另有理由要做，建議用 30 到 50 毫居里的低劑量。下面 100 和 150 的比較不適用於您的情況，僅供了解。"
+      : "醫師已經建議您手術後做放射碘治療。依您的情況，國際指引建議的劑量最多到 100 毫居里；150 超出建議，只有在醫師另有理由時才會考慮。下面的比較供您了解差別。";
+  }
+}
+function fitLine() {
+  const r = $('input[name=risk]:checked').value;
+  const name = { low: "Low", li: "Low-intermediate", ih: "Intermediate-high", high: "High", m1: "已知遠端轉移" }[r];
+  return RANGE[r].fit === "yes"
+    ? `適用情境：ATA ${name}，指引建議 100–150 毫居里，兩種都在範圍內。`
+    : `⚠ 風險分層：${name}。${RANGE[r].txt}`;
+}
+
+// 2. 因素整理（只列方向，不計分）
+const F = {
+  gross: ["150", "肉眼侵犯、切緣陽性或懷疑顯微殘存：屬輔助治療情境，指引容許到 150。"],
+  nodes: ["150", "淋巴結轉移量大：高風險因子，偏向範圍上限。"],
+  hist: ["150", "侵襲性組織亞型：高風險因子，偏向範圍上限。"],
+  tg: ["x", "刺激性 Tg 偏高但影像陰性：先確認有無遠端轉移；若有，劑量區間改為 100–200 或劑量測定。"],
+  mol: ["x", "BRAF V600E 合併 TERT／TP53：指引說這類腫瘤與失去碘攝取（loss of 131I avidity）和預後差有關，因此發展的是再分化等其他策略，而不是單純加劑量。"],
+  old: ["100", ">70 歲：Rec 55A 指 >150 的經驗劑量應避免，要的話先做劑量測定；150 本身仍在上限內。"],
+  renal: ["100", "腎功能不全：碘排除變慢，骨髓劑量增加；Rec 55A 同上，可考慮劑量測定。"],
+  young: ["x", "年輕（推論）：第二原發癌風險與累積劑量相關（Rubino）；<45 歲白血病的標準化發生比較高（SIR 5.32 對 2.26），但這比的是做 RAI 與否的年齡差異，不是 100 對 150。"],
+  saliva: ["100", "唾液腺：腫脹與劑量有關；可先討論預防與處理方式。"],
+  preg: ["x", "生育計畫：兩種劑量的等待期相同，不影響選擇。"],
+  marrow: ["100", "血球偏低或預期多次治療：累積劑量越高，骨髓與第二癌風險越高。"],
+};
+function renderFactors() {
+  const on = $$("#pDr fieldset input[type=checkbox]:checked").map((x) => x.value);
+  const box = $("#factorOut");
+  if (!on.length) { box.className = "result"; box.innerHTML = "尚未勾選因素。"; return; }
+  const by = { "150": [], "100": [], x: [] };
+  for (const k of on) by[F[k][0]].push(F[k][1]);
+  const li = (a) => a.map((t) => `<li>${t}</li>`).join("");
+  let html = "";
+  if (by["150"].length) html += `<strong>偏向 150 的考量</strong><ul>${li(by["150"])}</ul>`;
+  if (by["100"].length) html += `<strong>偏向 100 的考量</strong><ul>${li(by["100"])}</ul>`;
+  if (by.x.length) html += `<strong>需另外判斷</strong><ul>${li(by.x)}</ul>`;
+  html += by["150"].length && by["100"].length
+    ? "兩個方向都有：這正是要用病人頁和病人一起討論的情況。"
+    : by["150"].length ? "腫瘤因素偏向上限，仍請和病人說明副作用差異。"
+    : by["100"].length ? "病人因素偏向下限；High-risk 下 100 仍在建議範圍內。" : "";
+  box.className = "result";
+  box.innerHTML = html;
+}
+
+// 病人在意的事
+const QS = [
+  ["recur", "降低以後再復發、再治療的機會", "不太在意", "非常在意"],
+  ["side", "減少口乾、唾液腺腫痛等副作用", "不太在意", "非常在意"],
+  ["late", "降低多年後多一種癌症的機會（機率很低）", "不太在意", "非常在意"],
+  ["once", "希望盡量一次做完，不想再補做", "不太在意", "非常在意"],
+];
+$("#vals").innerHTML = QS.map(([k, t, lo, hi]) => `
+  <div class="q"><div>${t}</div><div class="scale" role="radiogroup" aria-label="${t}">
+  ${[1, 2, 3, 4, 5].map((n) => `<label><input type="radio" name="v_${k}" value="${n}">${n === 1 ? lo : n === 5 ? hi : n}</label>`).join("")}
+  </div></div>`).join("");
+function valSummary() {
+  const v = Object.fromEntries(QS.map(([k]) => [k, +(($(`input[name=v_${k}]:checked`) || {}).value || 0)]));
+  if (Object.values(v).some((x) => !x)) return null;
+  const toward150 = v.recur + v.once, toward100 = v.side + v.late;
+  const lean = toward150 - toward100 >= 3 ? "您比較在意的，是 150 想達到的目標：一次處理乾淨。"
+    : toward100 - toward150 >= 3 ? "您比較在意的，是 100 想減少的事：副作用和長期風險。"
+    : "您對兩邊都在意，差距不大；可以請醫師依腫瘤情況給建議。";
+  return { v, lean };
+}
+function renderVals() {
+  const s = valSummary(), box = $("#valOut");
+  if (!s) { box.hidden = true; return; }
+  box.hidden = false;
+  box.textContent = s.lean + "（這只是幫您整理想法，不是決定。）";
+}
+
+// 列印
+function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function buildPrint() {
+  const s = valSummary();
+  const ch = ($('input[name=choice]:checked') || {}).value;
+  const chTxt = ch === "100" ? "選 100 毫居里" : ch === "150" ? "選 150 毫居里" : ch === "later" ? "下次回診再決定" : "（尚未勾選）";
+  const today = new Date().toLocaleDateString("zh-TW");
+  const valRows = s ? QS.map(([k, t]) => `<tr><td>${t}</td><td>${s.v[k]} / 5</td></tr>`).join("") : `<tr><td colspan="2">（未填）</td></tr>`;
+  $("#printArea").innerHTML = `
+    <h1>放射碘劑量討論紀錄</h1>
+    <p class="small">日期：${today}　依據：2025 ATA 分化型甲狀腺癌指引</p>
+    <p><strong>${esc(fitLine())}</strong></p>
+    <p>${esc($("#ptIntro").textContent)}</p>
+    <div class="cards">${$$(".card", $("#pPt")).map((c) => c.outerHTML).join("")}</div>
+    <h3>兩種劑量一樣的地方</h3>${($$("#pPt > ul")[0] || { outerHTML: "" }).outerHTML}
+    <h3>您在意的事</h3><table>${valRows}</table>
+    ${s ? `<p>${esc(s.lean)}</p>` : ""}
+    <h3>討論結果</h3><p>${chTxt}</p>
+    ${$("#memo").value.trim() ? `<p>備註：${esc($("#memo").value.trim())}</p>` : ""}
+    <p class="small">有問題請在回診時提出。本紀錄協助醫病討論，不取代醫師判斷。</p>`;
+}
+$("#btnPrint").onclick = () => { buildPrint(); window.print(); };
+$("#btnReset").onclick = () => { $$("#pPt input[type=radio]").forEach((x) => (x.checked = false)); $("#memo").value = ""; renderVals(); };
+
+document.addEventListener("change", () => { renderRange(); renderFactors(); renderVals(); });
+renderRange(); renderFactors();
+</script>
+</body>
+</html>
