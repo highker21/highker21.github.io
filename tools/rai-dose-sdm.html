@@ -73,6 +73,7 @@ footer{max-width:980px;margin:0 auto;padding:0 20px 30px;color:var(--sub);font-s
 <main>
 <!-- ========== 醫師頁 ========== -->
 <section class="panel" id="pDr" role="tabpanel" aria-labelledby="tabDr">
+  <div id="importNote" class="result warn" hidden></div>
   <h2>1. 這位病人適用 100～150 的區間嗎</h2>
   <fieldset>
     <legend>ATA 2025 復發風險（Recommendation 28、Fig. 2）</legend>
@@ -116,6 +117,7 @@ footer{max-width:980px;margin:0 auto;padding:0 20px 30px;color:var(--sub);font-s
     <thead><tr><th style="width:22%">項目</th><th class="c100">100 毫居里（3.7 GBq）</th><th class="c150">150 毫居里（5.55 GBq）</th></tr></thead>
     <tbody>
       <tr><th>指引位置</th><td class="c100">Intermediate 的上限；High 的下限（Table 10）</td><td class="c150">High 的上限；懷疑顯微殘存的輔助治療「最多到 150」（Rec 32 正文）</td></tr>
+      <tr><th>NCCN 2026（依治療目的）</th><td colspan="2">殘餘組織消融 30–50；輔助治療 75–150；治療已知病灶 100–200 毫居里。<span class="small">NCCN 2026 摘要整理，尚未逐條核對原文。<!-- 來源：TG1953 老闆提供 -->NCCN 依目的、ATA 依風險分層，兩者對中風險輔助治療的上限不同（NCCN 可到 150，ATA Table 10 為 100）；本工具的適用判斷依 2025 ATA Table 10。<!-- TG1952 --></span></td></tr>
       <tr><th>直接比較 100 對 150 的隨機試驗</th><td colspan="2">ATA 2025 沒有引用任何一篇。High-risk 的 100–150 區間來自 Martinique 共識與觀察性資料，指引說最後劑量由多專科團隊決定。</td></tr>
       <tr><th>低劑量對高劑量的隨機試驗</th><td colspan="2">HiLo（438 人，中位追蹤 6.5 年）：30 對 100 毫居里的 7 年累積復發 5.9% 對 7.3%（HR 1.10，CI 0.47–2.59）。ESTIMABL1 5 年結果相似。⚠ 兩者收的是低風險為主的病人，不能直接外推到 High-risk 的 100 對 150。</td></tr>
       <tr><th>唾液腺</th><td colspan="2">Grewal 等（262 人，中位 141 毫居里）：第一年急性唾液腺副作用 39%，多數恢復，7 年後持續者 &lt;5%。唾液腺腫脹與劑量有關（p=0.001）；口乾、味覺改變、疼痛則未見劑量關係。30 毫居里約 14% 有症狀，≥75 毫居里約 40%。</td></tr>
@@ -340,6 +342,27 @@ $("#btnPrint").onclick = () => { buildPrint(); window.print(); };
 $("#btnReset").onclick = () => { $$("#pPt input[type=radio]").forEach((x) => (x.checked = false)); $("#memo").value = ""; renderVals(); };
 
 document.addEventListener("change", () => { renderRange(); renderFactors(); renderVals(); });
+// 由「甲狀腺癌臨床計算機」帶入（TG1949）：只收網址 # 後的分類代碼（不送伺服器、不含姓名病歷號），白名單過濾
+// 格式：#ata=1&risk=low|li|ih|high|m1&f=gross,nodes,hist,mol,old,young&mol=tert
+const IMPORT_RISK = ["low", "li", "ih", "high", "m1"], IMPORT_F = ["gross", "nodes", "hist", "mol", "old", "young"];
+function applyImport(hash) {
+  const q = new URLSearchParams(String(hash || "").replace(/^#/, ""));
+  if (q.get("ata") !== "1") return false;
+  const risk = q.get("risk"), fs = (q.get("f") || "").split(",").filter((x) => IMPORT_F.includes(x));
+  if (!IMPORT_RISK.includes(risk)) return false;
+  $(`input[name=risk][value=${risk}]`).checked = true;
+  $$("#pDr fieldset input[type=checkbox]").forEach((x) => (x.checked = fs.includes(x.value)));
+  const riskName = { low: "Low", li: "Low-intermediate", ih: "Intermediate-high", high: "High", m1: "已知遠端轉移" }[risk];
+  const fName = (v) => { const el = $(`#pDr input[type=checkbox][value=${v}]`); return el ? el.parentElement.firstChild.nextSibling.textContent.trim() : v; };
+  const lines = [`風險分層：${riskName}`].concat(fs.length ? [`已勾選：${fs.map(fName).join("；")}`] : ["沒有勾選任何因素"]);
+  if (fs.includes("mol") && q.get("mol") === "tert") lines.push("計算機只標記 TERT+（或雙陽），請確認是否合併 BRAF V600E 或 TP53");
+  const n = $("#importNote");
+  n.hidden = false;
+  n.innerHTML = "<strong>以下由甲狀腺癌臨床計算機帶入，請核對：</strong><ul>" + lines.map((t) => `<li>${esc(t)}</li>`).join("") +
+    "</ul>治療目的，以及 Tg、腎功能、唾液腺、生育計畫、血球這幾項，計算機沒有資料，請自行勾選。前側切緣微觀陽性（前側 R1）不帶入；如判斷有殘存，請自行勾選第一項。";
+  return true;
+}
+applyImport(location.hash);
 renderRange(); renderFactors();
 </script>
 </body>
