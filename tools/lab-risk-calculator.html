@@ -76,12 +76,44 @@ button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
   #printAll pre{white-space:pre-wrap;font-family:inherit;font-size:11.5px;border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:6px;break-inside:avoid}
   .foot{margin-top:8px}
 }
+/* 其他計算機 */
+.xjump{display:inline-block;margin-top:8px;font-size:13.5px;font-weight:800;color:var(--hint);text-decoration:none}
+.xbar{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.xbar input{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:16px;background:#fff}
+.xcat{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.xcat button,.xlist button{background:#fff;color:var(--sub);border:1px solid var(--line);padding:7px 11px;font-size:13px;min-height:36px}
+.xcat button.on,.xlist button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.xcat small{font-weight:500;opacity:.75}
+.xlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;margin-bottom:10px}
+.xlist button{text-align:left;color:var(--doc);font-size:14px;line-height:1.4}
+.xlist button small{display:block;font-weight:500;font-size:12px;opacity:.8}
+.xp{border:1px solid var(--line);border-radius:12px;background:#fdfcf9;padding:14px;scroll-margin-top:8px}
+.xp h3{font-size:17px;font-weight:900;color:var(--doc)}
+.xp .xd{font-size:13px;color:var(--sub);margin:2px 0 10px}
+.xp .f small.lk{color:var(--hint)}
+.xp .f.bad{border-color:var(--warn);background:#fdf3f1}
+.xck{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;margin-top:8px}
+.xck label{display:flex;gap:8px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px;font-size:13.5px;line-height:1.45;cursor:pointer}
+.xck input{margin-top:3px;flex:none}
+#xres{margin-top:10px}
+.xrows{width:100%;border-collapse:collapse;margin-top:8px;font-size:13.5px}
+.xrows td{padding:5px 4px;border-top:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.xrows td+td{text-align:right;font-weight:800}
+.xrows td small{display:block;font-weight:500;color:var(--sub);font-size:12px}
+.xmsg{margin:8px 0 0 18px;font-size:13.5px;line-height:1.65}
+.xgrid{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;text-align:center}
+.xgrid th,.xgrid td{border:1px solid var(--line);padding:5px 4px}
+.xgrid .k0{background:#d9efdf}.xgrid .k1{background:#fbf0c4}.xgrid .k2{background:#f8d8b4}.xgrid .k3{background:#f1bdb4}
+.xgrid .at{outline:3px solid var(--doc);outline-offset:-3px;font-weight:900}
+@media (max-width:560px){.xlist,.xck{grid-template-columns:1fr}.xp{padding:12px 10px}.xcat button{padding:7px 9px}}
+@media print{.xsec{display:none!important}.xgrid .k0,.xgrid .k1,.xgrid .k2,.xgrid .k3{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
 <div class="wrap">
   <div class="head">
     <div class="kick">CLINICAL CALCULATOR</div>
     <h1>檢驗資料臨床計算機</h1>
     <p class="intro">貼上健保雲端或院內的檢驗資料，自動抓出需要的數值（同一項目取<b>最新日期</b>），算出 eGFR、FIB-4、HOMA-IR、心房顫動中風／出血分數、血脂風險分級，以及代謝、肝、腎與電解質、血管硬化等常用公式（結果分頁顯示）。抓到的值會標出來源，<b>請核對</b>；沒有的數值可以直接輸入。所有計算都在你的瀏覽器裡完成，資料不會上傳。</p>
+    <a class="xjump noprint" href="#xsec">其他計算機 68 項（AKI、電解質、酸鹼、透析、重症、肝膽、血栓…）↓</a>
   </div>
 
   <h2 class="noprint">1. 貼上檢驗資料</h2>
@@ -114,6 +146,14 @@ button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
     <textarea id="summary" readonly></textarea>
   </div>
 
+  <div class="xsec" id="xsec">
+  <h2>5. 其他計算機</h2>
+  <div class="xbar"><input id="xq" type="search" placeholder="搜尋：AKI、補鈉、QTc、肺炎、透析……" aria-label="搜尋計算機" autocomplete="off"></div>
+  <div class="xcat" id="xcat"></div>
+  <div class="xlist" id="xlist"></div>
+  <div id="xpanel"></div>
+  </div>
+
   <p class="note">
     <b>公式與依據</b><br>
     eGFR：CKD-EPI 2021 肌酸酐公式（不含種族係數）＝142 × min(Scr/κ,1)<sup>α</sup> × max(Scr/κ,1)<sup>−1.200</sup> × 0.9938<sup>年齡</sup> ×（女性 1.012）；κ 女 0.7／男 0.9，α 女 −0.241／男 −0.302（NKF）。分期依 KDIGO G1–G5。<br>
@@ -122,8 +162,9 @@ button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
     CHA₂DS₂-VASc：心衰竭 1、高血壓 1、年齡 ≥75 歲 2、糖尿病 1、中風／TIA／血栓栓塞 2、血管疾病 1、65–74 歲 1、女性 1。CHA₂DS₂-VA（2024 ESC，去掉性別）：≥2 建議抗凝血、1 應考慮。HAS-BLED ≥3 為出血高風險（應矯正可改善的因子，不是不抗凝的理由）。<br>
     其他：BMI 依國健署成人標準；TyG＝ln(TG×FPG/2)；HOMA-β＝360×胰島素/(血糖−63)；QUICKI＝1/(log 胰島素 + log 血糖)，&lt;0.357 為健康成人 95% 下限；eAG＝28.7×A1c−46.7；GA↔HbA1c 用韓國兩段式迴歸（HbA1c &lt;5.868%：GA＝6.960＋0.8963×A1c；≥5.868%：GA＝−9.609＋3.720×A1c）；NFS（Angulo 2007，&lt;−1.455／&gt;0.676，≥65 歲低切點 0.12）；APRI＝(AST/40)/PLT×100；KFRE 4 變數（Tangri；非北美 S0 2 年 0.9832、5 年 0.9365）；校正鈣＝Ca＋0.8×(4−Alb)；校正鈉 Katz 1.6／Hillier 2.4；滲透壓＝2Na＋血糖/18＋BUN/2.8；AG＝Na−(Cl＋HCO₃)，白蛋白校正 ＋2.5×(4−Alb)；FENa、FEUrea（&lt;35% 腎前性、&gt;50% 腎性）；Sampson LDL＝TC/0.948−HDL/0.971−(TG/8.56＋TG×NonHDL/2140−TG²/16100)−9.44；ABI 依 AHA/ACC 2016；baPWV、CAVI 切點為研究慣例。<br>
     血脂：2025 台灣血脂管理臨床路徑共識（中華民國心臟學會等 10 個機構，內科學誌 2024;35(6)）五級風險與 LDL-C 目標 &lt;130／&lt;115／&lt;100／&lt;70／&lt;55 mg/dL；Non-HDL-C 目標＝LDL-C 目標 + 30。LDL 缺值時優先以 Sampson（NIH 2）公式估算（TG ≤800），否則 Friedewald（TG &lt;400）。
+  <br>其他計算機：每項的公式與出處列在各自的結果下方，依原始文獻或指引撰寫；分數只輔助判斷，藥物劑量請核對仿單與院內規範。數值只在這台裝置的瀏覽器內計算，不會送出。
   </p>
-  <div class="foot">計算結果僅供臨床參考，請依病人整體狀況判斷。　｜　盧子文醫師　｜　工具版本：2026-11-25</div>
+  <div class="foot">計算結果僅供臨床參考，請依病人整體狀況判斷。　｜　盧子文醫師　｜　工具版本：2026-12-28</div>
 </div>
 
 <script>
@@ -164,6 +205,7 @@ const F=[
 // 檢驗名稱對應（先比對檢驗室自己的項目名，抓不到再比對醫令名）
 const MAP=[
  ["_skip",/(egfr|\bgfr\b|腎絲球|ccr|clearance)/i],
+ ["upcr",/(\bupcr\b|protein\s*\/\s*creatinine|尿蛋白.{0,6}肌酸酐)/i],
  ["una",/(u-?na\b|urine\s*sodium|尿鈉|sodium.*urine)/i],
  ["ucr",/(u-?cre|urine\s*creatinine|尿肌酸酐|creatinine.*urine)/i],
  ["uun",/(u-?bun|u-?un\b|urine\s*urea|尿.*尿素氮|尿素氮.*\(尿)/i],
@@ -185,7 +227,30 @@ const MAP=[
  ["na",/^(?!.*(u-|urine|尿)).*(^na\b|sodium|^鈉|血清鈉)/i],
  ["cl",/^(?!.*(u-|urine|尿)).*(^cl\b|chloride|^氯)/i],
  ["hco3",/(hco3|bicarbonate|碳酸氫|^tco2\b|total\s*co2)/i],
- ["ca",/^(?!.*(u-|urine|尿|ion|free|游離|\/)).*(^ca\b(?![\s-]*\d)|calcium|^鈣|血清鈣)/i]
+ ["ca",/^(?!.*(u-|urine|尿|ion|free|游離|\/)).*(^ca\b(?![\s-]*\d)|calcium|^鈣|血清鈣)/i],
+ // ---- 其他計算機用（放在最後，不影響前面項目的比對）----
+ ["uosm",/^(?=.*(^u-?(k|cl|i?p|mg|ca)\b|^u-|urine|尿))(?!.*(\/|ratio|clear|24)).*(osmol|滲透壓)/i],
+ ["sosm",/^(?!.*(u-|urine|尿|gap|間隙|calc|計算)).*(osmol|滲透壓)/i],
+ ["uk",/^(?=.*(^u-?(k|cl|i?p|mg|ca)\b|^u-|urine|尿))(?!.*(\/|ratio|clear|24)).*(potassium|^u-?k\b|urine\s*k\b|尿液?鉀)/i],
+ ["ucl",/^(?=.*(^u-?(k|cl|i?p|mg|ca)\b|^u-|urine|尿))(?!.*(\/|ratio|clear|24)).*(chloride|^u-?cl\b|urine\s*cl\b|尿液?氯)/i],
+ ["uua",/^(?=.*(^u-|urine|尿液))(?!.*(\/|ratio|clear|24)).*(uric\s*acid|^u-ua\b|尿液[\s\-]*尿酸)/i],
+ ["uph",/^(?=.*(^u-?(k|cl|i?p|mg|ca)\b|^u-|urine|尿))(?!.*(\/|ratio|clear|24)).*(phosphorus|phosphate|inorganic\s*p|^u-?i?p\b|尿液?磷)/i],
+ ["umg",/^(?=.*(^u-?(k|cl|i?p|mg|ca)\b|^u-|urine|尿))(?!.*(\/|ratio|clear|24)).*(magnesium|^u-?mg\b|urine\s*mg\b|尿液?鎂)/i],
+ ["uca",/^(?=.*(^u-?(k|cl|i?p|mg|ca)\b|^u-|urine|尿))(?!.*(\/|ratio|clear|24)).*(calcium|^u-?ca\b|urine\s*ca\b|尿液?鈣)/i],
+ ["upro",/^(?=.*(^u-|urine|尿))(?!.*(\/|ratio|cre|24|micro)).*(protein|^u-?tp\b|尿液?總?蛋白)/i],
+ ["k",/^(?!.*(u-|urine|尿|\/)).*(^k\b(?!-)|potassium|^鉀|血清鉀|血中鉀)/i],
+ ["phos",/^(?!.*(u-|urine|尿|\/|alk|ase\b|glucose|lipid|creatine|脂|酶)).*(^i?p\b(?!-)|inorganic\s*p\b|phosphorus|phosphate|^磷|血清磷|無機磷)/i],
+ ["mg",/^(?!.*(u-|urine|尿|\/)).*(^mg\b(?!-)|magnesium|^鎂|血清鎂)/i],
+ ["ua",/^(?!.*(u-|urine|尿液|\/)).*(uric\s*acid|尿酸)/i],
+ ["hb",/^(?!.*(a1c|a2|糖化|平均|mch|electro|電泳|fetal|occult|潛血|尿|urine|\/)).*(^hb\b|^hgb\b|\bhemoglobin|血色素)/i],
+ ["hct",/^(?!.*(尿|urine)).*(^hct\b|^ht\b|hematocrit|血球容積比)/i],
+ ["wbc",/^(?!.*(尿|urine|u-|\/|stool|糞|cast|esterase)).*(^wbc\b|white\s*blood\s*cell|leukocyte|白血球(?!分類))/i],
+ ["bili",/^(?!.*(direct|indirect|直接|間接|尿|urine|u-|d-?bil|\/)).*(t-?bil|total\s*bilirubin|bilirubin[\s,(\-]*(total|t\b)|總膽紅素|膽紅素總量)/i],
+ ["inr",/\binr\b/i],
+ ["fer",/^(?!.*(轉鐵|運鐵|乳鐵|transferrin|飽和|sat|%)).*(ferritin|鐵蛋白)/i],
+ ["tibc",/(\btibc\b|total\s*iron\s*binding|總鐵結合)/i],
+ ["fe",/^(?!.*(尿|urine|tibc|uibc|binding|結合|蛋白|ferritin|sat|\/)).*(^fe\b(?!-)|serum\s*iron|^iron\b|血清鐵|^鐵)/i],
+ ["cys",/(cystatin|胱蛋白)/i]
 ];
 const LIPID=[["htn","高血壓（診斷或用藥）"],["dm","糖尿病"],["smoke","抽菸"],["fhx","早發性冠心病家族史（男 ≤55、女 ≤65 歲）"]];
 const LIPID2=[
@@ -226,14 +291,15 @@ function buildUI(){
   $("c-lipid").innerHTML=mk(LIPID2);
   $("c-af").innerHTML=mk(AF);
   document.querySelectorAll("input,select").forEach(e=>{
-    e.addEventListener("input",ev=>{if(ev.target.id.startsWith("f-")){const k=ev.target.id.slice(2);$("box-"+k).classList.remove("filled");}calc()});
+    e.addEventListener("input",ev=>{if(ev.target.id.startsWith("f-")){const k=ev.target.id.slice(2);$("box-"+k).classList.remove("filled");touched(k,$("f-"+k).value);}calc()});
     e.addEventListener("change",calc);
   });
 }
 
 // ---------- 解析 ----------
 function norm(s){
-  return s.replace(/[！-～]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/　/g," ").replace(/\r/g,"");
+  s=s.replace(/[！-～]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/　/g," ").replace(/\r/g,"");
+  return s.replace(/10\s?([³⁴⁶⁹])/g,(m,c)=>"10^"+{"³":3,"⁴":4,"⁶":6,"⁹":9}[c]).replace(/\b10\*{1,2}(\d)\b/g,"10^$1").replace(/[x×]\s?10\^/gi,"10^").replace(/[x×]\s?10\.3\//gi,"10^3/").replace(/(\d),(?=\d{3}(?!\d))/g,"$1");
 }
 // 去掉開頭的 (醫令名)，支援巢狀括號
 function stripParen(s){
@@ -245,67 +311,153 @@ function stripParen(s){
 function keyOf(name){for(const [k,re] of MAP)if(re.test(name.trim()))return k;return null}
 // 檢驗名稱本身是別的項目（如 eGFR）時，不可退回用醫令名對應
 function pick(name,order,title){const k=keyOf(name);if(k==="_skip")return null;if(k)return k;const k2=keyOf(order)||keyOf(title);return k2==="_skip"?null:k2}
-function dateNum(d){if(!d)return -1;const m=d.match(/(\d{2,4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})/);if(!m)return -1;let y=+m[1];if(y<1000)y+=1911;return y*10000+(+m[2])*100+(+m[3])}
+// 先認檢體，再認項目：體液一律不收；尿液只能進尿液欄
+const RE_FLUID=/(ascit|腹水|pleural|胸水|\bcsf\b|腦脊髓|spinal|fluid|體液|透析液|dialysate|stool|糞|synovial|關節液|saliva|唾液)/i;
+const RE_URINE=/((^|[\s(、])u-|\burine|\burinary|尿液|尿中|尿沉渣|尿檢|[、(]\s*尿\s*([)]|$)|\(u\)|尿(?=肌酸酐|鈉|鉀|氯|鈣|磷|鎂|蛋白|糖|滲透|白蛋白|微量))/i;
+const RE_BLOOD=/(serum|plasma|(?<!occult\s)\bblood\b(?!\s*cell)|血清|血漿|血液|、血|\(\s*血\s*\)|\(b\))/i;
+const RE_OTHER=/(kinase|\bcreatine\b|lambda|kappa|light\s*chain|anca|p-lcr|\bpdw\b|\bmpv\b|mean\s*platelet|平均血小板|carboxy|methemo|oxyhemo|cast\b|quotient)/i;
+const URK=new Set(["una","ucr","uun","uk","ucl","uua","uph","umg","uca","uosm","upro","uglu","uacr","upcr"]);
+const TOU={cr:"ucr",na:"una",k:"uk",cl:"ucl",bun:"uun",ua:"uua",phos:"uph",mg:"umg",ca:"uca",sosm:"uosm"};
+function specimen(name,order,title){
+  for(const t of [name,order,title]){if(!t)continue;if(RE_FLUID.test(t))return "F";if(RE_URINE.test(t))return "U";if(RE_BLOOD.test(t))return "B"}
+  return "";
+}
+function keyFor(name,order,title){
+  const sp=specimen(name,order,title);if(sp==="F"||RE_OTHER.test(name))return null;
+  if(sp!=="U")return pick(name,order,title);
+  if(/urea/i.test(name)&&!/nitrogen|\bu-?un\b|\bbun\b/i.test(name))return null;
+  if(/(glucose|sugar|葡萄糖|尿糖|glu\b)/i.test(name))return "uglu";
+  const k=pick(name,order,title);if(k&&URK.has(k))return k;
+  const cut=s=>(s||"").replace(/(^|[\s(])u-\s*/i,"$1").replace(/\b(random|spot|urine|urinary)\b|尿液|\(u\)|[、(]\s*尿\s*[)]?/gi," ").trim();
+  return TOU[keyOf(cut(name))]||(keyOf(name)?null:TOU[keyOf(cut(order))])||null;
+}
+// 單位：先認單位再換算；[單位, 倍數]
+const U_=(...a)=>a,MGDL=/^mg\/dl/,MMOL=/^(mmol|meq)\/l/,G3=/^(10\^3|k\/|10\^9\/l|千|1000\/)/,UT=(()=>{
+  const el=U_([MMOL,1]),t={
+  cr:[[MGDL,1],[/^umol\/l/,1/88.4]],ucr:[[MGDL,1],[/^mmol\/l/,11.312],[/^umol\/l/,1/88.4],[/^mg\/l/,.1],[/^gm?\/l/,100]],
+  bun:[[MGDL,1],[/^mmol\/l/,2.8]],glu:[[MGDL,1],[/^mmol\/l/,18.016]],tc:[[MGDL,1],[/^mmol\/l/,38.67]],tg:[[MGDL,1],[/^mmol\/l/,88.57]],
+  uacr:[[/^(mg\/g|ug\/mg)/,1],[/^mg\/mmol/,8.84],[/^(g\/g|mg\/mg)/,1000]],alb:[[/^gm?\/dl/,1],[/^gm?\/l/,.1]],upro:[[MGDL,1],[/^mg\/l/,.1],[/^gm?\/l/,100],[/^gm?\/dl/,1000]],
+  ca:[[MGDL,1],[/^mmol\/l/,4.008],[/^meq\/l/,2.004]],phos:[[MGDL,1],[/^mmol\/l/,3.097]],mg:[[MGDL,1],[/^mmol\/l/,2.431],[/^meq\/l/,1.2155]],ua:[[MGDL,1],[/^umol\/l/,1/59.48],[/^mmol\/l/,16.81]],
+  bili:[[MGDL,1],[/^umol\/l/,1/17.1]],na:el,fe:[[/^(ug|mcg)\/dl/,1],[/^umol\/l/,5.587]],fer:[[/^(ng\/ml|(ug|mcg)\/l)/,1]],cys:[[/^mg\/l/,1]],ins:[[/^(uu\/ml|uiu\/ml|mu\/l|miu\/l)/,1],[/^pmol\/l/,1/6]],
+  a1c:[[/^%/,1]],sosm:[[/^mosm/,1]],plt:[[G3,1],[/^(10\^4|萬)/,10],[/^(\/?ul|\/?mm|\/?cmm|cells\/ul)/,.001]],inr:[[/^(ratio|inr)/,1]],hct:[[/^%/,1],[/^l\/l/,100]],ast:[[/^i?u\/l/,1]]};
+  t.uun=t.bun;t.uglu=t.glu;t.hdl=t.ldl=t.tc;t.upcr=t.uacr;t.hb=t.alb;t.uca=t.ca;t.uph=t.phos;t.umg=t.mg;t.uua=t.ua;t.k=t.cl=t.hco3=t.una=t.uk=t.ucl=el;t.tibc=t.fe;t.uosm=t.sosm;t.wbc=t.plt;t.alt=t.ast;return t})();
+const cleanUnit=u=>{u=(u||"").replace(/[µμ]/g,"u").toLowerCase().replace(/\s/g,"");return /^\d{2,4}[\/\-.]\d|^\d+$/.test(u)&&!/^10\^/.test(u)?"":u};
+// 回傳 {v,note}；null＝別的檢驗（略過）；{bad}＝就是這一項但不能用（不可退回較舊的值）
+function byUnit(k,v,unit,name,h24){
+  const u=cleanUnit(unit);
+  if(/\/(day|d|24.*|hr?)$/.test(u))return null;                       // 排泄總量不是濃度
+  if(!u){
+    if(h24&&URK.has(k)&&k!=="uacr"&&k!=="upcr")return null;
+    if(k==="inr"&&/^\s*pt/i.test(name))return null;
+    if((k==="plt"||k==="wbc")&&v>=1000)return {v:v/1000,note:"沒有單位，依 /µL 換算，請確認"};
+    if(k==="plt"&&v<100)return {v,note:"沒有單位，先當 10³/µL；如果是萬/µL，請改單位"};
+    if(k==="upcr"&&v<20)return {bad:"沒有單位"};
+    return {v};
+  }
+  if(k==="a1c"&&/^mmol\/mol/.test(u))return {v:Math.round((v/10.929+2.15)*10)/10,note:"由 mmol/mol 換算"};
+  const t=UT[k];if(!t)return {v};
+  for(const [re,f] of t)if(re.test(u))return f===1?{v}:{v:Math.round(v*f*1000)/1000,note:`由 ${v} ${unit} 換算`};
+  if(k==="inr"||(k==="hb"&&/^%/.test(u))||(k==="fer"&&/^%/.test(u)))return null;
+  return {bad:`單位「${unit}」不認得`};
+}
+const RE_DATE=/(?:^|[^\d.\/\-])(\d{2,4})([\/\-.])(\d{1,2})\2(\d{1,2})(?![\d.\/\-])/;
+function dateNum(d){const m=(" "+(d||"")).match(RE_DATE);if(!m)return -1;let y=+m[1];if(y<1000)y+=1911;return +m[3]>12||+m[4]>31?-1:y*10000+(+m[3])*100+(+m[4])}
+const findDate=s=>{const m=(" "+s).match(RE_DATE);const d=m?m[1]+m[2]+m[3]+m[2]+m[4]:"";return dateNum(d)>0?d:""};
+const timeOf=s=>{const m=(s||"").match(/(?:(上午|下午|(?<![A-Za-z])(?:AM|PM))[\s:]*)?(?<!\d)(?<!\d:)(\d{1,2}):(\d{2})(?::\d{2})?(?!\d)\s*((?:AM|PM)(?![A-Za-z])|上午|下午)?/i);if(!m)return -1;
+  const a=(m[1]||m[4]||"").toUpperCase(),p=a==="PM"||a==="下午";let h=+m[2];if(h>23||+m[3]>59||(a&&!p&&h>12))return -1;if(p&&h<12)h+=12;if(a&&!p&&h===12)h=0;return h*60+ +m[3]};
 
 function parse(text){
   const lines=norm(text).split("\n");
-  const found={};let sexHint=null;
-  const put=(k,v,date,label,unit)=>{
-    if(!k||isNaN(v))return;
-    const dn=dateNum(date);
-    if(!found[k]||dn>found[k].dn)found[k]={v,dn,date,label,unit:unit||""};
+  const found={},rej={};let sexHint=null;
+  // 全部收齊再決定：先看哪一筆最新，再看能不能用。最新一筆看不懂、只有 > <，或分不出先後而結果不同，就空著請人確認，不退回較舊的值
+  const all={};
+  const put=(k,s,date,tm,label,unit,name,h24)=>{
+    if(!k)return;
+    const t=s.replace(/\s/g,""),num=t.replace(/^[<>≤≥]=?/,""),cen=num!==t;let r;
+    if(!/^\d+(\.\d+)?$/.test(num))r={bad:"數字格式看不懂"};
+    else{
+      r=byUnit(k,parseFloat(num),unit,name,h24);if(!r)return;
+      if(cen&&!r.bad)r=k==="uacr"&&/^<(?!=)/.test(t)&&r.v>0&&r.v<=30?{v:Math.max(Math.round((r.v-.1)*10)/10,.1),cen:`<${r.v}`,note:`報告為 ${t}；只能用來分期，不能算 KFRE`}:{bad:"只有大於或小於"};
+    }
+    (all[k]=all[k]||[]).push({...r,raw:`${s.trim()}${unit?" "+unit:""}`,dn:dateNum(date),tm,date,label,unit:unit||"",note:r.note||""});
   };
-  let curDate="",curTitle="";
+  const pickLast=L=>{
+    const day=Math.max(...L.map(x=>x.dn));let C=L.filter(x=>x.dn===day);
+    const tx=Math.max(...C.map(x=>x.tm));C=C.filter(x=>x.tm<0||x.tm===tx);   // 有時間的只留最晚；沒時間的分不出先後，留著一起比
+    if(day>0)C=C.concat(L.filter(x=>x.dn<0));                          // 沒日期的分不出先後，一起比
+    if(L===all.a1c&&day>0&&C.length===2&&C.every(x=>!x.bad&&x.dn===day)&&C[0].v!==C[1].v&&Math.abs(C[0].v-C[1].v)<=.301)return {...C[0],note:[C[0].note,`同一天還有 ${C[1].v}`].filter(Boolean).join("；")};   // 兩院區 HbA1c 本來就會差一點
+    const key=x=>x.bad?"b"+x.raw:String(x.v)+(x.cen||"");
+    return new Set(C.map(key)).size>1?{...C[0],bad:"同一天或沒有日期的結果不只一筆，分不出哪筆最新",raw:C.map(x=>x.raw).join(" 和 ")}:C[0]};
+  const NUM="([<>≤≥]?=?\\s*\\d[\\d.,]*)",FLAG="(?:\\s*(?:\\((?:HH?|LL?)\\)|(?:HH?|LL?|High|Low|HIGH|LOW)(?=\\s|$)|[*↑↓]))?";
+  const R1=new RegExp("^(.*?)\\s+"+NUM+FLAG+"\\s+(\\S+)\\s+\\3\\s*\\["),R2=new RegExp("^([A-Za-z一-鿿][A-Za-z0-9一-鿿\\-\\s\\/().,%]{0,40}?)(?:\\s*[:=]\\s*|\\s+)"+NUM);
+  let curDate="",curTitle="",curTm=-1;
   for(const raw of lines){
-    const line=raw.trim(); if(!line)continue;
+    let line=raw.trim(),h24=false,lead="",ltm=-1; if(!line)continue;
     const idm=line.match(/[A-Z]([12])\d{2}\*{3}\d{3}/); if(idm&&!sexHint)sexHint=idm[1]==="1"?"M":"F";
-    const hd=line.match(/^\d+\s+(\d{2,4}\/\d{1,2}\/\d{1,2})\s+(.*)$/);
-    if(hd){curDate=hd[1];curTitle=hd[2];continue;}
+    const hd=line.match(/^\d+\s+(\d{2,4}([\/\-.])\d{1,2}\2\d{1,2})(?!\d)\s*(.*)$/);
+    if(hd){curDate=hd[1];curTm=timeOf(hd[3]);curTitle=hd[3];continue;}
+    line=line.replace(/^(\d{2,4}([\/\-.])\d{1,2}\2\d{1,2})(\s*(?:(?:上午|下午|AM|PM)[\s:]*)?\d{1,2}:\d{2}(?::\d{2})?(?:\s*(?:AM|PM|上午|下午)(?![A-Za-z]))?)?\s+/i,(m,d,_,tm)=>{lead=d;ltm=timeOf(tm);return ""});
+    // 「/24h」是每日總量的單位，要留著；名稱裡的 24hr 才拿掉
+    line=line.replace(/\s*\/\s*24\s*-?\s*(hrs?|hours?|h|小時)(?![a-z])/gi,"/24h").replace(/(^|[^\/\d])24\s*-?\s*(hrs?|hours?|h|小時)(?![a-z])/gi,(m,a)=>{h24=true;return a+" "}).replace(/\s+/g," ").trim();
     // 健保雲端格式：(醫令名) 項目名 數值 單位 單位 [下限][上限]
     if(line[0]==="("){
       const {order,rest}=stripParen(line);
       if(/健保署計算/.test(rest))continue;
-      const m=rest.match(/^(.*?)\s+([<>]?\s*\d+(?:\.\d+)?)\s+(\S+)\s+\3\s*\[/);
-      if(m){
-        const name=m[1],val=parseFloat(m[2].replace(/[<>\s]/g,""));
-        const k=pick(name,order,curTitle);
-        put(k,val,curDate,`${curDate} ${name}`,m[3]);
-        continue;
-      }
+      const m=rest.match(R1);
+      if(m){const d=lead||curDate;put(keyFor(m[1],order,lead&&dateNum(lead)!==dateNum(curDate)?"":curTitle),m[2],d,lead?ltm:curTm,`${d} ${m[1]}`,m[3],m[1],h24);continue;}
     }
     // 一般格式：名稱 [: =] 數值 [單位]
-    const g=line.match(/^([A-Za-z一-鿿][A-Za-z0-9一-鿿\-\s\/().,%]{0,40}?)(?:\s*[:=]\s*|\s+)([<>]?\s*\d+(?:\.\d+)?)\s*([A-Za-zµμ%\/\^0-9.萬]*)/);
+    const g=line.match(R2);
     if(g){
-      const k=keyOf(g[1]);
-      if(k&&k!=="_skip"&&!/^[-‐]\d/.test(line.slice(g[0].length))){const dm=line.match(/(\d{2,4}\/\d{1,2}\/\d{1,2})/);put(k,parseFloat(g[2].replace(/[<>\s]/g,"")),dm?dm[1]:curDate,`${dm?dm[1]+" ":""}${g[1].trim()}`,g[3]);}
+      const tail=line.slice(g[0].length);
+      if(/^([-‐\/]\d|\+)/.test(tail))continue;   // 名稱裡的數字（CA 19-9）或試紙 1+
+      const u=(tail.replace(new RegExp("^"+FLAG),"").match(/^\s*([A-Za-zµμ%\/萬千][A-Za-zµμ%\/\^0-9.萬千]*|10\^\d[A-Za-zµμ\/]*|1000\/[A-Za-zµμ]*)/)||[])[1]||"";
+      const own=findDate(tail)||lead,d=own||curDate,tm=findDate(tail)?timeOf(tail):lead?ltm:curTm;
+      const ti=own&&dateNum(own)!==dateNum(curDate)?"":curTitle;         // 這行自己有別的日期，就不屬於上面那份報告
+      const sp=specimen(g[1],"",ti),k=sp?keyFor(g[1],"",sp===specimen(g[1],"","")?"":ti):RE_OTHER.test(g[1])?null:keyOf(g[1]);
+      if(k&&k!=="_skip"){put(k,g[2],d,tm,`${d?d+" ":""}${g[1].trim()}`,u,g[1],h24);}
     }
   }
-  return {found,sexHint};
+  for(const k in all){const r=pickLast(all[k]);(r.bad?rej:found)[k]=r}
+  return {found,rej,sexHint};
 }
 
+const CEN={v:"",t:""},cenU=()=>CEN.v&&$("f-uacr").value===CEN.v?CEN.t:"";   // UACR 報告只有「<x」時
+// 最新結果被拒收的項目：用到它的計算機一律停住，直到重新填寫（eGFR 會跟著 Cr 一起停）
+const REJ={};
+// 填入有效數字才解除停住；清空或填看不懂的字都不算
+const touched=(k,x)=>{delete PD[k];const v=Number(String(x).trim().replace(/(\d),(?=\d{3}(?!\d))/g,"$1"));if(isFinite(v)&&v>0){delete REJ[k];if(k==="cr")delete REJ.egfr}if(k==="uacr")CEN.v="";const s=$("src-"+k);if(s&&s.classList.contains("got")){s.textContent="";s.classList.remove("got")}};
+// 上方欄位有被拒收或看不懂的值時，主頁結果整個停住（很多項把缺值當「沒有」，會誤判成低風險）
+const gate=()=>{
+  const nm=k=>F.find(f=>f.k===k).n,a=F.filter(f=>REJ[f.k]).map(f=>f.k),b=F.filter(f=>!f.sel&&$("f-"+f.k)&&$("f-"+f.k).value.trim()!==""&&(val(f.k)===null||val(f.k)<0||(val(f.k)===0&&f.k!=="uacr"))).map(f=>f.k);
+  if(!a.length&&!b.length)return "";
+  return (a.length?`貼上的最新結果沒有帶入：${a.map(k=>nm(k)+(REJ[k]===1?"":`（${REJ[k]}）`)).join("、")}`:"")+(a.length&&b.length?"；":"")+(b.length?`數值看不懂或不合理：${b.map(nm).join("、")}`:"")};
+const skipRej=()=>{for(const k in REJ){const e=$("f-"+k);if(e){e.value="";$("box-"+k).classList.remove("filled")}else XU.drop(k);delete REJ[k]}calc()};
+const forget=()=>{for(const o of [PD,REJ])for(const k in o)delete o[k];CEN.v=""};
+// 內容沒變就不重畫：否則打完字直接按按鈕，欄位失焦重畫會把按鈕換掉，那一下按不到
+const paint=(id,h)=>{const e=$(id);if(e._h!==h){e.innerHTML=h;e._h=h}};
+const PD={};   // 貼上值的日期（血和尿不同天時提醒）
 function doParse(){
-  const {found,sexHint}=parse($("paste").value);
-  let n=0;
-  F.forEach(f=>{$("src-"+f.k).textContent="";$("src-"+f.k).classList.remove("got")});
+  const {found,rej,sexHint}=parse($("paste").value);
+  let n=0,nx=0,old=0;XU.dropParsed();forget();
+  // 上一次貼上帶入、沒有手動改過的值先清掉，避免混到前一份資料
+  F.forEach(f=>{const b=$("box-"+f.k),s=$("src-"+f.k);if(b.classList.contains("filled")&&s.classList.contains("got")){$("f-"+f.k).value="";b.classList.remove("filled");old++}s.textContent="";s.classList.remove("got")});
   for(const k in found){
-    const r=found[k],el=$("f-"+k); if(!el)continue;
-    el.value=r.v; $("box-"+k).classList.add("filled"); n++;
-    let note=`抓自：${r.label}${r.unit?" "+r.unit:""}`;
-    if(k==="plt"){
-      if(/萬|10\^?4|10\*4/.test(r.unit)){$("u-plt").value="10";}
-      else if(/10\^?3|10\*3|k\/|千/.test(r.unit)||r.v>=100){$("u-plt").value="1";}
-      else if(r.v<100){$("u-plt").value="10";note+="（數值 <100，推定單位為萬/µL，請確認）";}
-    }
-    if(k==="cr"&&r.v>20)note+="（數值 >20，可能是 µmol/L，請改成 mg/dL）";
-    $("src-"+k).textContent=note;$("src-"+k).classList.add("got");
+    const r=found[k],el=$("f-"+k),src=`抓自：${r.label}${r.unit?" "+r.unit:""}${r.note?`（${r.note}）`:""}`;
+    if(!el){if(XU.take(k,r.v,src)){nx++;PD[k]=r.dn}else rej[k]={...r,bad:"超出合理範圍",raw:`${r.v}`};continue}
+    el.value=r.v; if(r.cen){CEN.v=String(r.v);CEN.t=r.cen}$("box-"+k).classList.add("filled"); n++;PD[k]=r.dn;
+    if(k==="plt")$("u-plt").value="1";if(k==="cr")XU.drop("egfr");
+    $("src-"+k).textContent=src+(k==="cr"&&r.v>20?"（數值 >20，可能是 µmol/L，請改成 mg/dL）":"");$("src-"+k).classList.add("got");
   }
+  // 最新結果沒帶入的欄位，連原本手填的舊值也清掉，免得繼續拿舊值算
+  for(const k in rej){REJ[k]=rej[k].raw||1;if(k==="cr"){REJ.egfr=1;XU.drop("egfr")}const e=$("f-"+k);if(e){e.value="";$("box-"+k).classList.remove("filled")}else XU.drop(k)}
   if(sexHint&&!$("f-sex").value){$("f-sex").value=sexHint;$("src-sex").textContent="由身分證字號第 2 碼推得，請確認";$("src-sex").classList.add("got");$("box-sex").classList.add("filled");}
-  $("pmsg").textContent=n?`抓到 ${n} 項，請核對藍色欄位；年齡與臨床狀況請自行填寫。`:"沒有抓到可用的數值，請直接在下方輸入。";
+  $("pmsg").textContent=(n?`抓到 ${n} 項，請核對藍色欄位；年齡與臨床狀況請自行填寫。`:nx?"上方欄位沒有抓到數值。":"沒有抓到可用的數值，請直接在下方輸入。")+(nx?`另有 ${nx} 項（血鉀、Hb 等）已帶到下方「其他計算機」。`:"")+(old?"上一次貼上的數值已清掉；要合併兩份資料請一起貼上。":"")+(Object.keys(rej).length?`⚠ 這幾項最新結果沒有帶入，欄位已清空，請確認後自行填寫：${Object.values(rej).map(r=>`${r.label} ${r.raw}（${r.bad}）`).join("、")}。`:"");
   calc();
 }
 
 // ---------- 計算 ----------
-const val=k=>{const e=$("f-"+k);if(!e||e.value==="")return null;const x=parseFloat(e.value);return isNaN(x)?null:x};
+const val=k=>{const e=$("f-"+k);if(!e||e.value==="")return null;const x=Number(e.value.trim().replace(/(\d),(?=\d{3}(?!\d))/g,"$1"));return e.value.trim()===""||!isFinite(x)?null:x};
 const chk=k=>$("c-"+k).checked;
 const r1=x=>Math.round(x*10)/10, r2=x=>Math.round(x*100)/100;
 
@@ -336,7 +488,7 @@ function calc(){
     egfr=egfrCalc(cr,age,sex);const st=gStage(egfr);
     const cls=egfr>=60?"ok":egfr>=30?"mod":"warn";
     let t=`CKD 分期 <b>${st}</b>`;
-    if(uacr!==null)t+=`，UACR ${uacr} mg/g（<b>${uacr<30?"A1":uacr<=300?"A2":"A3"}</b>）`;
+    if(uacr!==null)t+=`，UACR ${cenU()?XU.esc(cenU()):uacr} mg/g（<b>${uacr<30?"A1":uacr<=300?"A2":"A3"}</b>）`;
     if(egfr<60)t+=`<br>eGFR <60 需持續 3 個月以上才能診斷慢性腎臟病。`;
     out.push(card(cls,"eGFR（CKD-EPI 2021）",`${r1(egfr)} <small>mL/min/1.73m²</small>`,t,`Cr ${cr} mg/dL・${age} 歲・${sex==="F"?"女":"男"}`));
     sum.push(`eGFR(CKD-EPI 2021) ${r1(egfr)} (${st}${uacr!==null?(uacr<30?"A1":uacr<=300?"A2":"A3"):""})`);
@@ -430,8 +582,11 @@ function calc(){
   TABS[0].html=out.join("");
   G.forEach((g,i)=>{TABS[i+1].html=g.cards.join("");TABS[i+1].n=g.cards.length;TABS[i+1].pend=g.pend});
   TABS[0].n=out.filter(x=>!x.includes('class="card na"')).length;
+  const gt=gate();
+  if(gt){const h=`<div class="card warn"><h3>先確認數值，結果暫停</h3><div class="i"><b class="warn-t">${XU.esc(gt)}</b><br>請在上方填入確認後的數值，再看結果。${F.some(f=>REJ[f.k])?'<div class="bar"><button type="button" class="ghost" onclick="skipRej()">這幾項不用，照其他數值計算</button></div>':""}</div></div>`;
+    TABS.forEach(t=>{t.html=h;t.n=0;t.pend=[]});sum.length=0;sum.push(`結果暫停：${gt}`)}
   renderTabs();
-  $("summary").value=sum.join("\n");
+  $("summary").value=sum.concat(XU.lines()).join("\n");XU.sync();
 }
 
 
@@ -439,8 +594,8 @@ function calc(){
 const TABS=[{t:"主要五項"},{t:"代謝"},{t:"肝"},{t:"腎與電解質"},{t:"血脂補充"},{t:"血管硬化"}];
 let curTab=0;
 function renderTabs(){
-  $("rtabs").innerHTML=TABS.map((x,i)=>`<button class="${i===curTab?"on":""}" onclick="curTab=${i};renderTabs()">${x.t} <small>${i===0?"":(x.n||0)}</small></button>`).join("");
-  $("res").innerHTML=TABS[curTab].html||`<div class="card na"><div class="i" style="color:var(--faint)">目前資料不足，這一頁沒有可算的項目。</div></div>`;
+  paint("rtabs",TABS.map((x,i)=>`<button class="${i===curTab?"on":""}" onclick="curTab=${i};renderTabs()">${x.t} <small>${i===0?"":(x.n||0)}</small></button>`).join(""));
+  paint("res",TABS[curTab].html||`<div class="card na"><div class="i" style="color:var(--faint)">目前資料不足，這一頁沒有可算的項目。</div></div>`);
   $("pending").textContent=curTab>0&&TABS[curTab].pend&&TABS[curTab].pend.length?`尚缺資料：${TABS[curTab].pend.join("；")}`:"";
 }
 function extras(d){
@@ -510,7 +665,7 @@ function extras(d){
     L.push(card(cls,"APRI",r2(apri),t+`<br>主要用於病毒性肝炎（B、C 肝），切點依疾病不同。`,`AST 上限以 40 U/L 計・WHO 2024 B 肝指引 >0.5／>1.0`));sum.push(`APRI ${r2(apri)}`);
   }else pl.push("APRI（AST、血小板）");
   // ---- 腎與電解質 ----
-  if(egfr!==null&&uacr!==null&&uacr>0&&age!==null&&sex){
+  if(egfr!==null&&uacr!==null&&uacr>0&&!cenU()&&age!==null&&sex){
     if(egfr<60){
       const Lp=-0.2201*(age/10-7.036)+0.2467*((male?1:0)-0.5642)-0.5567*(egfr/5-7.222)+0.4510*(Math.log(uacr)-5.137);
       const k2=1-Math.pow(0.9832,Math.exp(Lp)),k5=1-Math.pow(0.9365,Math.exp(Lp));
@@ -575,14 +730,14 @@ function extras(d){
 
 // 列印：輸入值精簡表＋全部分頁結果（只印有算出來的卡片）
 function buildPrint(){
-  const vals=F.map(f=>{const e=$("f-"+f.k);if(!e||!e.value)return "";const v=f.sel?e.selectedOptions[0].text:e.value;const u=f.k==="plt"?$("u-plt").selectedOptions[0].text:(f.u||"");return `${f.n} ${v}${u?" "+u:""}`}).filter(Boolean);
+  const vals=F.map(f=>{const e=$("f-"+f.k);if(!e||!e.value)return "";const v=f.sel?e.selectedOptions[0].text:f.k==="uacr"&&cenU()?cenU():e.value;const u=f.k==="plt"?$("u-plt").selectedOptions[0].text:(f.u||"");return `${f.n} ${v}${u?" "+u:""}`}).filter(Boolean);
   const cks=[...document.querySelectorAll(".chk input:checked")].map(c=>c.nextElementSibling.firstChild.textContent.trim());
   const d=new Date(),ds=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-  $("printIn").innerHTML=`<b>列印日期</b> ${ds}<br><b>輸入值</b>：${vals.join("・")||"（無）"}${cks.length?`<br><b>臨床狀況</b>：${cks.join("；")}`:""}`;
+  $("printIn").innerHTML=`<b>列印日期</b> ${ds}<br><b>輸入值</b>：${XU.esc(vals.join("・"))||"（無）"}${cks.length?`<br><b>臨床狀況</b>：${cks.join("；")}`:""}`;
   $("printAll").innerHTML=TABS.map(t=>{
     const h=(t.html||"").split('<div class="card ').filter(x=>x&&!x.startsWith('na"')||(x.startsWith('na"')&&!x.includes("缺：")&&!x.includes("目前資料不足"))).map(x=>'<div class="card '+x).join("");
     return h?`<h4>${t.t}</h4><div class="res">${h}</div>`:"";
-  }).join("")+($("summary").value?`<h4>結果摘要</h4><pre>${$("summary").value.replace(/</g,"&lt;")}</pre>`:"");
+  }).join("")+XU.print()+($("summary").value?`<h4>結果摘要</h4><pre>${$("summary").value.replace(/</g,"&lt;")}</pre>`:"");
 }
 window.addEventListener("beforeprint",buildPrint);
 
@@ -596,9 +751,604 @@ function clearAll(){
   $("paste").value="";$("pmsg").textContent="";$("cmsg").textContent="";
   F.forEach(f=>{$("f-"+f.k).value="";$("src-"+f.k).textContent="";$("box-"+f.k).classList.remove("filled")});
   $("u-plt").value="1";
-  document.querySelectorAll(".chk input").forEach(c=>c.checked=false);
+  document.querySelectorAll(".chk input").forEach(c=>c.checked=false);XU.clear();forget();$("printIn").textContent="";$("printAll").textContent="";
   calc();
 }
-buildUI();calc();
+const XC=(()=>{
+// ===== 其他計算機：定義（不碰畫面，可在 node 單獨驗算）=====
+// 每項：id、g 分類、n 名稱、d 一句說明、kw 搜尋字、in 輸入、need 額外必要條件、f 計算、how 公式、ref 出處
+const MQ=[];
+const MG=[["kid","腎功能"],["htn","高血壓／腎上腺"],["gn","腎炎／TMA"],["aki","AKI／CRRT"],["na","鈉與水"],["kcp","鉀鈣磷"],["ab","酸鹼"],["rrt","透析／血漿置換"],["ane","貧血／營養／CKD 用藥"],["cv","心臟"],["icu","感染／重症"],["liv","肝膽腸胃"],["hem","血栓／血液"],["gen","內分泌／一般"]];
+const has=(...a)=>a.every(x=>x!==undefined&&x!==null&&x!==""&&!(typeof x==="number"&&!isFinite(x)));
+const t9=x=>Math.round(x*1e9)/1e9;                       // 去掉浮點誤差再比切點
+const fx=(x,d=1)=>{if(!isFinite(x))return "—";const s=x.toFixed(d);return Number(s)===0?(0).toFixed(d):s};
+const fz=(x,d)=>x!==0&&Math.abs(x)<5*10**-d?String(+x.toPrecision(2)):fx(x,d);   // 很小的劑量不可顯示成 0
+const clamp=(x,a,b)=>Math.min(Math.max(x,a),b);
+const on=(v,...ks)=>ks.filter(k=>v[k]==="1").length;     // 勾了幾項
+// 欄位：num 數字（單位、合理下限、上限）、sel 單選、chk 勾選
+const num=(n,u,lo,hi)=>({t:"num",n,u,lo,hi}),sel=(n,o,d)=>({t:"sel",n,o,d}),chk=n=>({t:"chk",n});
+const YES=[["0","否"],["1","是"]];
+// 共用欄位；k 與上方檢驗欄同名者，兩邊的值連動
+const MF={
+ age:num("年齡","歲",18,110),sex:sel("性別",[["M","男"],["F","女"]]),ht:num("身高","cm",120,220),wt:num("體重","kg",25,250),
+ cr:num("血清 Creatinine","mg/dL",.1,30),bun:num("BUN","mg/dL",1,300),na:num("血清 Na","mmol/L",90,200),k:num("血清 K","mmol/L",1,10),cl:num("血清 Cl","mmol/L",60,150),hco3:num("HCO₃⁻","mmol/L",2,60),
+ alb:num("血清 Albumin","g/dL",.8,6.5),ca:num("血清 Ca（總鈣）","mg/dL",4,20),phos:num("血清 P","mg/dL",.3,20),mg:num("血清 Mg","mg/dL",.3,10),ua:num("血清尿酸","mg/dL",.5,30),
+ bg:num("血糖","mg/dL",20,2500),hb:num("Hb","g/dL",2,25),hct:num("Hct","%",8,70),plt:num("血小板","10³/µL",1,3000),wbc:num("白血球","10³/µL",.05,500),
+ bili:num("總膽紅素","mg/dL",.1,70),inr:num("INR","",.5,20),
+ una:num("尿 Na","mmol/L",1,400),uk:num("尿 K","mmol/L",1,300),ucl:num("尿 Cl","mmol/L",1,400),ucr:num("尿 Creatinine","mg/dL",2,800),uun:num("尿 尿素氮","mg/dL",5,4000),
+ uua:num("尿 尿酸","mg/dL",.5,400),uph:num("尿 P","mg/dL",.5,500),umg:num("尿 Mg","mg/dL",.1,100),uca:num("尿 Ca","mg/dL",.1,100),
+ uosm:num("尿滲透壓","mOsm/kg",20,1500),sosm:num("血清滲透壓（實測）","mOsm/kg",180,500),uglu:num("尿糖","mg/dL",0,10000),
+ uvol:num("24 小時尿量","mL",20,20000),upro:num("尿蛋白濃度","mg/dL",.5,5000),uacr:num("UACR","mg/g",.5,30000),upcr:num("UPCR","mg/g",5,40000),
+ egfr:num("eGFR","mL/min/1.73m²",.5,250),
+ sbp:num("收縮壓","mmHg",40,300),dbp:num("舒張壓","mmHg",10,200),hr:num("心跳","次/分",15,300),rr:num("呼吸","次/分",2,80),spo2:num("SpO₂","%",40,100),temp:num("體溫","°C",25,44),
+ pao2:num("PaO₂","mmHg",15,700),paco2:num("PaCO₂","mmHg",5,200),fio2:num("FiO₂","%",21,100),ph:num("pH","",6.5,8),
+ gcs:num("GCS 總分","分",3,15),
+ cys:num("Cystatin C","mg/L",.2,10),fe:num("血清鐵","µg/dL",3,500),tibc:num("TIBC","µg/dL",50,800),fer:num("Ferritin","ng/mL",1,10000),
+ cr0:num("基準 Creatinine","mg/dL",.1,20)
+};
+// ---- 共用公式 ----
+const ckd21=(c,a,f)=>egfrCalc(c,a,f?"F":"M");
+const ckdCys=(y,a,f)=>133*Math.min(y/.8,1)**-.499*Math.max(y/.8,1)**-1.328*.996**a*(f?.932:1);
+const ckdCC=(c,y,a,f)=>{const k=f?.7:.9;return 135*Math.min(c/k,1)**(f?-.219:-.144)*Math.max(c/k,1)**-.544*Math.min(y/.8,1)**-.323*Math.max(y/.8,1)**-.778*.9961**a*(f?.963:1)};
+const ckd09=(c,a,f)=>{const k=f?.7:.9;return 141*Math.min(c/k,1)**(f?-.329:-.411)*Math.max(c/k,1)**-1.209*.993**a*(f?1.018:1)};
+const cgF=(c,a,f,w)=>(140-a)*w/(72*c)*(f?.85:1);
+const bsaD=(h,w)=>.007184*h**.725*w**.425;
+const watsonV=(f,a,h,w)=>f?-2.097+.1069*h+.2466*w:2.447-.09516*a+.1074*h+.3362*w;
+const ibwD=(f,h)=>(f?45.5:50)+2.3*(h/2.54-60);
+const gfrStage=e=>gStage(e);
+const aStageM=a=>a<30?"A1":a<=300?"A2":"A3";
+const pcr2acr=p=>Math.exp(5.392+.3072*Math.log(Math.min(p/50,1))+1.5793*Math.log(Math.max(Math.min(p/500,1),.1))+1.1266*Math.log(Math.max(p/500,1)));
+const gfrOf=v=>has(v.egfr)?v.egfr:has(v.cr,v.age)&&v.sex?ckd21(v.cr,v.age,v.sex==="F"):undefined;
+const tbwFr=v=>v.tbw&&v.tbw!=="auto"?+v.tbw:v.sex==="F"?(v.age>=65?.45:.5):(v.age>=65?.5:.6);
+const TBW=sel("體內總水比例",[["auto","依性別年齡"],["0.6","0.6"],["0.5","0.5"],["0.45","0.45"]],"auto");
+const Q=(id,g,n,d,kw,inp,f,how,ref,need)=>MQ.push({id,g,n,d,kw,in:inp,f,how,ref,need});
+const O=k=>({k,opt:1});                                   // 選填
+const I=(k,o)=>({k,...o});                               // 自訂欄位
+const row=(l,v,u,s)=>({l,v:String(v),u:u||"",s:s||""});
+
+/* ---------- 腎功能 ---------- */
+Q("egfr","kid","eGFR 各公式與 CrCl","Cr、cystatin C、合併式、Cockcroft-Gault、去標準化","gfr cystatin ckd-epi cockcroft 腎絲球過濾率 肌酸酐清除率 調藥",
+ ["sex","age","cr",O("cys"),O("wt"),O("ht")],v=>{
+ const f=v.sex==="F",e=ckd21(v.cr,v.age,f),rows=[row("CKD-EPI 2009（舊式）",fx(ckd09(v.cr,v.age,f),0),"mL/min/1.73m²")],m=[];
+ if(has(v.cys)){const y=ckdCys(v.cys,v.age,f),b=ckdCC(v.cr,v.cys,v.age,f);rows.unshift(row("CKD-EPI 2021 Cr＋cystatin C",fx(b,0),"mL/min/1.73m²","兩項都有時以這個為主"),row("CKD-EPI 2012 cystatin C",fx(y,0),"mL/min/1.73m²"));
+  if(Math.abs(y-e)>=15)m.push("Cr 和 cystatin C 算出來差 15 以上：留意肌肉量、類固醇、甲狀腺功能、發炎、肥胖或抽菸的影響。")}
+ if(has(v.wt))rows.push(row("Cockcroft-Gault CrCl",fx(cgF(v.cr,v.age,f,v.wt),0),"mL/min","用輸入的體重；肥胖者改填調整體重"));
+ if(has(v.wt,v.ht)){const b=bsaD(v.ht,v.wt);rows.push(row("去標準化 eGFR",fx(e*b/1.73,0),"mL/min",`BSA ${fx(b,2)} m²；很高大或很瘦小的人調藥時參考`))}
+ m.push("GFR 分期要持續 3 個月以上才能診斷 CKD；Cr 還在變動時不能用。");
+ return {c:e>=60?"ok":e>=30?"mod":"warn",v:fx(e,1),u:"mL/min/1.73m²",t:`CKD-EPI 2021（Cr），GFR 分期 ${gfrStage(e)}`,rows,m}},
+ "2021 Cr 式 = 142 × min(Cr/κ,1)^α × max(Cr/κ,1)^−1.200 × 0.9938^年齡（女 ×1.012）；CG =（140−年齡）× 體重 ÷（72 × Cr）（女 ×0.85）",
+ "Inker 2021 NEJM 385:1737；Inker 2012 NEJM 367:20；Levey 2009 Ann Intern Med 150:604；Cockcroft 1976 Nephron 16:31");
+
+Q("ckdmap","kid","CKD 風險分級與追蹤頻率","eGFR 配合白蛋白尿","kdigo heatmap 熱圖 分期 白蛋白尿",
+ [O("egfr"),O("cr"),O("age"),O("sex"),O("uacr"),O("upcr")],v=>{
+ const e=gfrOf(v),conv=!has(v.uacr),a=conv?pcr2acr(v.upcr):v.uacr,G=["G1","G2","G3a","G3b","G4","G5"],A=["A1","A2","A3"],x=G.indexOf(gfrStage(e)),y=A.indexOf(aStageM(a));
+ const R=[[0,1,2],[0,1,2],[1,2,3],[2,3,3],[3,3,3],[3,3,3]],N=[["1","1","3"],["1","1","3"],["1","2","3"],["2","3","3"],["3","3","4+"],["4+","4+","4+"]],k=R[x][y];
+ return {c:["ok","mod","warn","warn"][k],v:`${G[x]} ${A[y]}`,u:"",t:["低風險","中度上升","高風險","極高風險"][k]+`；建議每年追蹤 ${N[x][y].replace("4+","4 次以上").replace(/^(\d)$/,"$1 次")}`,
+ rows:[row("eGFR",fx(e,1),"mL/min/1.73m²",has(v.egfr)?"":"由 Cr 以 2021 式算出"),...(conv?[row("由 UPCR 換算的 UACR",fx(a,0),"mg/g","估計值，建議直接驗 UACR")]:[])],
+ grid:{h:["","A1 <30","A2 30–300","A3 >300"],r:G.map((g,i)=>[g,...N[i]]),k:R,at:[x,y]},m:["格子內是每年建議追蹤次數，實際依進展速度與治療調整。異常需持續 3 個月以上才算 CKD。"]}},
+ "G：≥90、60–89、45–59、30–44、15–29、<15；A：<30、30–300、>300 mg/g","KDIGO 2024 CKD 指引 Kidney Int 105(4S)",
+ v=>gfrOf(v)===undefined?"eGFR（或 Cr、年齡、性別）":has(v.uacr)||has(v.upcr)?null:"UACR 或 UPCR");
+
+Q("dip","kid","用藥後 Cr 上升幅度","開始 ACEi／ARB 或 SGLT2i 後可不可以繼續","acei arb sglt2 dip 降壓藥 停藥",
+ ["sex","age","cr0",I("cr",{n:"用藥後 Creatinine"}),I("drug",sel("開始的藥",[["ras","ACEi／ARB"],["sgl","SGLT2i"]],"ras")),O("k")],v=>{
+ const f=v.sex==="F",a=ckd21(v.cr0,v.age,f),b=ckd21(v.cr,v.age,f),up=t9(100*(v.cr/v.cr0-1)),dn=t9(100*(1-b/a)),bad=v.drug==="sgl"?dn>30:up>30,m=[];
+ const hk=has(v.k)&&v.k>5.5;m.push(v.drug==="sgl"?(bad?"eGFR 下降超過 30%：先看容積、利尿劑劑量和其他 AKI 原因。":"SGLT2i 開始後可逆的小幅下降，通常不是停藥的理由。"):(bad?"4 週內 Cr 上升超過 30%：找容積不足、NSAID、腎動脈狹窄，再考慮減量或停藥。":"4 週內 Cr 上升在 30% 以內，KDIGO 建議可繼續使用（前提是血鉀可控制、容積正常）。"));
+ if(hk)m.unshift(v.k>=6.5?"K ≥6.5：當急症處理，立即做心電圖並治療。":v.k>=6?"K 6.0–6.4：當天處理並重驗，做心電圖，評估減量或暫停。":"K >5.5：先處理高血鉀（飲食、其他藥物、降鉀劑），KDIGO 建議把減量或停藥放在後面。");
+ return {c:bad||hk?"warn":"ok",v:(up>=0?"+":"")+fx(up,1),u:"% Cr",t:`eGFR ${fx(a,0)} → ${fx(b,0)}（${dn>=0?"下降":"上升"} ${fx(Math.abs(dn),0)}%）${hk?`；血鉀 ${v.k} 要先處理`:""}`,rows:[],m}},
+ "兩次 Cr 各以 CKD-EPI 2021 換算後比較","KDIGO 2024 CKD 指引");
+
+Q("slope","kid","eGFR 每年下降速度","填 2–6 次日期和 eGFR","slope 斜率 進展 趨勢",
+ [1,2,3,4,5,6].flatMap(i=>[I("d"+i,{t:"date",n:`第 ${i} 次日期`,opt:i>2}),I("e"+i,{...num(`第 ${i} 次 eGFR`,"",.5,250),opt:i>2})]),v=>{
+ const p=[1,2,3,4,5,6].filter(i=>has(v["d"+i],v["e"+i])).map(i=>[Date.parse(v["d"+i]+"T00:00:00Z")/31557600000,v["e"+i]]).sort((a,b)=>a[0]-b[0]);
+ const n=p.length,mx=p.reduce((s,q)=>s+q[0],0)/n,my=p.reduce((s,q)=>s+q[1],0)/n,sxx=p.reduce((s,q)=>s+(q[0]-mx)**2,0),s=t9(p.reduce((t,q)=>t+(q[0]-mx)*(q[1]-my),0)/sxx),yr=p[n-1][0]-p[0][0],end=my+s*(p[n-1][0]-mx),m=[];
+ if(n<3||yr<1)m.push("少於 3 個點或不到 1 年，斜率很不穩定，只能當參考。");m.push("假設直線變化；AKI 期間或剛開始 ACEi／ARB、SGLT2i 的數值不要放進來。");
+ m.push("KDIGO 2024：後續 eGFR 變化超過 20% 就超出一般變異，要找原因。");return {c:s<-5?"warn":s<=-3?"mod":"ok",v:fx(s,1),u:"mL/min/1.73m² 每年",t:s<-5?"每年下降超過 5：屬快速進展":s<=-3?"每年下降 3–5：比一般老化快":"每年下降小於 3",rows:[row("資料",`${n} 點，跨 ${fx(yr,1)} 年`),...(s<0&&end>15?[row("直線推估到 eGFR 15",fx((end-15)/-s,1),"年後")]:[])],m}},
+ "最小平方法直線迴歸（1 年 = 365.25 天）","KDIGO CKD 指引：持續每年下降 >5 為快速進展",
+ v=>{const d=[1,2,3,4,5,6].filter(i=>has(v["d"+i],v["e"+i])).map(i=>v["d"+i]);return new Set(d).size<2?"至少兩個不同日期":null});
+
+Q("ccr24","kid","24 小時尿 CrCl 與蛋白尿","並檢查尿有沒有收完整","24h urine clearance 蛋白尿 收集",
+ ["sex","wt","cr","uvol","ucr",O("ht"),O("upro")],v=>{
+ const c=v.ucr*v.uvol/(v.cr*1440),x=v.ucr*v.uvol/100,k=x/v.wt,f=v.sex==="F",lo=f?15:20,hi=f?20:25,rows=[row("24 小時 Cr 排泄",fx(x,0),"mg",`每公斤 ${fx(k,1)} mg；成人一般 ${f?"女 15–20":"男 20–25"}`)],m=[];
+ if(has(v.ht))rows.unshift(row("BSA 校正 CrCl",fx(c*1.73/bsaD(v.ht,v.wt),0),"mL/min/1.73m²"));
+ if(has(v.upro)){rows.push(row("每日尿蛋白",fx(v.upro*v.uvol/1e5,2),"g"),row("UPCR",fx(1000*v.upro/v.ucr,0),"mg/g"))}
+ m.push(k<lo*.75?"每公斤 Cr 排泄偏低：可能沒收完整；高齡、肌少症本來也會低。":k>hi*1.2?"每公斤 Cr 排泄偏高：可能收超過 24 小時。":"Cr 排泄量合理，收集大致完整。");m.push("腎小管會分泌 Cr，CrCl 會高估 GFR。");
+ return {c:"na",v:fx(c,0),u:"mL/min",t:"24 小時尿 CrCl",rows,m}},
+ "CrCl = 尿 Cr × 尿量 ÷（血 Cr × 1440）；尿蛋白 g = 濃度 mg/dL × 尿量 mL ÷ 100,000","標準清除率公式");
+
+Q("pcracr","kid","UPCR 換算 UACR","只有尿蛋白時估算白蛋白尿","upcr uacr 蛋白尿 白蛋白尿",["upcr"],v=>{const a=pcr2acr(v.upcr);
+ return {c:a<30?"ok":a<=300?"mod":"warn",v:fx(a,0),u:"mg/g",t:`推估 UACR，約 ${aStageM(a)}`,rows:[],m:[...(v.upcr<50?["UPCR <50 mg/g 時兩者關係不穩定，換算值不可靠。"]:[]),"腎小管蛋白尿或輕鏈疾病會讓 UACR 被高估。能直接驗 UACR 就直接驗。"]}},
+ "UACR = exp[5.3920 + 0.3072 ln(min(PCR/50,1)) + 1.5793 ln(max(min(PCR/500,1),0.1)) + 1.1266 ln(max(PCR/500,1))]","Sumida 2020 Ann Intern Med 173:426");
+
+Q("mayo","kid","多囊腎 Mayo 影像分級","總腎體積、身高、年齡","adpkd tkv polycystic tolvaptan 多囊腎",
+ ["age","ht",I("tkv",{...num("兩側總腎體積 TKV","mL",100,20000),opt:1}),...[["r","右腎"],["l","左腎"]].flatMap(([p,l])=>[["a","長（冠狀面）"],["b","長（矢狀面）"],["w","寬"],["h","厚"]].map(([s,q])=>I(p+s,{...num(l+q,"mm",20,500),opt:1})))],v=>{
+ const e=p=>Math.PI/6*(v[p+"a"]+v[p+"b"])/2*v[p+"w"]*v[p+"h"]/1000,t=has(v.tkv)?v.tkv:e("r")+e("l"),h=t/(v.ht/100),g=t9(100*((h/150)**(1/v.age)-1)),i=[1.5,3,4.5,6].filter(x=>g>=x).length;
+ return {c:i>=2?"warn":"ok",v:"1"+"ABCDE"[i],u:"",t:`推估每年體積成長 ${fx(g,1)}%`,rows:[row("TKV",fx(t,0),"mL",has(v.tkv)?"":"橢球公式估算"),row("身高校正 TKV",fx(h,0),"mL/m")],m:[i>=2?"1C–1E：腎功能快速惡化風險較高，可評估是否適合 tolvaptan。":"1A–1B：進展較慢。","只適用典型（class 1）瀰漫雙側病灶；單側、節段性、不對稱等非典型不能用。"]}},
+ "TKV = π/6 × 平均長 × 寬 × 厚；每年成長率 =（身高校正 TKV ÷ 150）^(1/年齡) − 1，切點 1.5、3、4.5、6%","Irazabal 2015 JASN 26:160",
+ v=>has(v.tkv)||has(v.ra,v.rb,v.rw,v.rh,v.la,v.lb,v.lw,v.lh)?null:"TKV，或兩側腎臟的長、寬、厚");
+
+Q("propkd","kid","多囊腎 PROPKD 分數","基因型加臨床表現","adpkd pkd1 pkd2 多囊腎 基因",
+ ["sex",I("p1",sel("35 歲前高血壓",YES)),I("p2",sel("35 歲前泌尿事件（肉眼血尿、腰痛、囊腫感染）",YES)),I("p3",sel("基因型",[["0","PKD2"],["2","PKD1 非截短突變"],["4","PKD1 截短突變"]]))],v=>{
+ const s=(v.sex==="M"?1:0)+2*v.p1+2*v.p2+ +v.p3,i=s<=3?0:s<=6?1:2;return {c:["ok","mod","warn"][i],v:s,u:"/ 9 分",t:["低風險","中度風險","高風險"][i],rows:[row("原始研究末期腎病中位年齡",["70.6","56.9","49"][i],"歲")],m:["35 歲以下還沒有症狀的人，臨床項目可能尚未發生，分數會低估。"]}},
+ "男性 1；35 歲前高血壓 2；35 歲前泌尿事件 2；PKD1 非截短 2、截短 4","Cornec-Le Gall 2016 JASN 27:942");
+
+/* ---------- 高血壓／腎上腺 ---------- */
+Q("arr","htn","ARR 醛固酮／腎素比值","原發性醛固酮症篩檢，自動換單位","aldosterone renin primary aldosteronism 醛固酮 腎素 pa",
+ [I("ald",num("Aldosterone","",.5,8000)),I("aldu",sel("Aldosterone 單位",[["ng","ng/dL"],["pg","pg/mL"],["pm","pmol/L"]],"ng")),I("asy",sel("檢驗方法",[["ia","免疫法"],["lc","LC-MS/MS"]],"ia")),I("ren",num("Renin","",.01,2000)),I("renu",sel("Renin 單位",[["pra","PRA ng/mL/h"],["mu","DRC mU/L"],["ng","DRC ng/L"]],"pra")),O("k")],v=>{
+ const pm=v.aldu==="pm",a=v.aldu==="pg"?t9(v.ald/10):v.ald,L=v.asy==="lc"?1:0,
+  am=pm?[277,208][L]:[10,7.5][L],cut=(pm?{pra:[555,416],mu:[70,52],ng:[111,82]}:{pra:[20,15],mu:[2.5,1.8],ng:[4,2.8]})[v.renu][L],rl={pra:1,mu:8.2,ng:5.2}[v.renu],
+  q=t9(a/v.ren),low=v.ren<=rl,pos=low&&a>=am&&q>cut,au=pm?"pmol/L":"ng/dL",ru={pra:"ng/mL/h",mu:"mU/L",ng:"ng/L"}[v.renu],m=[];
+ if(!low)m.push("Renin 沒有被壓抑，這次不支持原發性醛固酮症；正在用 MRA、利尿劑、ACEi／ARB 或 SGLT2i 時要留意偽陰性。");
+ if(low&&!pos)m.push("Renin 低但未達其他條件；臨床仍懷疑時，補鉀、調藥後可重驗。");
+ if(has(v.k)&&v.k<3.5)m.push("低血鉀會壓低 aldosterone，先補到正常再驗比較準。");m.push("β 阻斷劑、中樞 α₂ 致效劑會壓低 renin，可能造成偽陽性。確診與分型請轉內分泌科。");
+ return {c:pos?"warn":"ok",v:fx(q,q<10?2:q<100?1:0),u:`${au} per ${ru}`,t:pos?"篩檢陽性":"未達篩檢陽性",rows:[row("Aldosterone",fx(a,1),au,`條件 ≥${am}`),row("Renin",fx(v.ren,2),ru,low?`被壓抑（≤${rl}）`:`未壓抑（>${rl}）`),row("ARR 切點",">"+cut)],m}},
+ "三項都要符合：renin 被壓抑（PRA ≤1 ng/mL/h、DRC ≤8.2 mU/L 或 ≤5.2 ng/L）、aldosterone 達標、ARR 超過切點；切點依指引 Table 5 的檢驗法與單位直接查，不換算","Endocrine Society 2025 指引 JCEM 110:2453");
+
+Q("ars","htn","腎上腺切除後血壓緩解分數（ARS）","單側切除後不需降壓藥的機會","aldosteronoma resolution adrenalectomy 腎上腺 手術",
+ ["sex",I("a1",sel("降壓藥 ≤2 種",YES)),I("a2",sel("BMI ≤25",YES)),I("a3",sel("高血壓 ≤6 年",YES))],v=>{const s=(v.sex==="F"?1:0)+2*v.a1+ +v.a2+ +v.a3,i=s<=1?0:s<=3?1:2;
+ return {c:["warn","mod","ok"][i],v:s,u:"/ 5 分",t:["低","中等","高"][i]+"機會完全緩解",rows:[row("原始研究完全緩解率",["27","46","75"][i],"%")],m:["沒有完全緩解，血壓、血鉀和器官保護仍可能受益。"]}},
+ "降壓藥 ≤2 種 2 分；BMI ≤25、高血壓 ≤6 年、女性各 1 分","Zarnegar 2008 Ann Surg 247:511");
+
+Q("salt","htn","尿鈉推估鹽攝取量","24 小時尿，或單次尿 Tanaka 式","sodium 鹽分 低鹽 tanaka",
+ ["una",O("uvol"),O("ucr"),O("age"),O("ht"),O("wt")],v=>{
+ const rows=[],d=has(v.uvol)?v.una*v.uvol/1000:undefined;let s;if(has(v.ucr,v.age,v.ht,v.wt)){const p=-2.04*v.age+14.89*v.wt+16.14*v.ht-2244.45;s=21.98*(v.una/(v.ucr*10)*p)**.392}
+ const x=d!==undefined?d:s;rows.push(row("鈉",fx(x*23/1000,1),"g/天",`${fx(x,0)} mmol/天`));if(d!==undefined&&s!==undefined)rows.push(row("單次尿 Tanaka 推估鹽",fx(s*.05844,1),"g/天"));
+ return {c:x*23/1000>2?"mod":"ok",v:fx(x*.05844,1),u:"g 鹽/天",t:d!==undefined?"由 24 小時尿計算":"由單次尿推估（Tanaka）",rows,m:[x*23/1000>2?"超過 KDIGO 建議的鈉 <2 g/天（鹽約 5 g）。":"在鈉 <2 g/天的建議以內。","單次尿公式適合看族群平均，單一病人誤差大；用利尿劑時也不準。"]}},
+ "24 小時尿：Na × 尿量；Tanaka：21.98 × [尿 Na ÷（尿 Cr × 10）× 預測 Cr]^0.392","Tanaka 2002 J Hum Hypertens 16:97",
+ v=>has(v.uvol)||has(v.ucr,v.age,v.ht,v.wt)?null:"24 小時尿量，或尿 Cr、年齡、身高、體重");
+
+/* ---------- 腎炎／TMA ---------- */
+Q("cyc","gn","IV cyclophosphamide 劑量（ANCA 血管炎）","依年齡、腎功能減量，附 rituximab","endoxan anca vasculitis rituximab 血管炎",
+ ["age","wt","egfr",O("ht")],v=>{let d=v.age<60?15:v.age<70?12.5:10;if(v.egfr<30)d-=2.5;const x=d*v.wt,rows=[row("每公斤",fx(d,1),"mg/kg")],m=[];
+ if(x>1200)m.push("已套用單次上限 1200 mg。");if(has(v.ht))rows.push(row("Rituximab 375 mg/m²",fx(375*bsaD(v.ht,v.wt),0),"mg","每週一次共 4 次的用法"));
+ m.push("只適用 ANCA 血管炎的脈衝療程；狼瘡腎炎的用法不同。","給藥前確認白血球、感染、懷孕與生育計畫；依給藥後白血球低點調整下一劑。實際劑量請核對院內規範。");
+ return {c:"na",v:fx(Math.min(x,1200),0),u:"mg／次",t:"IV cyclophosphamide 估算",rows,m}},
+ "<60 歲 15、60–69 歲 12.5、≥70 歲 10 mg/kg；eGFR <30 再減 2.5 mg/kg；單次上限 1.2 g（CYCLOPS）","KDIGO 2024 ANCA 血管炎指引圖 10 Kidney Int 105(3S)；CYCLOPS：de Groot 2009 Ann Intern Med 150:670");
+
+Q("pexivas","gn","PEXIVAS 減量類固醇時程","依體重列出每週劑量","anca prednisolone taper 血管炎 類固醇 減量",["wt"],v=>{const j=v.wt<50?0:v.wt<=75?1:2,T=[["1",50,60,75],["2",25,30,40],["3–4",20,25,30],["5–6",15,20,25],["7–8",12.5,15,20],["9–10",10,12.5,15],["11–12",7.5,10,12.5],["13–14",6,7.5,10],["15–18",5,5,7.5],["19–52",5,5,5]];
+ return {c:"na",v:T[0][j+1],u:"mg/天",t:`第 1 週 prednisolone（體重 ${["<50","50–75",">75"][j]} kg 組）`,rows:[],grid:{h:["週","prednisolone（mg/天）"],r:T.map(x=>[x[0],String(x[j+1])])},m:["口服前先有 methylprednisolone 脈衝。這是臨床試驗的減量組時程，實際依病情調整。"]}},
+ "依體重三組查表","PEXIVAS：Walsh 2020 NEJM 382:622");
+
+Q("steroid","gn","類固醇等效劑量","prednisolone、dexamethasone 等互換","prednisolone methylprednisolone dexamethasone hydrocortisone cortisone 換算 腎上腺",
+ [I("st",sel("目前的藥",[["5","Prednisolone／prednisone"],["4","Methylprednisolone"],["20","Hydrocortisone"],["25","Cortisone acetate"],["0.75","Dexamethasone"],["0.6","Betamethasone"]])),I("dose",num("每日總劑量","mg",.1,5000))],v=>{const e=v.dose/ +v.st;
+ return {c:"na",v:fz(e*5,1),u:"mg prednisolone",t:"抗發炎效力相當的劑量",rows:[["Methylprednisolone",4],["Hydrocortisone",20],["Cortisone acetate",25],["Dexamethasone",.75],["Betamethasone",.6]].map(([a,b])=>row(a,fz(e*b,b<1?2:1),"mg")),m:["每個欄位都要填這個藥自己的 mg；換藥名時請重填劑量。","只比抗發炎效力；留鹽作用和作用時間不同。Dexamethasone 幾乎沒有留鹽作用，不能單獨取代腎上腺功能不全的補充。"]}},
+ "prednisolone 5 = methylprednisolone 4 = hydrocortisone 20 = cortisone 25 = dexamethasone 0.75 = betamethasone 0.6 mg","常用等效表（Goodman & Gilman）");
+
+Q("plasmic","gn","PLASMIC 分數（TTP）","血小板低加溶血時估 ADAMTS13 嚴重缺乏","ttp tma adamts13 血栓性血小板低下",
+ [["s1","血小板 <30 ×10⁹/L"],["s2","溶血（網狀紅血球 >2.5%、測不到 haptoglobin 或間接膽紅素 >2 mg/dL）"],["s3","過去一年沒有活動性癌症"],["s4","沒有器官或幹細胞移植"],["s5","MCV <90 fL"],["s6","INR <1.5"],["s7","Creatinine <2.0 mg/dL"]].map(([k,n])=>I(k,sel(n,YES))),v=>{const s=on(v,"s1","s2","s3","s4","s5","s6","s7"),i=s<=4?0:s===5?1:2;
+ return {c:["ok","mod","warn"][i],v:s,u:"/ 7 分",t:["低風險","中度風險","高風險"][i],rows:[],m:[i===2?"高度懷疑 TTP：先抽 ADAMTS13，不要等報告才開始緊急處理，立即找血液科。":i===1?"送 ADAMTS13，儘快和血液科討論。":"TTP 機會較低，往其他 TMA 原因找。","ADAMTS13 要在輸血漿或血漿置換前抽。"]}},
+ "七項各 1 分；0–4 低、5 中、6–7 高","Bendapudi 2017 Lancet Haematol 4:e157");
+
+/* ---------- AKI／CRRT ---------- */
+const UO=sel("尿量",[["","不明"],["0","沒有減少"],["1","<0.5 mL/kg/h，6 到未滿 12 小時"],["2","<0.5 mL/kg/h，≥12 小時"],["3","<0.3 mL/kg/h ≥24 小時，或無尿 ≥12 小時"]],"");
+Q("aki","aki","KDIGO AKI 分期","Cr、尿量、透析取最高","acute kidney injury 急性腎損傷 分期",
+ [O("cr0"),O("cr"),I("c48",{...num("48 小時內較早的 Cr","mg/dL",.1,30),opt:1}),I("uo",{...UO,opt:1}),I("rrt",sel("已開始腎臟替代治療",YES,"0"))],v=>{
+ const Z=has(v.cr0,v.cr),q=Z?t9(v.cr/v.cr0):0,d=has(v.c48,v.cr)?t9(v.cr-v.c48):undefined,r=d!==undefined&&d>=.3,a=q>=1.5||r,sc=v.rrt==="1"||q>=3||(a&&v.cr>=4)?3:q>=2?2:a?1:0,su=+(v.uo||0),s=Math.max(sc,su),lack=[Z?"":"基準與目前 Cr",d===undefined?"48 小時內的 Cr 變化":"",has(v.uo)?"":"尿量"].filter(Boolean);
+ return {c:[lack.length?"na":"ok","mod","warn","warn"][s],v:s?`第 ${s} 期`:lack.length?"目前資料未達 AKI":"未達 AKI",u:"",t:s?(sc===su?"Cr 與尿量標準相同":sc>su?"依 Cr 或透析標準":"依尿量標準"):lack.length?`還缺 ${lack.join("、")}，不能完全排除`:"",rows:[...(Z?[row("Cr 倍數",fx(q,2),"× 基準")]:[]),...(d!==undefined?[row("48 小時內上升",fx(d,2),"mg/dL")]:[])],m:["Cr 上升 1.5 倍要在 7 天內發生。基準值不明時判讀要保守。",...(s>=2?["檢查容積、阻塞、腎毒性藥物，並依腎功能調整劑量。"]:[])]}},
+ "1 期：1.5–1.9 倍或 48 小時內 +0.3；2 期：2.0–2.9 倍；3 期：≥3 倍、已符合 AKI 且 Cr ≥4.0，或開始腎臟替代治療；尿量另計","KDIGO 2012 AKI 指引 Kidney Int Suppl 2:1",
+ v=>has(v.cr0,v.cr)||has(v.c48,v.cr)||has(v.uo)||v.rrt==="1"?null:"基準與目前 Cr、48 小時內的 Cr、尿量或透析，至少一種");
+
+Q("fe","aki","排泄分率（Na、尿素、尿酸、K、P、Mg、Ca）","有填血、尿配對就會算","fena feurea feua fractional excretion 腎前性 siadh",
+ ["cr","ucr",...["na","una","bun","uun","ua","uua","k","uk","phos","uph","mg","umg","ca","uca"].map(O)],v=>{
+ const L=[["na","una","FENa",2,"<1% 支持腎前性；利尿劑、CKD 時不可靠"],["bun","uun","FEurea",1,"<35% 支持腎前性，>50% 支持腎性"],["ua","uua","FE 尿酸",1,"低血鈉時 >12% 支持 SIADH，<8% 偏容積不足"],["k","uk","FEK",1,"沒有單一切點，搭配尿 K/Cr 判讀"],["phos","uph","FE 磷",1,"低血磷時 >5% 表示腎臟流失"],["mg","umg","FEMg",1,"低血鎂時 >4% 偏腎臟流失、<2% 偏腎外流失"],["ca","uca","FECa",2,"高血鈣時 <1% 要想到 FHH"]],
+ r=L.filter(x=>has(v[x[0]],v[x[1]])).map(([p,u,n,d,s])=>row(n,fx(100*v[u]*v.cr/((p==="mg"?.7:1)*v[p]*v.ucr),d),"%",s));
+ return {c:"na",v:r[0].v,u:"%",t:r[0].l+"："+r[0].s,rows:r.slice(1),m:["血和尿要同時採。","CKD、敗血症、利尿劑、阻塞時，排泄分率不能單獨用來區分腎前性和腎性。"]}},
+ "FE =（尿 X × 血 Cr）÷（血 X × 尿 Cr）× 100；Mg 的分母再乘 0.7（可過濾比例）","Espinel 1976 JAMA 236:579；Carvounis 2002 Kidney Int 62:2223；Fenske 2008 JCEM 93:2991；Elisaf 1997 Magnes Res 10:315",
+ v=>[["na","una"],["bun","uun"],["ua","uua"],["k","uk"],["phos","uph"],["mg","umg"],["ca","uca"]].some(([a,b])=>has(v[a],v[b]))?null:"至少一組血清與尿液的配對");
+
+Q("kegfr","aki","Kinetic eGFR","Cr 還在變動時估目前的 GFR","動態 腎絲球 chen aki 調藥",
+ ["sex","age","cr0",I("k1",num("第一次 Cr","mg/dL",.1,30)),I("k2",num("第二次 Cr","mg/dL",.1,30)),I("kh",num("間隔","小時",1,168)),I("kd",{...num("無尿時每天最多上升","mg/dL",.3,6),def:1.5})],v=>{
+ const b=ckd21(v.cr0,v.age,v.sex==="F"),d=v.k2-v.k1,k=v.cr0*b/((v.k1+v.k2)/2)*(1-24*d/(v.kh*v.kd));
+ return {c:k<30?"warn":k<60?"mod":"ok",v:fx(Math.max(k,0),0),u:"mL/min/1.73m²",t:d>0?"Cr 上升中，一般 eGFR 會高估腎功能":d<0?"Cr 下降中，一般 eGFR 會低估腎功能":"Cr 沒有變化",rows:[row("基準 eGFR",fx(b,0),"mL/min/1.73m²"),row("第二次 Cr 的一般 eGFR",fx(ckd21(v.k2,v.age,v.sex==="F"),0),"mL/min/1.73m²")],m:[...(k<=0?["上升速度已達假設上限：幾乎沒有過濾，或每日最大上升值設得太低。"]:[]),"每日最大上升預設 1.5 mg/dL 是常用計算器的設定，肌肉量大或橫紋肌溶解要調高。容積變化大時誤差更大。"]}},
+ "KeGFR =（基準 Cr × 基準 eGFR ÷ 平均 Cr）×［1 − 24 × ΔCr ÷（間隔小時 × 每日最大上升）］","Chen 2013 JASN 24:877");
+
+Q("fst","aki","Furosemide stress test","AKI 第 1–2 期，劑量與 2 小時尿量","lasix 利尿劑 壓力測試",
+ ["wt",I("fx7",sel("過去 7 天用過 loop diuretic",YES)),I("u2",{...num("給藥後 2 小時總尿量","mL",0,5000),opt:1})],v=>{const d=v.wt*(v.fx7==="1"?1.5:1),h=has(v.u2);
+ return {c:h?(v.u2<200?"warn":"ok"):"na",v:fx(d,0),u:"mg IV",t:h?(v.u2<200?"2 小時尿量 <200 mL：進展到第 3 期的風險高":"2 小時尿量 ≥200 mL：進展風險較低"):"單次 furosemide 劑量",rows:[],m:["容積不足要先補，容積正常才做；低血壓、低血鉀、尿路阻塞不適合；原始研究排除基準 eGFR <30。高劑量要慢慢推（≤4 mg/min），避免耳毒性。做完注意補回尿量與電解質。"]}},
+ "沒用過 1.0 mg/kg；7 天內用過 1.5 mg/kg；前 2 小時總尿量切點 200 mL","Chawla 2013 Crit Care 17:R207");
+
+Q("crrt","aki","CRRT 劑量與過濾分率","含前稀釋校正與停機時間","cvvh cvvhdf effluent filtration fraction 連續性透析",
+ ["wt","hct",I("qb",num("血流 Qb","mL/min",30,500)),I("pre",{...num("前稀釋（含 PBP、citrate）","mL/h",0,10000),def:0}),I("post",{...num("後稀釋","mL/h",0,10000),def:0}),I("qd",{...num("透析液","mL/h",0,10000),def:0}),I("uf",{...num("淨脫水","mL/h",0,2000),def:0}),I("hrs",{...num("每天實際運轉","小時",1,24),def:24})],v=>{
+ const qp=v.qb*60*(1-v.hct/100),E=v.pre+v.post+v.qd+v.uf,g=qp/(qp+v.pre),p=E/v.wt,d=p*g*v.hrs/24,ff=100*(v.pre+v.post+v.uf)/(qp+v.pre);
+ return {c:d<20||ff>25?"warn":"ok",v:fx(d,1),u:"mL/kg/h",t:"推估實際送達劑量",rows:[row("處方劑量",fx(p,1),"mL/kg/h",`總廢液 ${fx(E,0)} mL/h`),row("前稀釋校正係數",fx(g,2)),row("過濾分率",fx(ff,0),"%",ff>25?"偏高，容易凝管":"25% 以內"),row("送達 25 mL/kg/h 需要的廢液量",fx(25*v.wt/(g*v.hrs/24),0),"mL/h","以目前前稀釋量估算")],m:[d<20?"低於 KDIGO 建議的送達劑量 20–25 mL/kg/h。":d>30?"高於一般目標：注意低血磷、低血鉀和抗生素被清除。":"在一般目標附近（KDIGO 送達 20–25 mL/kg/h）。",...(v.uf/v.wt>1.75?["淨脫水 >1.75 mL/kg/h，觀察性研究和較高死亡率有關。"]:[])]}},
+ "廢液量 = 前＋後稀釋＋透析液＋淨脫水；校正係數 = Qp ÷（Qp + 前稀釋）；FF =（前＋後稀釋＋淨脫水）÷（Qp + 前稀釋）；Qp = Qb × 60 ×（1 − Hct）","KDIGO 2012 AKI 指引；Murugan 2019 JAMA Netw Open 2:e195418",
+ v=>v.pre+v.post+v.qd+v.uf>0?null:"至少一項流量（前稀釋、後稀釋、透析液或淨脫水）");
+
+Q("mehran","aki","Mehran 2 顯影劑 AKI 風險","心導管（PCI）前後","contrast nephropathy pci 顯影劑 造影劑 心導管",
+ [I("mp",sel("臨床表現",[["0","無症狀或穩定型心絞痛"],["2","不穩定型心絞痛"],["4","NSTEMI"],["8","STEMI"]])),"age","egfr","hb","bg",I("md",sel("糖尿病",[["0","沒有"],["1","有，沒打胰島素"],["2","有，打胰島素"]])),I("m1",chk("LVEF <40%")),I("m2",chk("就診時有心衰竭")),I("cv",{...num("顯影劑量（術後填）","mL",0,2000),opt:1}),I("m3",chk("術中或術後出血（術後）")),I("m4",chk("術後血流慢或無血流（術後）")),I("m5",chk("複雜病灶（術後）"))],v=>{
+ const a=+v.mp+ +v.md+(v.egfr<30?4:v.egfr<60?1:0)+(v.hb<11?1:0)+(has(v.bg)&&v.bg>=150?1:0)+(v.age>75?1:0)+2*on(v,"m1")+on(v,"m2"),post=has(v.cv)||on(v,"m3","m4","m5")>0,b=a+(post?(v.cv>=300?4:v.cv>=200?2:v.cv>=100?1:0)+4*on(v,"m3")+2*on(v,"m4")+on(v,"m5"):0),i=b<=2?0:b<=7?1:b<=11?2:3;
+ return {c:["ok","mod","warn","warn"][i],v:b,u:"分",t:["低","中度","高","極高"][i]+"風險"+(post?"（含術後項目）":"（術前）"),rows:post?[row("術前分數",a,"分")]:[],m:["只適用 PCI 的動脈內顯影劑；不能套用到 CT 靜脈注射，也不適用長期透析病人。","不要因為擔心 AKI 延誤該做的緊急 PCI。",]}},
+ "0–2 低、3–7 中、8–11 高、≥12 極高；年齡 >75 歲加 1 分","Mehran 2021 Lancet 398:1974",
+ v=>on(v,"m3","m4","m5")&&!has(v.cv)?"顯影劑量（勾了術後項目就要填）":null);
+
+Q("rhabdo","aki","McMahon 橫紋肌溶解分數","需要透析或院內死亡的風險","rhabdomyolysis ck cpk 橫紋肌溶解",
+ ["age","sex","cr","ca","phos","hco3",I("c1",chk("CPK >40,000 U/L")),I("c2",chk("原因不是癲癇、暈厥、運動、statin 或肌炎"))],v=>{
+ const s=(v.age>80?3:v.age>70?2.5:v.age>50?1.5:0)+(v.sex==="F"?1:0)+(v.cr>2.2?3:v.cr>=1.4?1.5:0)+(v.ca<7.5?2:0)+(v.phos>5.4?3:v.phos>=4?1.5:0)+(v.hco3<19?2:0)+2*on(v,"c1")+3*on(v,"c2"),i=s<5?0:s<=10?1:2;
+ return {c:["ok","mod","warn"][i],v:s,u:"分",t:["低風險（<5）","中間（5–10）","高風險（>10）"][i],rows:[],m:["用入院第一組數值；適用 CPK >5000 U/L 的住院病人。",...(i===2?["高風險：及早考慮加護照護並準備腎臟替代治療。"]:[]),...(v.ca<7.5?["低血鈣沒有症狀或心電圖變化時先不補，恢復期可能反彈成高血鈣。"]:[])]}},
+ "年齡 51–70／71–80／>80：1.5／2.5／3；女 1；Cr 1.4–2.2／>2.2：1.5／3；Ca <7.5：2；CPK >40,000：2；原因 3；P 4.0–5.4／>5.4：1.5／3；HCO₃⁻ <19：2","McMahon 2013 JAMA Intern Med 173:1821");
+
+Q("nrpe","aki","利尿劑反應預測（單次尿鈉）","IV loop diuretic 後估 6 小時排鈉","natriuretic response furosemide 心衰竭 利尿劑抗性 尿鈉",
+ ["egfr","cr","ht","wt","una","ucr"],v=>{const o=v.egfr*bsaD(v.ht,v.wt)/1.73*v.cr/v.ucr*60*3.25,x=o*v.una/1000,i=x<50?0:x<100?1:x<=150?2:3;
+ return {c:["warn","mod","ok","ok"][i],v:fx(x,0),u:"mmol／6 小時",t:["反應差（<50）","反應不足（50–99）","可接受（100–150）","反應好（>150）"][i],rows:[row("推估 6 小時尿量",fx(o,0),"mL")],m:["用於急性失代償心衰竭。尿要在 IV loop diuretic 後約 1–2 小時留。Cr 正在變動時不準。",...(i<2?["反應不足：考慮提高下一劑劑量並重測。"]:[])]}},
+ "排鈉 mmol = eGFR × BSA/1.73 ×（血 Cr ÷ 尿 Cr）× 60 × 3.25 × 尿 Na ÷ 1000","Testani 2016 Circ Heart Fail 9:e002370；Rao 2021 JACC 77:695");
+
+Q("vexus","aki","VExUS 靜脈鬱血分級","IVC 加肝、門、腎靜脈 Doppler","venous excess ultrasound pocus 鬱血 超音波",
+ [I("vi",sel("IVC 直徑",[["0","<2 cm"],["1","≥2 cm"]])),...[["vh","肝靜脈","S 波大於 D 波","S 波小於 D 波","S 波逆流"],["vp","門靜脈脈動比例","<30%","30–49%","≥50%"],["vr","腎內靜脈","連續","不連續，有 S 和 D 波","只有 D 波"]].map(([k,n,a,b,c])=>I(k,{...sel(n,[["0",a+"（正常）"],["1",b+"（輕度）"],["2",c+"（重度）"]]),opt:1}))],v=>{const k=["vh","vp","vr"].filter(x=>v[x]==="2").length,g=v.vi==="0"?0:k>1?3:k?2:1;
+ return {c:["ok","na","mod","warn"][g],v:"Grade "+g,u:"",t:["沒有鬱血","輕度鬱血","中度鬱血","重度鬱血"][g],rows:g?[row("重度波形",k,"條")]:[],m:["原始研究是心臟手術後病人。三尖瓣逆流、肝硬化會干擾波形；追蹤變化比單次重要。"]}},
+ "IVC <2 cm 為 0；≥2 cm 時，沒有重度波形 1、一條 2、兩條以上 3；門脈脈動比例 =（最大 − 最小流速）÷ 最大","Beaubien-Souligny 2020 Ultrasound J 12:16",
+ v=>v.vi==="0"||has(v.vh,v.vp,v.vr)?null:"肝、門、腎三條靜脈的波形");
+
+Q("cisaki","aki","Cisplatin 腎毒性風險","給藥後 14 天內嚴重 AKI","cisplatin 順鉑 化療 腎毒性",
+ [I("cd",num("這次總劑量（不是 mg/m²）","mg",5,500)),"age","hb","wbc","alb","mg",I("h1",chk("高血壓")),I("h2",chk("糖尿病")),I("h3",chk("抽菸（現在或曾經）"))],v=>{const d=v.cd,
+ s=(v.age>70?4.5:v.age>60?3.5:v.age>45?2.5:0)+(d>200?9.5:d>150?7.5:d>125?5:d>100?3:d>75?2.5:d>50?2:0)+(v.hb<11?1.5:v.hb<12?1:0)+(v.wbc>12?1.5:0)+(v.alb<3.3?1.5:v.alb<=3.8?1:0)+(v.mg<2?1:0)+on(v,"h1","h2","h3"),i=s<6?0:s<10?1:s<16?2:3;
+ return {c:["ok","mod","warn","warn"][i],v:s,u:"分",t:["低","中度","高","極高"][i]+"風險",rows:[row("推導世代的 AKI 發生率",["約 1","約 3–4","約 7–16","約 23"][i],"%","讀自原文圖 2")],m:["分數沒有納入 Cr；原本 eGFR 低的人實際風險更高。",...(v.mg<2?["Mg <2.0 mg/dL：可以先矯正。"]:[]),...(i>1?["和腫瘤科討論減量、分次或換藥，並安排補水與追蹤。"]:[])]}},
+ "年齡 46–60／61–70／>70：2.5／3.5／4.5；劑量 51–75／76–100／101–125／126–150／151–200／>200 mg：2／2.5／3／5／7.5／9.5；Hb 11–11.9／<11：1／1.5；WBC >12：1.5；albumin 3.3–3.8／<3.3：1／1.5；Mg <2：1；高血壓、糖尿病、抽菸各 1","Gupta 2024 BMJ 384:e077169");
+
+Q("ain","aki","急性間質性腎炎（AIN）機率","考慮切片前的估計","interstitial nephritis 切片 間質性腎炎",
+ ["cr","bun",I("sg",num("尿比重","",1,1.06)),I("dp",sel("試紙尿蛋白",[["1","1+ 以下"],["0","2+ 以上"]])),I("pv",{...num("本院切片中 AIN 比例","%",1,90),def:23})],v=>{const z=.8367518*Math.log(v.cr)-.9181938*Math.log(v.bun/v.cr)-50.1203*(v.sg-1)+(v.dp==="1"?.9360127:0)+Math.log(v.pv/23)+.770398,p=100/(1+Math.exp(-z));
+ return {c:p<5?"ok":p<30?"mod":"warn",v:fx(p,0),u:"%",t:"推估切片會是 AIN 的機率",rows:[row("BUN/Cr",fx(v.bun/v.cr,1))],m:["只用在考慮切片的 AKI；不能取代切片，也不適用懷疑腎絲球腎炎的病人。","先檢查 PPI、抗生素、NSAID、免疫檢查點抑制劑等可疑藥物。"]}},
+ "logit = 0.8368 ln(Cr) − 0.9182 ln(BUN/Cr) − 50.12（尿比重 − 1）+ 0.9360（尿蛋白 1+ 以下）+ ln（本院比例 ÷ 23%）+ 0.7704","Moledina 2022 Nephrol Dial Transplant 37:2214");
+
+Q("ici","aki","免疫治療腎炎分級","免疫檢查點抑制劑相關 AKI","ici irae checkpoint pembrolizumab nivolumab 免疫治療 腎炎",
+ ["cr0","cr",O("wt"),I("r1",chk("需要透析或危及生命"))],v=>{const q=t9(v.cr/v.cr0),d=t9(v.cr-v.cr0),g=on(v,"r1")||q>=6?4:q>3||(v.cr>4&&q>=1.5)?3:q>2?2:q>=1.5||d>.3?1:0,w=has(v.wt),D=(a,b)=>w?`${fx(a*v.wt,0)}–${fx(b*v.wt,0)}`:`${a}–${b}`;
+ return {c:["ok","mod","mod","warn","warn"][g],v:g?`Grade ${g}`:"未達 1 級",u:"",t:["","考慮暫停免疫治療，先排除其他原因","暫停免疫治療","先停用；確認是免疫治療造成時，建議永久停用","先停用；確認是免疫治療造成時，建議永久停用"][g],rows:[row("Cr 倍數",fx(q,2),"× 基準"),...(g>1?[row("Prednisolone 起始（排除其他原因後）",g===2?D(.5,1):D(1,2),w?"mg/天":"mg/kg/天")]:[])],m:["先排除脫水、阻塞、顯影劑、PPI、NSAID、抗生素。治療由腫瘤科和腎臟科共同決定。","Cr >4.0 這一條限定至少上升 1.5 倍，避免高估 CKD 病人（本頁設定）。"]}},
+ "1 級 1.5–2 倍或上升 >0.3；2 級 >2–3 倍；3 級 >3 倍或 >4.0 mg/dL；4 級 ≥6 倍、需透析或危及生命","ASCO 2021 指引 J Clin Oncol 39:4073");
+
+/* ---------- 鈉與水 ---------- */
+Q("hypona","na","低血鈉補充速度","輸液量、流速和 24 小時上限","hyponatremia 3% saline adrogue 高張食鹽水 低血鈉 補鈉",
+ ["sex","age","wt","na",I("inf",sel("輸液",[["513","3% NaCl"],["154","0.9% NaCl"],["134","Lactated Ringer"]],"513")),I("dn",num("打算升高","mmol/L",.5,20)),I("hr1",num("在多少時間內","小時",1,72)),I("up",{...num("過去 24 小時已經升高","mmol/L",0,30),def:0}),I("hi",sel("去髓鞘高風險（Na ≤105、低血鉀、酒癮、營養不良、肝病）",YES)),I("tbw",TBW)],v=>{
+ const T=tbwFr(v)*v.wt,I0=+v.inf,to=v.na+v.dn,den=I0-to,nm={513:"3% NaCl",154:"0.9% NaCl",134:"Lactated Ringer"}[I0],lo=t9(v.na-v.up)<=105,H=v.hi==="1"||lo,l1=H?8:10,
+ rows=[row("目標 Na",fx(to,1),"mmol/L"),row("上限",H?"每 24 小時 8":"第一天 10，之後每天 8","mmol/L",H?(lo?"起始 Na ≤105 屬去髓鞘高風險":"去髓鞘高風險"):""),row("體內總水",fx(T,1),"L")],
+ no=(t,x)=>({c:"warn",v:"不提供流速",u:"",t,rows,m:[x,"抽搐、昏迷等嚴重症狀不要用這個慢慢算，照急救流程給 3% NaCl 100–150 mL 推注並重驗。"]});
+ if(v.dn/v.hr1>1)return no("每小時上升超過 1 mmol/L","這個工具只算慢慢矯正；這麼快的上升速度只用在嚴重症狀的急救推注。");
+ if(den<=0)return no(`${nm} 沒辦法把 Na 升到 ${fx(to,1)}`,"輸液的 Na 沒有高於目標，輸再多也到不了。");
+ // 流速一律無條件捨去；再用顯示的流速逐日回算，每一天都要在上限內
+ const r0=1000*T*v.dn/den/v.hr1,r=r0<10?Math.floor(t9(r0*10))/10:Math.floor(t9(r0)),na=h=>{const V=r*h/1000;return (T*v.na+V*I0)/(T+V)},day=[];
+ for(let h=0;h<v.hr1;h+=24)day.push(t9(na(Math.min(h+24,v.hr1))-na(h)+(h?0:v.up)));
+ const bad=day.findIndex((x,k)=>x>(k?8:l1));
+ if(bad>=0||(v.hr1<=24&&t9(v.dn+v.up)>l1))return no("超過安全上限，請降低目標",`照這個流速，第 ${Math.max(bad,0)+1} 天會升 ${fx(bad>=0?day[bad]:v.dn+v.up,1)} mmol/L${v.up&&bad<1?"（含已升高的）":""}，超過上限 ${bad>0?8:l1}：有滲透壓性去髓鞘風險。`);
+ if(r*Math.min(v.hr1,24)>3000)return no("需要的輸液量超過每天 3 公升","換濃度較高的輸液，或改用限水、處理病因；容積不足者依臨床補液。");
+ if(r<=0)return no("流速太低，無法設定","把時間縮短或重新設定目標。");
+ return {c:day[0]>8?"mod":"ok",v:r<10?fx(r,1):String(r),u:`mL/h ${nm}`,t:`跑 ${v.hr1} 小時，共 ${fx(r*v.hr1,0)} mL，時間到就停並重驗`,rows:[...rows,row("推估每天上升",day.map(x=>fx(x,1)).join("、"),"mmol/L",v.up?"第一天含已升高的":"")],m:["公式不含尿液流失；原因解除後可能突然大量排水，讓 Na 升太快。每 2–4 小時驗 Na，一超過預定速度就停。",...(day[0]>8?["第一天超過 8：確認沒有低血鉀、酒癮、營養不良、肝病。"]:[]),"抽搐、昏迷等嚴重症狀不要用這個慢慢算，照急救流程給 3% NaCl。"]}},
+ "輸液量 = 體內總水 × 上升值 ÷（輸液 Na＋K − 目標 Na）；3% = 513、0.9% = 154、LR = 134 mmol/L","Adrogué 2000 NEJM 342:1581（改寫成一次算到目標）；歐洲低血鈉指引 2014 Eur J Endocrinol 170:G1；Verbalis 2013 Am J Med 126:S1",v=>v.na<135?null:"目前 Na 要 <135");
+
+Q("hyperna","na","高血鈉自由水缺乏","第一天要補多少水","hypernatremia free water 高血鈉 脫水 補水",
+ ["sex","age","wt","na",I("tn",{...num("目標 Na","mmol/L",135,155),def:140}),I("rt",{...num("每天最多下降","mmol/L",2,24),def:10}),I("ls",{...num("每天額外自由水流失","mL",0,15000),def:0}),I("tbw",TBW)],v=>{const T=tbwFr(v)*v.wt,W=T*(v.na/v.tn-1),d=Math.max(v.na-v.rt,v.tn),x=T*(v.na/d-1)*1000+v.ls;
+ return {c:v.rt>12?"warn":"na",v:fx(x,0),u:"mL／第一天",t:`約 ${fx(x/24,0)} mL/h 的自由水（D5W 或管灌水）；含輸液以外的進水`,rows:[row("總自由水缺乏",fx(W,1),"L"),row("改用 0.45% NaCl",fx((1000*T*(v.na-d)/(d-77)+v.ls/(1-77/d))/24,0),"mL/h","Na 77 mmol/L"),row("體內總水",fx(T,1),"L")],m:[v.rt>12?"慢性高血鈉每天下降太快有腦水腫風險，一般以 10–12 mmol/L 為限。":"血壓不穩先用等張輸液補容積。每 4–6 小時驗 Na。"]}},
+ "缺水量 = 體內總水 ×（Na ÷ 目標 − 1）；第一天 = 體內總水 ×（Na ÷ 第一天終點 − 1）+ 額外流失","Adrogué 2000 NEJM 342:1493",v=>v.na>145&&v.na>v.tn?null:"目前 Na 要 >145，且高於目標");
+
+Q("efwc","na","無電解質水清除率與限水","SIADH 光靠限水夠不夠","electrolyte free water furst siadh 限水",
+ ["na","una","uk",O("uvol")],v=>{const q=t9((v.una+v.uk)/v.na);return {c:q>1?"warn":q>=.5?"mod":"ok",v:fx(q,2),u:"尿／血 電解質比",t:q>1?">1：腎臟在留水，只靠限水效果差":q>=.5?"0.5–1：限水約每天 500 mL":"<0.5：限水約每天 1 L",rows:has(v.uvol)?[row("無電解質水清除率",fx(v.uvol/1000*(1-q),2),"L/天",q>1?"負值：淨留水":q<1?"正值：淨排水":"0：沒有淨排水")]:[],m:["限水量是所有水分的總和，要配合病人實際狀況。"]}},
+ "比值 =（尿 Na + 尿 K）÷ 血 Na；清除率 = 尿量 ×（1 − 比值）","Furst 2000 Am J Med Sci 319:240");
+
+/* ---------- 鉀鈣磷 ---------- */
+Q("ttkg","kcp","尿 K/Cr 與 TTKG","血鉀異常時腎臟反應對不對","potassium 低血鉀 高血鉀 尿鉀 補鉀",
+ ["k","uk","ucr",O("uosm"),O("sosm")],v=>{const q=t9(100*v.uk/v.ucr),rows=[row("尿 K/Cr（SI）",fx(q/8.84,1),"mmol/mmol")],m=[];let ok=false;
+ if(has(v.uosm,v.sosm)){ok=v.uosm>v.sosm;rows.unshift(row("TTKG",fx(v.uk/v.k/(v.uosm/v.sosm),1),"",ok?"":"尿滲透壓沒有高於血清，不能判讀"))}
+ const lo=v.k<3.5,hi=v.k>5;
+ m.push("TTKG 的理論前提已被原作者質疑，以尿 K/Cr 為主。");return {c:lo?(q>13?"warn":"ok"):"na",v:fx(q,0),u:"mEq/g",t:lo?(q>13?"低血鉀而尿 K/Cr >13：支持腎臟流失":"低血鉀而尿 K/Cr ≤13：支持腎外流失、攝取不足或細胞內移"):hi?"高血鉀：尿 K/Cr 沒有公認單一切點，要看 GFR、醛固酮與用藥":"血鉀正常，沒有明確切點",rows,m}},
+ "尿 K/Cr = 尿 K ÷ 尿 Cr（mg/dL）× 100；TTKG =（尿 K ÷ 血 K）÷（尿滲透壓 ÷ 血滲透壓）","Kamel & Halperin 2011 Curr Opin Nephrol Hypertens 20:547");
+
+Q("cccr","kcp","鈣／肌酸酐清除率比（FHH）","高血鈣合併 PTH 不低","fhh pth 副甲狀腺 高血鈣 cccr",
+ ["ca","uca","cr","ucr"],v=>{const q=t9(v.uca*v.cr/(v.ca*v.ucr));return {c:q<.01?"warn":q<=.02?"mod":"ok",v:fx(q,4),u:"",t:q<.01?"<0.01：要考慮家族性低尿鈣高血鈣（FHH）":q<=.02?"0.01–0.02：重疊區，兩者都可能":">0.02：較支持原發性副甲狀腺亢進",rows:[],m:["建議用 24 小時尿。維生素 D 缺乏、thiazide、lithium、CKD 會讓比值偏低；懷疑 FHH 時先做基因檢測再談手術。"]}},
+ "（尿 Ca × 血 Cr）÷（血 Ca × 尿 Cr）","Christensen 2008 Clin Endocrinol 69:713");
+
+Q("tmp","kcp","TmP/GFR 磷再吸收","低血磷是不是腎臟流失","phosphate trp fgf23 低血磷 xlh tio",
+ ["phos","uph","cr","ucr"],v=>{const t=1-v.uph*v.cr/(v.phos*v.ucr),x=t9(t<=.86?t*v.phos:.3*t/(1-.8*t)*v.phos);return {c:x<2.5?"warn":"ok",v:fx(x,1),u:"mg/dL",t:x<2.5?"偏低：支持腎臟流失磷":"沒有明顯腎臟流失",rows:[row("TRP 磷再吸收率",fx(100*t,0),"%"),row("FE 磷",fx(100*(1-t),0),"%")],m:["用空腹、同時採的血和尿。成人參考約 2.5–4.2 mg/dL，依年齡與實驗室不同。","偏低時想 FGF23 相關（靜脈鐵劑、TIO、XLH）、Fanconi 症候群、tenofovir、副甲狀腺亢進。"]}},
+ "TRP = 1 −（尿 P × 血 Cr）÷（血 P × 尿 Cr）；TRP ≤0.86：TRP × P；>0.86：0.3 × TRP ÷（1 − 0.8 × TRP）× P","Payne 1998 Ann Clin Biochem 35:201",v=>v.uph*v.cr<v.phos*v.ucr?null:"可以成立的數值（目前磷排泄分率 ≥100%，請檢查單位）");
+
+/* ---------- 酸鹼 ---------- */
+Q("abg","ab","血液氣體判讀","主要異常、代償、AG、delta ratio","abg winter anion gap 酸中毒 鹼中毒 血氧",
+ ["ph","paco2","hco3",O("na"),O("cl"),O("alb"),I("chr",sel("呼吸性異常病程",[["a","急性"],["c","慢性（3 天以上）"]],"a"))],v=>{
+ const P=v.paco2,H=v.hco3,rows=[],m=[],ex=[],cp=6.1+Math.log10(H/(.0307*P)),lo=v.ph<7.35,hi=v.ph>7.45;let pr;
+ const bad=Math.abs(cp-v.ph)>.06;if(bad)m.push(`三個數字不一致（由 PaCO₂、HCO₃⁻ 推算 pH ${fx(cp,2)}），先檢查有沒有打錯或不是同一管血。`);
+ const cmp=(e,w)=>{rows.push(row("預期 PaCO₂",`${fx(e-w,0)}–${fx(e+w,0)}`,"mmHg"));if(P>e+w)ex.push("合併呼吸性酸中毒");if(P<e-w)ex.push("合併呼吸性鹼中毒")};
+ const resp=()=>{const d=P-40,a=24+(d>0?.1:.2)*d,c=24+(d>0?.35:.4)*d,e=v.chr==="c"?c:a;rows.push(row("預期 HCO₃⁻",`${fx(e-2,0)}–${fx(e+2,0)}`,"mmol/L",v.chr==="c"?"慢性":"急性"));if(H>Math.max(a,c)+2)ex.push("合併代謝性鹼中毒");else if(H<Math.min(a,c)-2)ex.push("合併代謝性酸中毒");else if(Math.abs(H-e)>2)m.push("HCO₃⁻ 介於急性和慢性代償之間：可能慢性加急性，要用病史判斷。")};
+ if(lo){if(H<22&&P>45)pr="代謝性＋呼吸性酸中毒";else if(H<22){pr="代謝性酸中毒";cmp(1.5*H+8,2)}else{pr="呼吸性酸中毒";resp()}}
+ else if(hi){if(H>26&&P<35)pr="代謝性＋呼吸性鹼中毒";else if(H>26){pr="代謝性鹼中毒";cmp(40+.7*(H-24),5)}else{pr="呼吸性鹼中毒";resp()}}
+ else if(H<22&&P<35){const f=[];if(Math.abs(P-(1.5*H+8))<=2)f.push("代償良好的代謝性酸中毒");if(Math.abs(H-(24+.4*(P-40)))<=2)f.push("代償良好的慢性呼吸性鹼中毒");pr=f.length?f.join("或"):"混合：代謝性酸中毒＋呼吸性鹼中毒"}
+ else if(H>26&&P>45){const f=[];if(Math.abs(H-(24+.35*(P-40)))<=2)f.push("代償良好的慢性呼吸性酸中毒");if(Math.abs(P-(40+.7*(H-24)))<=5)f.push("代償良好的代謝性鹼中毒");pr=f.length?f.join("或"):"混合：代謝性鹼中毒＋呼吸性酸中毒"}
+ else pr="沒有明顯酸鹼異常";
+ if(!lo&&!hi&&/混合|代償/.test(pr))m.push("pH 正常時，單純代償和混合異常的數字會重疊，要對照病史。");
+ if(has(v.na,v.cl)){const ag=v.na-v.cl-H,c=t9(has(v.alb)?ag+2.5*(4-v.alb):ag),met=/代謝性酸|代謝性＋呼吸性酸/.test(pr+ex.join());rows.push(row(has(v.alb)?"白蛋白校正 AG":"AG",fx(c,0),"mmol/L",has(v.alb)?`未校正 ${fx(ag,0)}`:"沒填 albumin，低白蛋白時會漏判"));
+  if(c>12){if(met&&H<24)rows.push(row("Delta ratio",fx((c-12)/(24-H),1),"","<1 想合併正常 AG 酸中毒；>2 想合併代謝性鹼中毒；乳酸中毒可到 1.6–1.8"));if(!met&&c>=20)ex.push("可能藏有高 AG 代謝性酸中毒");if(met){m.push("高 AG：想乳酸、酮酸、尿毒、甲醇／乙二醇、水楊酸。");const dr=H<24?t9((c-12)/(24-H)):9;if(dr>2)ex.push("合併代謝性鹼中毒");else if(dr<1)ex.push("合併正常 AG 代謝性酸中毒")}else m.push("AG 偏高，請合併臨床判斷是否有隱藏的代謝性酸中毒。")}
+  else if(met)m.push("正常 AG：想腹瀉、腎小管酸中毒、大量生理食鹽水；接著看尿 AG。")}
+ if(pr==="代謝性鹼中毒")m.push("驗尿 Cl：低（約 <20 mmol/L）想嘔吐或停利尿劑後；不低想正在用利尿劑、醛固酮過多、Bartter／Gitelman。");
+ return {c:bad?"warn":pr==="沒有明顯酸鹼異常"&&!ex.length?"ok":"mod",v:pr,u:"",t:(bad?"三個數字互相不一致，先核對再判讀。":"")+(ex.length?ex.join("；"):"沒有看到其他合併異常"),rows,m}},
+ "代謝性酸：PaCO₂ = 1.5 × HCO₃⁻ + 8 ±2；代謝性鹼：40 + 0.7 ×（HCO₃⁻ − 24）±5；呼吸性酸每 +10 mmHg：HCO₃⁻ +1（急）／+3.5（慢）；呼吸性鹼每 −10：−2（急）／−4（慢）","Berend 2014 NEJM 371:1434；Figge 1998 Crit Care Med 26:1807");
+
+Q("uag","ab","尿陰離子間隙與尿滲透壓間隙","正常 AG 酸中毒的下一步","rta 腎小管酸中毒 nh4 uag uog",
+ ["una","uk","ucl",O("uosm"),O("uun"),O("uglu")],v=>{const a=v.una+v.uk-v.ucl,rows=[],m=[];if(has(v.uosm,v.uun)){const o=v.uosm-(2*(v.una+v.uk)+v.uun/2.8+(v.uglu||0)/18);rows.push(row("尿滲透壓間隙",fx(o,0),"mOsm/kg",o<0?"負值：數值或單位不一致，不能判讀":o<40?"<40：支持銨排泄不足":o>200?">200：支持銨排泄足夠":"40–200：無法確定，各文獻切點不同"),...(o>=0?[row("推估尿 NH₄⁺",fx(o/2,0),"mmol/L")]:[]))}
+ m.push("只在正常 AG 代謝性酸中毒時判讀。尿 Na <25、尿 pH >6.5 或尿中有酮酸、乳酸時 UAG 不可靠，改看尿滲透壓間隙。");return {c:a<0?"ok":"mod",v:fx(a,0),u:"mmol/L",t:a>0?"正值：銨排泄不足，偏 RTA 或 CKD":a<0?"負值：支持銨排泄足夠，偏腹瀉等腎外流失":"0：無法判定",rows,m}},
+ "UAG = 尿 Na + K − Cl；尿滲透壓間隙 = 實測 −［2(Na+K) + 尿素氮/2.8 + 尿糖/18］；NH₄⁺ ≈ 間隙 ÷ 2","Batlle 1988 NEJM 318:594；Kraut 2012 CJASN 7:671");
+
+Q("bicarb","ab","重碳酸缺乏量","換算安瓿與口服量","sodium bicarbonate jusomin 小蘇打 酸中毒",
+ ["wt","hco3",I("th",num("目標 HCO₃⁻","mmol/L",5,28))],v=>{const s=clamp(.4+2.6/v.hco3,.5,1),d=s*v.wt*(v.th-v.hco3);return {c:"na",v:fx(d,0),u:"mmol",t:"估算總缺乏量，不是一次給完",rows:[row("7% NaHCO₃ 20 mL",fx(d/16.67,1),"支","每支 16.7 mmol"),row("8.4% NaHCO₃",fx(d,0),"mL"),row("口服 NaHCO₃",fx(d*.084,1),"g"),row("分布體積",fx(s,2),"× 體重")],m:["這是理論缺乏量，不是處方：先確認是代謝性酸中毒並治療病因。","DKA 不例行給重碳酸（2024 共識：pH <7.0 才考慮）；乳酸中毒、呼吸性酸中毒也不能照這個數字補。","真的要補時分次給、每次重驗；注意容積過載、低血鉀、低游離鈣、CO₂ 滯留。"]}},
+ "分布體積 =（0.4 + 2.6 ÷ HCO₃⁻）× 體重，本頁限制在 0.5–1.0；缺乏量 = 分布體積 ×（目標 − 目前）","Fernandez 1989 Kidney Int 36:747",v=>v.th>v.hco3?null:"目標要高於目前的 HCO₃⁻");
+
+/* ---------- 透析／血漿置換 ---------- */
+const gfac=(N,ps)=>{const D=N===2?(ps==="b"?4:3):N===3?(ps==="b"?3:2):(ps==="b"?2:1);return {2:{3:.0055,4:.0045},3:{2:.008,3:.006},4:{1:.0155,2:.009},5:{1:.0175,2:.0095},6:{1:.0175,2:.0095}}[N][D]};
+Q("ktv","rrt","血液透析 Kt/V","spKt/V、eKt/V、stdKt/V、URR、nPCR","hemodialysis daugirdas urr npcr 血液透析 適量",
+ [I("b1",num("透析前 BUN","mg/dL",5,300)),I("b2",num("透析後 BUN","mg/dL",1,200)),I("hd",num("透析時間","小時",1,12)),I("ufl",{...num("脫水量","L",0,10),def:0}),I("wt",{n:"透析後體重"}),I("fq",sel("每週次數",[["2","2"],["3","3"],["4","4"],["5","5"],["6","6"]],"3")),I("ps",sel("抽血時機",[["b","週初（長間隔後）"],["m","週中"],["e","週末"]],"m")),I("ac",sel("血管通路",[["a","AVF／AVG"],["v","導管"]],"a")),O("sex"),O("age"),O("ht"),I("kru",{...num("殘餘腎尿素清除率 Kru","mL/min",0,20),opt:1})],v=>{
+ const R=v.b2/v.b1,t=v.hd,N=+v.fq,D=N===2?(v.ps==="b"?4:3):N===3?(v.ps==="b"?3:2):(v.ps==="b"?2:1),G={2:{3:.0055,4:.0045},3:{2:.008,3:.006},4:{1:.0155,2:.009},5:{1:.0175,2:.0095},6:{1:.0175,2:.0095}}[N][D];
+ const sp=-Math.log(R-G*t)+(4-3.5*R)*v.ufl/v.wt,cath=v.ac==="v",e=sp*t*60/(t*60+(cath?22:35)),a=1-Math.exp(-e),S=168*a/t/(a/e+168/(N*t)-1),urr=100*(1-R),uf=1000*v.ufl/v.wt/t,rows=[row("eKt/V（Tattersall）",fx(e,2)),row("stdKt/V（不含殘腎）",fx(S,2),"每週")],m=[];
+ if(has(v.age,v.ht)&&v.sex){const V=watsonV(v.sex==="F",v.age,v.ht,v.wt),X=S/(1-.74/N*(v.ufl*N/V))+(v.kru||0)*10.08/V;rows.push(row("stdKt/V（含脫水與 Kru）",fx(X,2),"每週",X>=2.3?"達目標 2.3":X>=2.1?"過最低標 2.1，未達目標 2.3":"低於最低標 2.1"),row("Watson 體內水量",fx(V,1),"L"))}
+ rows.push(row("URR",fx(urr,0),"%"),row("脫水速率",fx(uf,1),"mL/kg/h",uf>13?"超過 13":""));
+ if(N===3){const c={b:[36.3,5.48,53.5],m:[25.8,1.15,56.4],e:[16.3,4.3,56.6]}[v.ps];rows.push(row("nPCR",fx(v.b1/(c[0]+c[1]*sp+c[2]/sp)+.168,2),"g/kg/天","沒有明顯殘腎時適用"))}
+ m.push(N===3?"每週 3 次：目標 spKt/V 1.4，最低 1.2（KDOQI 2015，Kru <2 mL/min 時）。":"不是每週 3 次時，以 stdKt/V 判斷。");
+ return {c:N===3?(sp>=1.4?"ok":sp>=1.2?"mod":"warn"):"na",v:fx(sp,2),u:"spKt/V",t:"單次透析尿素清除",rows,m}},
+ "spKt/V = −ln(R − GFAC × t) +（4 − 3.5R）× UF/W（每週 3 次 GFAC 0.008，長間隔後 0.006）；eKt/V = spKt/V × t ÷（t + 35 分；導管 22 分）；stdKt/V 用 Leypoldt 式，再依 KDOQI 2015 加計脫水與 Kru × 10.08/V","Daugirdas 1993 JASN 4:1205、2013 NDT 28:2156；KDOQI 2015 AJKD 66:884",v=>v.b2<v.b1&&v.b2/v.b1-gfac(+v.fq,v.ps)*v.hd>0?null:"合理的透析前後 BUN（透析後要低於透析前）");
+
+Q("kru","rrt","殘餘腎尿素清除率 Kru","兩次透析之間收尿","residual kidney 殘餘腎功能 遞增透析",
+ [I("kv",num("收集的尿量","mL",10,15000)),I("kt",num("收集時間","小時",6,120)),"uun",I("b2",num("收尿開始時 BUN（上次透析後）","mg/dL",1,200)),I("b1",num("收尿結束時 BUN（這次透析前）","mg/dL",5,300))],v=>{const k=v.uun*v.kv/(v.kt*60*(v.b1+v.b2)/2);
+ return {c:k>=2?"ok":"mod",v:fx(k,1),u:"mL/min",t:k>=2?"≥2：可和腎臟科討論減少透析劑量":"<2：每週 3 次時，單次至少 3 小時",rows:[row("每日尿量",fx(v.kv/v.kt*24,0),"mL")],m:["用前後 BUN 平均是簡化算法，會略為高估；殘腎會下降，要定期重測。"]}},
+ "Kru = 尿 尿素氮 × 尿量 ÷（收集分鐘 × 前後 BUN 平均）","KDOQI 2015 AJKD 66:884");
+
+Q("ufr","rrt","脫水速率","反推至少要透析多久","ultrafiltration idwg 乾體重 脫水",[I("wt",{n:"乾體重"}),I("ufl",num("要脫的水","L",.1,12)),I("hd",num("預計時間","小時",1,12))],v=>{const u=t9(1000*v.ufl/v.wt/v.hd),h=x=>{const q=Math.ceil(t9(1000*v.ufl/(x*v.wt)*60));return `${Math.floor(q/60)} 小時 ${q%60} 分`};
+ return {c:u>13?"warn":u>10?"mod":"ok",v:fx(u,1),u:"mL/kg/h",t:u>13?"超過 13：觀察性研究和較高死亡率有關":u>10?"10–13：心衰竭或透析中低血壓的人要更慢":"10 以內",rows:[row("不超過 13 至少要",h(13)),row("不超過 10 至少要",h(10)),row("照預計時間最多脫",fx(13*v.wt*v.hd/1000,1),"L","以 13 計")],m:[]}},
+ "脫水量 mL ÷ 乾體重 kg ÷ 小時","Flythe 2011 Kidney Int 79:250");
+
+Q("pdktv","rrt","腹膜透析 Kt/V 與 CCr","腹膜與殘腎分開列","peritoneal capd apd 腹透 腹膜透析",
+ ["sex","age","ht","wt","bun","cr",I("dv",num("24 小時引流總量","L",1,40)),I("dun",num("透析液尿素氮","mg/dL",1,250)),I("dcr",num("透析液 Cr（已校正葡萄糖）","mg/dL",.1,30)),I("an",sel("殘餘尿量",[["1","有尿，要一起算"],["0","無尿（<100 mL/天）"]])),O("uvol"),O("uun"),O("ucr")],v=>{if(v.an==="0")v={...v,uvol:undefined,uun:undefined,ucr:undefined};const V=watsonV(v.sex==="F",v.age,v.ht,v.wt),B=bsaD(v.ht,v.wt),L=(v.uvol||0)/1000,ku=has(v.uvol,v.uun)?v.uun*L/v.bun:0,kc=has(v.uvol,v.ucr)?v.ucr*L/v.cr:0,full=has(v.uvol,v.uun,v.ucr),p=7*v.dun*v.dv/v.bun/V,r=7*ku/V,cp=7*v.dcr*v.dv/v.cr*1.73/B,c=full?7*(ku+kc)/2*1.73/B:0,un=(v.dun*v.dv*10+(has(v.uun)?v.uun*L*10:0))/1000,pna=10.76*(.69*un+1.46);
+ return {c:t9(p+r)>=1.7?"ok":"mod",v:fx(p+r,2),u:"每週總 Kt/V",t:`腹膜 ${fx(p,2)}＋殘腎 ${fx(r,2)}`,rows:[row("每週總 CCr",fx(cp+c,0),"L/1.73m²",`腹膜 ${fx(cp,0)}＋殘腎 ${fx(c,0)}`),row("nPNA",fx(pna/(V/.58),2),"g/kg/天"),...(full?[row("殘餘 GFR",fx((ku+kc)/2*1000/1440,1),"mL/min","尿素與 Cr 清除率平均")]:[]),row("Watson 體內水量",fx(V,1),"L")],m:["1.7 是過去常用的最低目標；ISPD 2020 強調症狀、容積、營養與生活品質，不只看數字。",]}},
+ "Kt/V = 7 ×（透析液/血 尿素 × 引流量 + 尿尿素清除）÷ Watson V；PNA = 10.76 ×（0.69 × 尿素氮排出 + 1.46），以 V ÷ 0.58 標準化","Watson 1980 Am J Clin Nutr 33:27；ISPD 2020 Perit Dial Int 40:244",v=>v.an==="0"||has(v.uvol,v.uun,v.ucr)?null:"24 小時尿量、尿 尿素氮、尿 Creatinine（有尿就要填）");
+
+Q("pet","rrt","PET 腹膜平衡試驗","4 小時 D/P Cr 與超過濾","peritoneal equilibration 腹膜 通透性",
+ ["cr",I("dc",num("4 小時透析液 Cr（已校正葡萄糖）","mg/dL",.1,30)),I("g0",{...num("0 小時透析液葡萄糖","mg/dL",200,6000),opt:1}),I("g4",{...num("4 小時透析液葡萄糖","mg/dL",20,5000),opt:1}),I("pg",sel("葡萄糖濃度",[["2.5","2.5%"],["4.25","4.25%"]],"2.5")),I("pu",{...num("4 小時淨脫水","mL",-1500,3000),opt:1})],v=>{const q=t9(v.dc/v.cr),i=q>.81?0:q>=.65?1:q>=.5?2:3,m=[["水分很快被吸收：留置時間要短，優先 APD；長留置考慮 icodextrin。","多數 CAPD 或 APD 都適合，長留置留意回吸收。","適合 CAPD，或 APD 加白天留置。","需要長留置、大容量；殘腎消失後可能不夠。"][i]];
+ if(has(v.pu)){const c=v.pg==="4.25"?400:100;m.push(v.pu<c?`4 小時淨脫水 <${c} mL（${v.pg}%）：符合超過濾不足，先排除滲漏與導管位置。`:"淨脫水量沒有不足。")}
+ return {c:"na",v:fx(q,2),u:"D/P Cr",t:["高通透（fast）","高平均","低平均","低通透（slow）"][i],rows:has(v.g0,v.g4)?[row("D₄/D₀ 葡萄糖",fx(v.g4/v.g0,2))]:[],m}},
+ "D/P Cr：>0.81 高、0.65–0.81 高平均、0.50–0.64 低平均、<0.50 低；超過濾不足：4.25% <400 mL、2.5% <100 mL","Twardowski 1987 Perit Dial Bull 7:138；Morelle 2021 Perit Dial Int 41:352",v=>v.dc<=v.cr*1.1?null:"合理的 Cr（透析液高於血清，請確認有沒有校正葡萄糖或填反）");
+
+Q("tpe","rrt","血漿置換處方","血漿量、移除率、白蛋白用量","plasma exchange plasmapheresis nadler 血漿置換 換血漿",
+ ["sex","ht","wt","hct",I("x",sel("置換幾倍血漿量",[["1","1.0"],["1.25","1.25"],["1.5","1.5"]],"1")),I("rf",sel("置換液",[["a","5% 或 4% 白蛋白"],["p","血漿（TTP 等）"]])),I("ac2",sel("白蛋白置換液濃度",[["4","4%"],["5","5%"]],"5")),I("as",sel("白蛋白原液（50 mL）",[["20","20%"],["25","25%"]],"25"))],v=>{const h=(v.ht/100)**3,B=v.sex==="F"?.3561*h+.03308*v.wt+.1833:.3669*h+.03219*v.wt+.6041,P=B*(1-v.hct/100),x=+v.x,E=P*x*1000,g=E* +v.ac2/100,b=Math.ceil(t9(g/(+v.as/2)));
+ return {c:"na",v:fx(E,0),u:"mL",t:`單次置換量；血管內物質約移除 ${fx(100*(1-Math.exp(-x)),0)}%`,rows:[row("血漿量（Nadler）",fx(P*1000,0),"mL"),row("總血量",fx(B,2),"L"),...(v.rf==="a"?[row("白蛋白",fx(g,0),"g",`抽 ${v.as}% 原液 ${fx(g/(+v.as/100),0)} mL，備藥約 ${b} 瓶`),row("稀釋用電解質液",fx(E-g/(+v.as/100),0),"mL")]:[row("血漿",fx(E,0),"mL","新鮮冷凍血漿等含 ADAMTS13 的血漿")])],m:["白蛋白不可以用注射用水稀釋，會溶血。","TTP 的置換液要用血漿，不可以只用白蛋白；出血風險高時最後一部分改用血漿。監測游離鈣與 fibrinogen。"]}},
+ "Nadler：男 0.3669 × 身高³ + 0.03219 × 體重 + 0.6041；女 0.3561 × 身高³ + 0.03308 × 體重 + 0.1833；移除率 = 1 − e^(−倍數)","Nadler 1962 Surgery 51:224；ASFA 2023 J Clin Apher 38:77");
+
+/* ---------- 貧血／營養／CKD 用藥 ---------- */
+Q("iron","ane","TSAT 與總缺鐵量","CKD 貧血要不要補鐵","iron ferritin tibc ganzoni 缺鐵 鐵劑",
+ ["fe","tibc","fer",I("pt",sel("病人",[["nd","CKD 未透析或腹膜透析"],["hd","血液透析"],["no","沒有 CKD"]])),O("wt"),O("hb"),I("hbt",{...num("目標 Hb","g/dL",8,16),opt:1})],v=>{const t=t9(100*v.fe/v.tibc),rows=[];let s,c="na";const hold=v.fer>700||t>=40;
+ if(v.pt==="no")s=v.fer<30?"Ferritin <30：缺鐵":t<20?"TSAT <20%：可能缺鐵，合併發炎時 ferritin 會偏高":"TSAT 沒有偏低";
+ else if(hold){s="Ferritin >700 或 TSAT ≥40%：暫停鐵劑";c="warn"}else{const y=v.pt==="hd"?v.fer<=500&&t<=30:(v.fer<100&&t<40)||(v.fer>=100&&v.fer<300&&t<25);s=y?"鐵指標達 KDIGO 2026 起始補鐵門檻（前提是有貧血）":"鐵指標未達 KDIGO 2026 起始補鐵門檻";c=y?"mod":"ok"}
+ if(has(v.hb)&&v.hb>=13&&c==="mod"){s="鐵指標偏低，但 Hb ≥13：沒有貧血，不套用這個補鐵建議";c="na"}
+ const iw=has(v.wt)&&v.wt<35?15*v.wt:500;if(!hold&&has(v.wt,v.hb,v.hbt)&&v.hbt>v.hb)rows.push(row("總缺鐵量（Ganzoni）",fx(v.wt*(v.hbt-v.hb)*2.4+iw,0),"mg",`含儲存鐵 ${fx(iw,0)} mg；單次上限看各藥仿單`));
+ return {c,v:fx(t,0),u:"% TSAT",t:s,rows,m:["活動性全身感染時先暫停鐵劑。健保給付條件另外核對。"]}},
+ "TSAT = 鐵 ÷ TIBC；Ganzoni = 體重 ×（目標 Hb − Hb）× 2.4 + 500（<35 kg 用 15 mg/kg）；血液透析：ferritin ≤500 且 TSAT ≤30%；其他 CKD：ferritin <100 且 TSAT <40%，或 100–299 且 TSAT <25%","KDIGO 2026 CKD 貧血指引；Ganzoni 1970");
+
+Q("esa","ane","ESA 換算與抗性指數","epoetin、darbepoetin、Mircera","epo nesp aranesp mircera 紅血球生成素",
+ [I("ed",{...num("Epoetin 每週總量","IU/週",100,200000),opt:1}),I("edd",{...num("或 Darbepoetin 每週總量","µg/週",1,1000),opt:1}),O("wt"),O("hb")],v=>{const D=has(v.edd),e=D?v.edd*200:v.ed,rows=[row("Mircera 起始",e<8000?120:e<=16000?200:360,"µg/月","歐盟仿單分級")],m=["換算只是起始值，200:1 是粗估；換藥後依仿單每 1–2 週驗 Hb，穩定後再拉長。"];
+ if(has(v.wt,v.hb)){const q=e/v.wt/v.hb;rows.push(row("抗性指數 ERI",fx(q,1),"IU/kg/週 per g/dL"))}if(has(v.hb)&&v.hb>=11.5)m.unshift("Hb ≥11.5 g/dL：KDIGO 建議不要用 ESA 維持在這個值以上。");
+ return {c:has(v.hb)&&v.hb>=11.5?"warn":"na",v:fx(D?e:e/200,D?0:1),u:D?"IU/週 epoetin":"µg/週 darbepoetin",t:"相當劑量",rows,m}},
+ "epoetin 200 IU ≈ darbepoetin 1 µg；Mircera：epoetin <8000 → 120、8000–16000 → 200、>16000 → 360 µg/月","Aranesp、Mircera 仿單；KDIGO 2026 CKD 貧血指引",v=>has(v.ed)===has(v.edd)?"Epoetin 或 darbepoetin 其中一種（只填一種）":null);
+
+Q("dpi","ane","蛋白質攝取量（Maroni）","由 24 小時尿推算吃了多少","protein 低蛋白飲食 營養",["wt","uvol","uun",O("upro")],v=>{const u=v.uun*v.uvol/1e5,p=has(v.upro)?v.upro*v.uvol/1e5:0,d=6.25*(u+.031*v.wt)+(p>5?p:0),k=d/v.wt;
+ return {c:k>1.3?"warn":"na",v:fx(k,2),u:"g/kg/天",t:`約 ${fx(d,0)} g/天`,rows:[row("尿素氮排泄",fx(u,1),"g/天"),...(p?[row("尿蛋白",fx(p,1),"g/天",p>5?"已加入計算":"")]:[])],m:["KDIGO 2024：CKD G3–G5 建議維持 0.8 g/kg/天，有進展風險者避免 >1.3 g/kg/天；衰弱或肌少症可較高。","要體重與 BUN 穩定、尿收完整才準。"]}},
+ "蛋白質 g = 6.25 ×（尿素氮 g/天 + 0.031 × 體重）；尿蛋白 >5 g/天時加上尿蛋白量","Maroni 1985 Kidney Int 27:58；KDIGO 2024 CKD 指引");
+
+Q("finer","ane","Finerenone 起始與調量","CKD 合併糖尿病","kerendia 可申達 mra 血鉀",[I("fp",sel("現在",[["0","準備開始"],["10","已用 10 mg"],["20","已用 20 mg"]],"0")),"egfr","k",I("dr",{...sel("eGFR 比上次下降超過 30%",[["0","否，已和上次比過"],["1","是"]]),opt:1})],v=>{let a,c="ok";const m=[];
+ if(v.fp==="0"){if(v.egfr<25){a="不建議開始";c="warn";m.push("eGFR <25。")}else if(v.k>5){a="先不要開始";c="warn";m.push("K >5.0 mmol/L，先處理血鉀。")}else{a=v.egfr>=60?"20 mg 每天一次":"10 mg 每天一次";if(v.k>4.8){c="mod";m.push("K 4.8–5.0：可考慮開始，前 4 週加驗血鉀。")}}}
+ else if(v.k>5.5){a="暫停";c="warn";m.push("K >5.5：停藥；降到 ≤5.0 可考慮以 10 mg 重新開始。")}else if(v.k>4.8){a=`維持 ${v.fp} mg`;c="mod"}else if(v.fp==="20")a="維持 20 mg";else if(v.egfr<25){a="先維持 10 mg";c="mod";m.push("eGFR <25：仿單沒有在這個範圍開始用藥的建議，加量前先和腎臟科討論。")}else if(v.dr==="1"){a="維持 10 mg";c="mod";m.push("eGFR 下降超過 30%，先不加量。")}else a="加到 20 mg";
+ if(v.fp!=="0"&&v.egfr<15)m.push("eGFR <15 的資料很少，要重新評估是否繼續用。");m.push("腎上腺功能不全禁用。開始或調量後 4 週驗 K 和 eGFR。不可併用強效 CYP3A4 抑制劑。心衰竭適應症的劑量不同，這裡不適用。");return {c,v:a,u:"",t:"依仿單的 CKD 合併糖尿病用法",rows:[],m}},
+ "起始：eGFR ≥60 用 20 mg，25–59 用 10 mg；K ≤4.8 可加量、>4.8–5.5 維持、>5.5 暫停","Kerendia 美國仿單（2026-09）；台灣適應症與給付請另外核對",v=>v.fp==="10"&&v.k<=4.8&&v.egfr>=25&&!has(v.dr)?"eGFR 比上次有沒有下降超過 30%（加量前要確認）":null);
+
+/* ---------- 心臟 ---------- */
+Q("qtc","cv","QTc 校正","四種公式","qt interval 心電圖 torsades",["sex","hr",I("qt",num("QT","ms",150,900))],v=>{const R=60/v.hr,f=Math.round(v.qt/Math.cbrt(R)),L=v.sex==="F"?460:450;
+ return {c:f>=500?"warn":f>=L?"mod":"ok",v:fx(f,0),u:"ms（Fridericia）",t:f>=500?"≥500 ms：torsades 風險明顯上升":f>=L?`達到${v.sex==="F"?"女性 460":"男性 450"} ms 延長標準`:"沒有延長",rows:[row("Bazett",fx(v.qt/Math.sqrt(R),0),"ms"),row("Framingham",fx(v.qt+154*(1-R),0),"ms"),row("Hodges",fx(v.qt+1.75*(v.hr-60),0),"ms")],m:["心跳太快或太慢時 Bazett 會失準。QRS 變寬、心房顫動要另外判讀。延長時檢查用藥、K、Mg、Ca。"]}},
+ "RR = 60 ÷ 心跳；Fridericia QT/RR^(1/3)；Bazett QT/√RR；Framingham QT + 154(1 − RR)；Hodges QT + 1.75(心跳 − 60)","AHA/ACCF/HRS 2009 JACC 53:982");
+
+Q("heart","cv","HEART 分數","急診胸痛 6 週內心臟事件","chest pain troponin 胸痛 acs",["age",I("e1",sel("病史",[["0","不太像"],["1","中度可疑"],["2","高度可疑"]])),I("e2",sel("ECG",[["0","正常"],["1","非特異性再極化異常"],["2","明顯 ST 偏移"]])),I("e3",sel("危險因子",[["0","沒有"],["1","1–2 個"],["2","≥3 個或已有動脈硬化疾病"]])),I("e4",sel("Troponin",[["0","≤正常上限"],["1","1–3 倍上限"],["2",">3 倍上限"]]))],v=>{const s=+v.e1+ +v.e2+ +v.e3+ +v.e4+(v.age>=65?2:v.age>=45?1:0),i=s<=3?0:s<=6?1:2;
+ return {c:["ok","mod","warn"][i],v:s,u:"/ 10 分",t:["低風險","中度風險","高風險"][i],rows:[],m:["STEMI 或血行動力不穩不要用這個分數。CKD 病人 troponin 常偏高，要看前後變化。"]}},
+ "五項各 0–2 分；年齡 45–64 歲 1、≥65 歲 2；0–3 低、4–6 中、7–10 高","Six 2008 Neth Heart J 16:191；Backus 2013 Int J Cardiol 168:2153");
+
+Q("h2fpef","cv","H₂FPEF 分數","不明原因喘是不是 HFpEF","hfpef heart failure 心衰竭 喘",["age","ht","wt",I("h1",chk("用 ≥2 種降壓藥")),I("h2",chk("心房顫動")),I("h3",chk("超音波 PASP >35 mmHg")),I("h4",chk("E/e′ >9"))],v=>{const b=v.wt/(v.ht/100)**2,s=(b>30?2:0)+on(v,"h1","h3","h4")+3*on(v,"h2")+(v.age>60?1:0),i=s<=1?0:s<=5?1:2;
+ return {c:["ok","mod","warn"][i],v:s,u:"/ 9 分",t:["HFpEF 機會低","中間，需要進一步檢查","HFpEF 機會高"][i],rows:[row("BMI",fx(b,1),"kg/m²")],m:["BMI >30 的切點來自西方族群，亞洲人可能低估。"]}},
+ "BMI >30 2；≥2 種降壓藥、PASP >35、年齡 >60、E/e′ >9 各 1；心房顫動 3；0–1 低、2–5 中、6–9 高","Reddy 2018 Circulation 138:861");
+
+/* ---------- 感染／重症 ---------- */
+Q("curb","icu","CURB-65","社區肺炎嚴重度","pneumonia 肺炎",["age","bun","rr","sbp","dbp",I("cf",chk("新發生的意識混亂"))],v=>{const s=(v.age>=65?1:0)+(v.bun>19?1:0)+(v.rr>=30?1:0)+(v.sbp<90||v.dbp<=60?1:0)+on(v,"cf"),i=s<=1?0:s===2?1:2;
+ return {c:["ok","mod","warn"][i],v:s,u:"/ 5 分",t:["低風險，可考慮門診","中度風險，考慮住院","高風險，住院並評估加護"][i],rows:[row("原始研究 30 天死亡率",["1.5","9.2","22"][i],"%")],m:["低分但缺氧、免疫低下、無法口服或沒人照顧，仍要住院。CKD 病人的 BUN 要和平常比。"]}},
+ "意識混亂、BUN >19 mg/dL、呼吸 ≥30、SBP <90 或 DBP ≤60、≥65 歲各 1 分","Lim 2003 Thorax 58:377");
+
+Q("news2","icu","NEWS2 早期警示分數","病房惡化預警","early warning 敗血症 惡化",["rr","spo2",I("sc",sel("SpO₂ 標準",[["1","一般"],["2","高碳酸血症呼吸衰竭（目標 88–92%）"]],"1")),I("o2",chk("正在用氧氣")),"sbp","hr",I("av",sel("意識",[["0","清醒"],["3","新的混亂、對聲音或痛才有反應、沒反應"]],"0")),"temp"],v=>{const o=on(v,"o2"),x=Math.round(v.spo2),T=t9(v.temp),
+ A=[["呼吸",v.rr<=8?3:v.rr<=11?1:v.rr<=20?0:v.rr<=24?2:3],["SpO₂",v.sc==="2"?(x<=83?3:x<=85?2:x<=87?1:x<=92||!o?0:x<=94?1:x<=96?2:3):(x<=91?3:x<=93?2:x<=95?1:0)],["氧氣",o?2:0],["收縮壓",v.sbp<=90?3:v.sbp<=100?2:v.sbp<=110?1:v.sbp<220?0:3],["心跳",v.hr<=40?3:v.hr<=50?1:v.hr<=90?0:v.hr<=110?1:v.hr<=130?2:3],["意識",+v.av],["體溫",T<=35?3:T<=36?1:T<=38?0:T<=39?1:2]],s=A.reduce((a,b)=>a+b[1],0),z=A.some(b=>b[1]===3);
+ return {c:s>=7?"warn":s>=5||z?"mod":"ok",v:s,u:"/ 20 分",t:s>=7?"≥7：緊急評估，考慮加護照護":s>=5?"5–6：儘快由醫師評估":z?"有單項 3 分：由醫師評估原因":"低風險",rows:A.map(b=>row(b[0],b[1],"分")),m:["分數上升時要想到敗血症。不適用孕婦與 16 歲以下。"]}},
+ "Royal College of Physicians 2017 各項切點","RCP NEWS2, 2017");
+
+Q("sofa","icu","SOFA-2 與原版 SOFA","2025 新版與 Sepsis-3 用的舊版","sepsis 敗血症 器官衰竭",
+ ["pao2","fio2",I("vs",sel("呼吸支持",[["0","沒有或一般氧氣"],["1","高流量、非侵襲或侵襲呼吸器"],["2","ECMO（呼吸原因）"]],"0")),"plt","bili","gcs","cr",I("map",num("平均動脈壓 MAP","mmHg",15,200)),I("ne",{...num("Norepinephrine","µg/kg/min",0,10),def:0}),I("ep",{...num("Epinephrine","µg/kg/min",0,10),def:0}),I("ov",chk("另外用其他升壓或強心劑")),I("mc",chk("機械循環支持（ECMO、IABP、心室輔助等）")),I("uo",{...UO,opt:1}),I("rt",chk("正在腎臟替代治療，或達到急性透析條件")),I("dl",chk("正在用藥治療譫妄")),I("uvol",{lo:0,opt:1})],v=>{
+ const pf=t9(v.pao2/v.fio2*100),S=+v.vs,e=t9(v.ne+v.ep),e1=Math.max(v.ne,v.ep),o=on(v,"ov"),g=v.gcs,A=[
+ ["呼吸",S===2||(S&&pf<=75)?4:S&&pf<=150?3:pf<=225?2:pf<=300?1:0,S&&pf<100?4:S&&pf<200?3:pf<300?2:pf<400?1:0],
+ ["血小板",v.plt<=50?4:v.plt<=80?3:v.plt<=100?2:v.plt<=150?1:0,v.plt<20?4:v.plt<50?3:v.plt<100?2:v.plt<150?1:0],
+ ["肝",v.bili>12?4:v.bili>6?3:v.bili>3?2:v.bili>1.2?1:0,v.bili>=12?4:v.bili>=6?3:v.bili>=2?2:v.bili>=1.2?1:0],
+ ["心血管",on(v,"mc")||e>.4||(e>.2&&o)?4:e>.2||(e>0&&o)?3:e>0||o?2:v.map<70?1:0,e1>.1?4:e>0?3:o?2:v.map<70?1:0],
+ ["意識",Math.max(g<=5?4:g<=8?3:g<=12?2:g<=14?1:0,on(v,"dl")),g<6?4:g<=9?3:g<=12?2:g<=14?1:0],
+ ["腎",on(v,"rt")?4:Math.max(v.cr>3.5?3:v.cr>2?2:v.cr>1.2?1:0,v.uvol===0?3:0,+(v.uo||0)),Math.max(v.cr>=5?4:v.cr>=3.5?3:v.cr>=2?2:v.cr>=1.2?1:0,has(v.uvol)?(v.uvol<200?4:v.uvol<500?3:0):0)]],a=A.reduce((x,y)=>x+y[1],0),b=A.reduce((x,y)=>x+y[2],0);
+ return {c:"na",v:`${a}／${b}`,u:"SOFA-2／原版",t:"各 24 分滿分",rows:[row("PaO₂/FiO₂",fx(pf,0),"mmHg")],grid:{h:["系統","SOFA-2","原版"],r:A.map(x=>x.map(String))},m:["Sepsis-3 定義用原版：懷疑感染，加上比平常上升 ≥2 分。CKD、透析病人要扣掉平常的分數。","原版的 dopamine 依劑量另有切點，這裡把其他升壓或強心劑先當 2 分，高劑量 dopamine 要自行加分。"]}},
+ "兩版各六系統 0–4 分，切點依原文","Ranzani 2025 JAMA 334:2090；Vincent 1996 Intensive Care Med 22:707；Singer 2016 JAMA 315:801");
+
+Q("oxy","icu","氧合：P/F、A–a gradient、潮氣量","缺氧原因與保護性通氣","ards alveolar arterial 呼吸器 缺氧 pbw",["age","pao2","fio2","paco2",O("sex"),O("ht")],v=>{const A=v.fio2/100*713-v.paco2/.8,g=A-v.pao2,e=v.age/4+4,pf=t9(v.pao2/v.fio2*100),rows=[row("A–a gradient",fx(g,0),"mmHg",`室內空氣時預期約 ${fx(e,0)}`)],m=["ARDS 還要符合時間、雙側浸潤、不能只用心衰竭或水分過多解釋。",v.fio2<=22?(g<=e+5?"A–a 沒有明顯變大：想換氣不足或高海拔。":"A–a 變大：想通氣灌流不配合、分流、擴散障礙，包括肺栓塞。"):"吸氧時 A–a gradient 會變大，判讀以室內空氣為準。"];
+ if(v.sex&&has(v.ht)){const p=(v.sex==="F"?45.5:50)+.91*(v.ht-152.4);rows.push(row("預測體重 PBW",fx(p,1),"kg"),row("潮氣量 6 mL/kg",fx(6*p,0),"mL",`4–8 mL/kg：${fx(4*p,0)}–${fx(8*p,0)}`))}
+ if(g<-5)m.unshift("A–a 是負值：FiO₂ 或血氧數值可能有誤。");return {c:pf<=200?"warn":pf<=300?"mod":"ok",v:fx(pf,0),u:"mmHg（P/F）",t:pf<=100?"≤100：ARDS 重度範圍":pf<=200?"101–200：ARDS 中度範圍":pf<=300?"201–300：ARDS 輕度範圍":">300",rows,m}},
+ "PAO₂ = FiO₂ × 713 − PaCO₂ ÷ 0.8（海平面）；預期 A–a = 年齡 ÷ 4 + 4；PBW = 男 50、女 45.5 + 0.91 ×（身高 − 152.4）","Berlin 2012 JAMA 307:2526；ARDSNet 2000 NEJM 342:1301");
+
+Q("drip","icu","連續輸注換算","µg/kg/min 與 mL/h 互換","norepinephrine dopamine pump 滴速 升壓劑",["wt",I("mgx",num("藥量","mg",.01,10000)),I("mlx",num("總體積","mL",1,3000)),I("rate",{...num("流速","mL/h",.01,2000),opt:1}),I("dsx",{...num("劑量","µg/kg/min",.0001,1000),opt:1})],v=>{const c=v.mgx*1000/v.mlx,A=has(v.rate),a=A?v.rate*c/60/v.wt:null,b=has(v.dsx)?v.dsx*v.wt*60/c:null,rows=[row("濃度",fx(c,c<10?2:0),"µg/mL")];if(A&&b!==null)rows.unshift(row(`${v.dsx} µg/kg/min 需要`,fz(b,1),"mL/h"));if(A)rows.push(row("不除體重",fz(a*v.wt,1),"µg/min"));
+ return {c:"na",v:A?fz(a,a<1?3:1):fz(b,1),u:A?"µg/kg/min":"mL/h",t:A?`流速 ${v.rate} mL/h`:`劑量 ${v.dsx} µg/kg/min`,rows,m:[...((A?v.rate:b)<.5?["流速低於 0.5 mL/h，幫浦不容易穩定，考慮改用較稀的濃度。"]:[]),"泡法各院不同，先核對藥袋上的 mg 和 mL。Norepinephrine 要分清楚標示的是 base 還是 bitartrate。"]}},
+ "濃度 = mg × 1000 ÷ mL；劑量 = 流速 × 濃度 ÷ 60 ÷ 體重","單位換算",v=>has(v.rate)||has(v.dsx)?null:"流速或劑量");
+
+Q("gcsc","icu","昏迷指數 GCS","E、V、M","glasgow coma 意識",[I("ge",sel("睜眼 E",[["4","4 自己睜開"],["3","3 聽到聲音"],["2","2 壓痛刺激"],["1","1 不睜眼"]])),I("gv",sel("說話 V",[["5","5 對答切題"],["4","4 混亂"],["3","3 單字"],["2","2 只有聲音"],["1","1 沒有"],["T","T 插管"]])),I("gm",sel("動作 M",[["6","6 聽指令"],["5","5 定位痛處"],["4","4 正常屈曲（縮回）"],["3","3 異常屈曲"],["2","2 伸直"],["1","1 沒有"]]))],v=>{const T=v.gv==="T",s=T?null:+v.ge+ +v.gv+ +v.gm;return {c:T?"na":s<=8?"warn":s<=12?"mod":"ok",v:T?`E${v.ge}VTM${v.gm}`:s,u:T?"":"/ 15 分",t:T?"插管，語言無法評估，不加總":`E${v.ge}V${v.gv}M${v.gm}`,rows:[],m:[...(s!==null&&s<=8?["≤8 分：評估呼吸道保護能力。"]:[]),"先排除低血糖、低血鈉、CO₂ 滯留、尿毒和藥物。"]}},
+ "E 1–4、V 1–5、M 1–6，總分 3–15","Teasdale & Jennett 1974 Lancet 2:81");
+
+/* ---------- 肝膽腸胃 ---------- */
+Q("child","liv","Child-Pugh","肝硬化分級","cirrhosis 肝硬化 腹水 肝腦病變",["bili","alb","inr",I("as1",sel("腹水",[["1","沒有"],["2","少量或藥物可控制"],["3","中大量或難控制"]])),I("he",sel("肝腦病變",[["1","沒有"],["2","1–2 級"],["3","3–4 級"]]))],v=>{const s=(v.bili<2?1:v.bili<=3?2:3)+(v.alb>3.5?1:v.alb>=2.8?2:3)+(v.inr<1.7?1:v.inr<=2.3?2:3)+ +v.as1+ +v.he,i=s<=6?0:s<=9?1:2;
+ return {c:["ok","mod","warn"][i],v:"ABC"[i]+" 級",u:"",t:`${s} 分`,rows:[],m:["Warfarin 會讓 INR 偏高、腎病症候群會讓 albumin 偏低，分數會高估。膽汁滯留性肝病的膽紅素切點不同。"]}},
+ "膽紅素 <2／2–3／>3；albumin >3.5／2.8–3.5／<2.8；INR <1.7／1.7–2.3／>2.3；A 5–6、B 7–9、C 10–15","Pugh 1973 Br J Surg 60:646");
+
+Q("meld","liv","MELD 3.0 與 MELD-Na","末期肝病嚴重度","liver transplant 肝移植 肝衰竭",["sex","bili","inr","cr","na","alb",I("dz",chk("過去一週透析 ≥2 次，或連續透析 24 小時"))],v=>{const D=on(v,"dz"),B=Math.log(Math.max(v.bili,1)),J=Math.log(Math.max(v.inr,1)),C3=Math.log(D?3:clamp(v.cr,1,3)),C4=Math.log(D?4:clamp(v.cr,1,4)),N=137-clamp(v.na,125,137),A=3.5-clamp(v.alb,1.5,3.5);
+ const m3=clamp(Math.round(t9((v.sex==="F"?1.33:0)+4.56*B+.82*N-.24*N*B+9.09*J+11.14*C3+1.85*A-1.83*A*C3+6)),6,40),r=Math.round(t9(10*(.957*C4+.378*B+1.12*J+.643))),mn=clamp(Math.round(t9(r>11?r+1.32*N-.033*r*N:r)),6,40);
+ return {c:m3>=15?"warn":"na",v:m3,u:"MELD 3.0",t:m3>=15?"≥15：一般建議轉介評估肝移植":"",rows:[row("MELD-Na",mn),row("原版 MELD",clamp(r,6,40))],m:["適用 18 歲以上。腎臟病病人的 Cr 會拉高分數。"]}},
+ "MELD 3.0 = 1.33（女）+ 4.56 ln(bili) + 0.82(137−Na) − 0.24(137−Na) ln(bili) + 9.09 ln(INR) + 11.14 ln(Cr) + 1.85(3.5−alb) − 1.83(3.5−alb) ln(Cr) + 6；Cr 1–3、Na 125–137、alb 1.5–3.5，結果 6–40","Kim 2021 Gastroenterology 161:1887；OPTN MELD Calculator 說明");
+
+Q("gbs","liv","Glasgow-Blatchford 分數","上消化道出血要不要住院","ugib 胃出血 黑便 胃鏡",["sex","bun","hb","sbp","hr",I("g1",chk("黑便")),I("g2",chk("暈厥")),I("g3",chk("肝病")),I("g4",chk("心衰竭"))],v=>{const b=v.bun<18.2?0:v.bun<22.4?2:v.bun<28?3:v.bun<70?4:6,h=v.sex==="F"?(v.hb>=12?0:v.hb>=10?1:6):(v.hb>=13?0:v.hb>=12?1:v.hb>=10?3:6),s=b+h+(v.sbp>=110?0:v.sbp>=100?1:v.sbp>=90?2:3)+(v.hr>=100?1:0)+on(v,"g1")+2*on(v,"g2","g3","g4");
+ return {c:s<=1?"ok":s>=7?"warn":"mod",v:s,u:"/ 23 分",t:s<=1?"0–1：很低風險，可考慮門診處理":s>=7?"≥7：較可能需要內視鏡止血":"需要住院評估",rows:[row("BUN",b,"分"),row("Hb",h,"分")],m:["CKD 病人 BUN 高、Hb 低會讓分數高估。血行動力不穩先復甦，不等分數。"]}},
+ "BUN mg/dL 18.2–22.3／22.4–27.9／28–69.9／≥70：2／3／4／6；男 Hb 12–12.9／10–11.9／<10：1／3／6；女 10–11.9／<10：1／6；SBP 100–109／90–99／<90：1／2／3；心跳 ≥100、黑便各 1；暈厥、肝病、心衰竭各 2","Blatchford 2000 Lancet 356:1318");
+
+Q("saag","liv","腹水判讀（SAAG）","原因、SBP、放腹水白蛋白","ascites paracentesis 腹水 腹膜炎 白蛋白",["alb",I("aa",num("腹水 albumin","g/dL",.05,6)),I("ap",{...num("腹水總蛋白","g/dL",.05,9),opt:1}),I("pm",{...num("腹水 PMN","/mm³",0,100000),opt:1}),I("lv",{...num("這次放腹水","L",0,30),opt:1}),I("cz",{...sel("已知肝硬化",YES),opt:1}),O("wt")],v=>{const g=t9(v.alb-v.aa),rows=[],m=[],sbp=has(v.pm)&&v.pm>=250;
+ if(sbp)m.push("PMN ≥250/mm³：當成自發性腹膜炎處理，儘快給抗生素並排除次發性腹膜炎。");const cz=v.cz==="1";if(cz&&sbp&&has(v.wt))rows.push(row("SBP 白蛋白第 1 天",fx(1.5*v.wt,0),"g","1.5 g/kg"),row("SBP 白蛋白第 3 天",fx(v.wt,0),"g","1 g/kg"));
+ if(cz&&has(v.lv))rows.push(v.lv>5?row("放腹水白蛋白",`${fx(6*v.lv,0)}–${fx(8*v.lv,0)}`,"g","每公升 6–8 g"):row("放腹水白蛋白","≤5 L 不一定需要","","腎功能差、低血壓或 Na <130 者例外"));if(!cz&&(sbp||has(v.lv)))m.push("白蛋白劑量只適用肝硬化，所以沒有列出；惡性腹水等其他原因不要照套。");if(cz&&sbp)m.push(`體重用乾體重估。${v.lv>5?"SBP 和放腹水的白蛋白不要直接相加，依病人狀況決定。":""}`);m.push("血清和腹水要同一天採。腹膜透析病人的腹膜炎標準不同。");
+ return {c:sbp?"warn":"na",v:fx(g,1),u:"g/dL",t:g>=1.1?(has(v.ap)?(v.ap<2.5?"≥1.1、蛋白 <2.5：偏肝硬化門脈高壓":"≥1.1、蛋白 ≥2.5：想心因性、Budd-Chiari"):"≥1.1：門脈高壓；加驗總蛋白分肝或心"):"<1.1：非門脈高壓，想腹膜轉移、結核、胰臟、腎病症候群",rows,m}},
+ "SAAG = 血清 albumin − 腹水 albumin","Runyon 1992 Ann Intern Med 117:215；AASLD 2021 腹水指引");
+
+/* ---------- 血栓／血液 ---------- */
+Q("wpe","hem","肺栓塞 Wells、PERC、D-dimer","含年齡校正 D-dimer","pulmonary embolism 肺栓塞",["age","hr","spo2",I("w1",chk("DVT 的臨床症狀或徵象")),I("w2",chk("其他診斷的可能性都比肺栓塞低")),I("w3",chk("4 週內手術，或臥床 ≥3 天")),I("w4",chk("曾有 DVT 或肺栓塞")),I("w5",chk("咳血")),I("w6",chk("活動性癌症")),I("w7",chk("使用雌激素（PERC）")),I("w8",chk("4 週內手術或外傷住院（PERC）")),I("w9",chk("單側腿腫（PERC）")),I("dd",{...num("D-dimer","ng/mL FEU",10,100000),opt:1})],v=>{
+ const s=3*on(v,"w1","w2")+(v.hr>100?1.5:0)+1.5*on(v,"w3","w4")+on(v,"w5","w6"),lk=s>4,pc=(v.age>=50?1:0)+(v.hr>=100?1:0)+(v.spo2<95?1:0)+on(v,"w4","w5","w7","w8","w9"),cut=v.age>50?v.age*10:500;let t;
+ if(lk)t=">4：可能性高，直接安排 CT 肺動脈攝影";else if(has(v.dd))t=v.dd<cut?"≤4 且 D-dimer 低於切點：可以排除":"≤4 但 D-dimer 達切點：安排 CT 肺動脈攝影";else t="≤4：驗 D-dimer";
+ return {c:lk||(has(v.dd)&&v.dd>=cut)?"warn":"ok",v:fx(s,1),u:"分（Wells）",t,rows:[row("PERC 陽性項目",pc,"/ 8",lk?"Wells >4 不適用 PERC":s>=2?"PERC 只用在低可能性（Wells <2）":pc?"":"全陰性；臨床判斷機率很低時可不驗 D-dimer"),row("年齡校正 D-dimer 切點",cut,"ng/mL FEU")],m:["血行動力不穩、孕婦、已在抗凝的病人不適用。D-dimer 單位要是 FEU；若報告是 D-DU，數值約為 FEU 的一半。"]}},
+ "Wells：DVT 徵象 3、最可能診斷 3、心跳 >100 1.5、手術或臥床 1.5、病史 1.5、咳血 1、癌症 1；>50 歲 D-dimer 切點 = 年齡 × 10","Wells 2000 Thromb Haemost 83:416；Kline 2008 J Thromb Haemost 6:772；Righini 2014 JAMA 311:1117");
+
+Q("wdvt","hem","深層靜脈栓塞 Wells","驗 D-dimer 或直接超音波","dvt 腿腫 靜脈栓塞",[I("w6",chk("活動性癌症")),...["癱瘓、無力或近期下肢石膏","臥床 ≥3 天，或 12 週內大手術","沿深層靜脈壓痛","整條腿腫","小腿比對側粗 ≥3 cm（脛骨粗隆下 10 cm 量）","患側凹陷性水腫","淺層側枝靜脈","曾有 DVT","其他診斷至少同樣可能（−2）","以上都沒有"].map((n,i)=>I("v"+(i+1),chk(n)))],v=>{const s=on(v,"w6","v1","v2","v3","v4","v5","v6","v7","v8")-2*on(v,"v9");
+ return {c:s>=2?"warn":"ok",v:s,u:"分",t:s>=2?"≥2：可能性高，直接做靜脈超音波":"<2：可能性較低，先驗 D-dimer",rows:[],m:["兩腳都有症狀時，以較嚴重那側評分。"]}},
+ "九項各 1 分；其他診斷至少同樣可能 −2","Wells 2003 NEJM 349:1227",v=>on(v,"w6","v1","v2","v3","v4","v5","v6","v7","v8","v9","v10")?(on(v,"v10")&&on(v,"w6","v1","v2","v3","v4","v5","v6","v7","v8","v9")?"「以上都沒有」和其他選項不能一起勾":null):"逐項勾選；都沒有請勾「以上都沒有」");
+
+Q("hit4t","hem","4Ts 分數（HIT）","Heparin 引起血小板低下","heparin thrombocytopenia 血小板低 肝素",[I("t1",sel("血小板下降幅度",[["2","降 >50% 且最低 ≥20"],["1","降 30–50%，或最低 10–19"],["0","降 <30%，或最低 <10"]])),I("t2",sel("時間",[["2","第 5–10 天；或 30 天內用過而 ≤1 天就掉"],["1","可能第 5–10 天但不確定、>10 天，或 30–100 天前用過而 ≤1 天就掉"],["0","≤4 天，而且近期沒用過"]])),I("t3",sel("血栓",[["2","新血栓、皮膚壞死，或靜脈推注後急性全身反應"],["1","血栓惡化或復發、非壞死皮膚病灶、疑似血栓"],["0","沒有"]])),I("t4",sel("其他血小板低下原因",[["2","看不出來"],["1","可能有"],["0","確定有"]]))],v=>{const s=+v.t1+ +v.t2+ +v.t3+ +v.t4,i=s<=3?0:s<=5?1:2;
+ return {c:["ok","mod","warn"][i],v:s,u:"/ 8 分",t:["低機率","中機率","高機率"][i],rows:[],m:[i?"停掉所有 heparin（含管路沖洗），送 PF4 抗體，改用非 heparin 抗凝；會診血液科。":"低機率：通常不需要送 PF4 抗體，找其他原因。"]}},
+ "四項各 0–2 分；0–3 低、4–5 中、6–8 高；血小板單位 ×10⁹/L","Lo 2006 J Thromb Haemost 4:759");
+
+Q("anc","hem","ANC 與網狀紅血球指數","嗜中性球；貧血時骨髓反應","neutropenia reticulocyte rpi 白血球低 貧血",[O("wbc"),I("sg1",{...num("Neutrophil（segment）","%",0,100),opt:1}),I("bd",{...num("Band","%",0,100),opt:1}),O("hct"),I("rt1",{...num("網狀紅血球","%",0,60),opt:1})],v=>{const A=has(v.wbc,v.sg1),B=has(v.hct,v.rt1),rows=[],m=[];let a,p;if(A)a=t9(v.wbc*1000*(v.sg1+(v.bd||0))/100);if(B){const k=v.hct>=36?1:v.hct>=26?1.5:v.hct>=16?2:2.5;p=t9(v.rt1*v.hct/45/k)}
+ const at=a<500?"嚴重低下（<500）":a<1000?"中度低下（500–999）":a<1500?"輕度低下（1000–1499）":"沒有低下",pt=p>=3?"≥3：骨髓反應足夠，想出血或溶血":p<2?"<2：骨髓反應不足":"2–3：中間";
+ if(A&&a<500)m.push("ANC <500 合併發燒屬急症，要儘快給經驗性抗生素。");if(A&&B)rows.push(row("網狀紅血球生成指數 RPI",fx(p,1),"",pt));if(B)m.push("RPI 只在貧血時判讀。");
+ return {c:A&&a<1000?"warn":"na",v:A?fx(a,0):fx(p,1),u:A?"/µL（ANC）":"RPI",t:A?at:pt,rows,m}},
+ "ANC = 白血球 ×（neutrophil% + band%）；RPI = 網狀紅血球% ×（Hct ÷ 45）÷ 成熟係數（Hct ≥36：1；26–35：1.5；16–25：2；≤15：2.5）","標準公式",v=>has(v.sg1)&&v.sg1+(v.bd||0)>100?"合理的分類（neutrophil 加 band 不可超過 100%）":has(v.wbc,v.sg1)||has(v.hct,v.rt1)?null:"白血球與 neutrophil%，或 Hct 與網狀紅血球%");
+
+/* ---------- 內分泌／一般 ---------- */
+Q("dka","gen","DKA／HHS 判定與分級","2024 國際共識","ketoacidosis hyperosmolar 酮酸中毒 高血糖",["bg",I("ph",{n:"pH（動脈或靜脈）"}),"hco3","na",I("bh",{...num("β-hydroxybutyrate","mmol/L",0,30),opt:1}),I("ku",{...sel("尿酮",[["0","<2+"],["1","≥2+"]]),opt:1}),I("dm",chk("已知糖尿病")),I("ms",sel("意識",[["0","清醒"],["1","嗜睡"],["2","昏睡或昏迷"]],"0")),O("bun")],v=>{
+ const K=has(v.bh)?v.bh>=3:v.ku==="1",D=v.bg>=200||on(v,"dm"),A=v.ph<7.3||v.hco3<18,e=t9(2*v.na+v.bg/18),o=has(v.bun)?t9(e+v.bun/2.8):0,dk=K&&D&&A,hy=v.bg>=600&&(e>300||o>320),hh=hy&&!K&&v.ph>=7.3&&v.hco3>=15,sv=v.ph<7||v.hco3<10||v.ms==="2"||v.bh>6?2:v.ph<=7.25||v.hco3<15||v.ms==="1"?1:0,m=[];
+ if(dk&&v.bg<200)m.push("血糖不到 200 的 DKA：想 SGLT2i、懷孕、進食少或飲酒；胰島素要和葡萄糖一起給。");if(!dk&&!hh&&A&&!K)m.push("有酸中毒但酮體未達標：用「血液氣體判讀」找其他原因。");if(dk||hh||hy)m.push("給胰島素前先看血鉀；K <3.5 mmol/L 先補鉀。");if(dk&&v.bh>6)m.push("β-hydroxybutyrate >6 mmol/L 屬重度範圍，分級已計入。");const mix=!dk&&!hh&&hy,nb=!dk&&!hh&&!hy&&v.bg>=600&&!has(v.bun);if(mix)m.push("高血糖、高滲透壓同時有酮體或酸中毒，但沒有完全符合單一定義：仍是急症，照高血糖急症處理並重驗。");if(nb)m.push("血糖 ≥600 但沒填 BUN，總滲透壓算不出來，還不能排除 HHS。");m.push("末期腎病平常 HCO₃⁻ 就可能偏低，要和平常值比。");
+ return {c:dk||hh||mix||nb?"warn":A||K?"mod":"na",v:dk?(hy?"DKA＋高滲透壓":"DKA"):hh?"HHS":mix?"高滲透壓高血糖急症（混合型）":nb?"資料不足，不能排除 HHS":"未符合 DKA 或 HHS",u:"",t:dk?["輕度","中度","重度"][sv]:mix?"未完全符合 DKA 或 HHS 單一定義":"",rows:[row("有效滲透壓",fx(e,0),"mOsm/kg"),...(o?[row("總滲透壓",fx(o,0),"mOsm/kg")]:[]),row("校正 Na（1.6）",fx(v.na+1.6*Math.max(v.bg-100,0)/100,0),"mmol/L")],m}},
+ "DKA：血糖 ≥200 或已知糖尿病；β-HB ≥3 或尿酮 ≥2+；pH <7.3 或 HCO₃⁻ <18。HHS：血糖 ≥600；有效滲透壓 >300 或總滲透壓 >320；β-HB <3；pH ≥7.3 且 HCO₃⁻ ≥15","Umpierrez 2024 Diabetes Care 47:1257",v=>has(v.bh)||has(v.ku)?null:"β-hydroxybutyrate 或尿酮");
+
+Q("phenytoin","gen","Phenytoin 濃度校正","低白蛋白、腎衰竭","dilantin 癲癇 藥物濃度",[I("pt1",num("Phenytoin 總濃度","µg/mL",.1,100)),"alb",I("rf",sel("腎功能",[["0.2","CrCl ≥10 mL/min"],["0.1","CrCl <10 mL/min 或透析"]]))],v=>{const x=t9(v.pt1/(+v.rf*v.alb+.1));const R=v.rf==="0.1";return {c:R?"na":x>20?"warn":x<10?"mod":"ok",v:fx(x,1),u:"µg/mL",t:R?"腎功能很差時這個推估不可靠，優先驗游離濃度":x<10?"低於一般治療範圍 10–20":x<=20?"在一般治療範圍 10–20":"高於一般治療範圍 10–20",rows:[],m:["能直接驗游離濃度最準（一般 1–2 µg/mL）。併用 valproate 時不能用這個公式。以臨床症狀為準，不要只照數字調藥。"]}},
+ "校正濃度 = 測得濃度 ÷（0.2 × albumin + 0.1）；CrCl <10 或透析改用 0.1 × albumin + 0.1","Sheiner–Tozer 公式");
+
+Q("body","gen","理想體重與調整體重","BMI、BSA，調藥用哪個體重","ibw adjbw bsa bmi 體重 肥胖",["sex","ht","wt"],v=>{const b=t9(v.wt/(v.ht/100)**2),i=ibwD(v.sex==="F",v.ht);return {c:"na",v:fx(i,1),u:"kg（理想體重）",t:"Devine 公式",rows:[row("調整體重",v.wt>i?fx(i+.4*(v.wt-i),1):"不需要",v.wt>i?"kg":""),row("實際／理想",fx(100*v.wt/i,0),"%"),row("BMI",fx(b,1),"kg/m²",b<18.5?"過輕":b<24?"正常":b<27?"過重":"肥胖"),row("BSA（DuBois）",fx(bsaD(v.ht,v.wt),2),"m²")],m:["實際體重超過理想體重約 20–30% 時，部分藥物改用調整體重；要看各藥仿單。水腫或透析病人用乾體重。",...(v.ht<152.4?["身高低於 152.4 cm：公式往下外推，誤差較大。"]:[])]}},
+ "理想體重 = 男 50、女 45.5 + 2.3 ×（身高吋 − 60）；調整體重 = 理想 + 0.4 ×（實際 − 理想）","Devine 1974；台灣 BMI 切點（國民健康署）");
+
+const CW=(k,n,o)=>I(k,sel(n,o.map((x,i)=>[String(i),x?`${i} ${x}`:String(i)])));
+Q("ciwa","gen","CIWA-Ar 酒精戒斷評分","10 項加總","alcohol withdrawal 酒精戒斷 戒酒 譫妄",[
+ CW("a1","噁心嘔吐",["沒有","輕微噁心","","","間歇噁心、乾嘔","","","持續噁心、頻繁嘔吐"]),CW("a2","手抖",["沒有","看不到但摸得到","","","中度，手伸直時","","","嚴重，手不伸直也抖"]),CW("a3","陣發冒汗",["沒有","手心微濕","","","額頭明顯出汗","","","全身濕透"]),CW("a4","焦慮",["沒有","輕微","","","中度或戒備","","","急性恐慌"]),CW("a5","躁動",["正常","稍多活動","","","坐立不安","","","來回走動、翻動"]),
+ CW("a6","觸覺異常（癢、刺、灼熱、麻）",["沒有","很輕","輕","中度","中重度幻覺","重度幻覺","極重度幻覺","持續幻覺"]),CW("a7","聽覺異常",["沒有","很輕","輕","中度","中重度幻覺","重度幻覺","極重度幻覺","持續幻覺"]),CW("a8","視覺異常",["沒有","很輕","輕","中度","中重度幻覺","重度幻覺","極重度幻覺","持續幻覺"]),CW("a9","頭痛、頭脹",["沒有","很輕","輕","中度","中重度","重度","很重","極重"]),CW("a10","定向力",["清楚，會連續加法","不會連續加法或日期不確定","日期差 ≤2 天","日期差 >2 天","地點或人物錯誤"])],v=>{const s=[1,2,3,4,5,6,7,8,9,10].reduce((x,i)=>x+ +v["a"+i],0),i=s<10?0:s<=18?1:2;
+ return {c:["ok","mod","warn"][i],v:s,u:"/ 67 分",t:["輕度（<10）","中度（10–18）","重度（≥19）"][i],rows:[],m:["病人要能對話、近期有飲酒才能用。它不能用來診斷；低血糖、敗血症、肝腦病變也會得分。",...(+v.a6>3||+v.a7>3||+v.a8>3||+v.a10>1?["有幻覺或定向力差：要評估戒斷譫妄。"]:[]),...(i?["曾有戒斷抽搐或譫妄、高齡、重病者要提高警覺；用藥依院內流程。"]:[])]}},
+ "前 9 項各 0–7、定向力 0–4，滿分 67；分級用 ASAM 2020","Sullivan 1989 Br J Addict 84:1353；ASAM 2020 J Addict Med 14(3S):1");
+
+Q("cci","gen","Charlson 共病指數","含年齡校正","comorbidity 共病 預後",["age",...[["c1","心肌梗塞"],["c2","心衰竭"],["c3","周邊血管疾病"],["c4","腦血管疾病（沒有偏癱）"],["c5","失智"],["c6","慢性肺病"],["c7","結締組織疾病"],["c8","消化性潰瘍"],["c9","偏癱（2）"],["c10","中重度腎臟病（2）"],["c11","白血病（2）"],["c12","淋巴瘤（2）"],["c13","AIDS（6）"]].map(([k,n])=>I(k,chk(n))),I("cd1",sel("糖尿病",[["0","沒有"],["1","沒有器官損傷"],["2","有器官損傷"]],"0")),I("cl1",sel("肝病",[["0","沒有"],["1","輕度"],["3","中重度"]],"0")),I("ct",sel("實體癌",[["0","沒有"],["2","沒有轉移"],["6","轉移"]],"0"))],v=>{const s=on(v,"c1","c2","c3","c4","c5","c6","c7","c8")+2*on(v,"c9","c10","c11","c12")+6*on(v,"c13")+ +v.cd1+ +v.cl1+ +v.ct,a=v.age<50?0:Math.min(Math.floor((v.age-40)/10),4),z=s+a,p=100*.983**Math.exp(.9*z);
+ return {c:"na",v:z,u:"分（年齡校正）",t:`共病 ${s}＋年齡 ${a}`,rows:[row("原始公式 10 年存活",p<1?"<1":fx(p,0),"%","1980 年代資料，現在多半低估")],m:["個別病人只當參考，要配合衰弱程度和病人目標。"]}},
+ "原始權重 1、2、3、6；50 歲起每 10 歲加 1（本頁最多 4）；10 年存活 = 0.983^exp(0.9 × 分數)","Charlson 1987 J Chronic Dis 40:373；1994 J Clin Epidemiol 47:1245");
+
+// ===== 執行：raw 是畫面上的字串 → {miss}|{bad}|結果 =====
+const fieldsOf=q=>q.fs||(q.fs=q.in.map(x=>typeof x==="string"?{k:x,...MF[x]}:{k:x.k,...(MF[x.k]||{}),...x}));
+function runQ(q,raw){
+  const v={},miss=[],bad=[];
+  for(const f of fieldsOf(q)){
+    let r=raw[f.k];if(typeof r==="string")r=r.trim();
+    if(r===undefined||r===null||r===""){if(f.def!==undefined)r=f.def;else if(f.d!==undefined)r=f.d}
+    if(r===undefined||r===null||r===""){if(!f.opt&&f.t!=="chk")miss.push(f.n);continue}
+    if(f.t==="num"){const x=Number(String(r).replace(/(\d),(?=\d{3}(?!\d))/g,"$1"));if(!isFinite(x)||x<f.lo||x>f.hi)bad.push(`${f.n}（可用範圍 ${f.lo}–${f.hi}${f.u?" "+f.u:""}）`);else v[f.k]=x}
+    else if(f.t==="date"){if(isNaN(Date.parse(r)))bad.push(f.n);else v[f.k]=r}
+    else if(f.t==="sel"){if(f.o.some(o=>o[0]===r))v[f.k]=r;else bad.push(f.n)}
+    else v[f.k]=r;
+  }
+  if(bad.length)return {bad};
+  if(miss.length)return {miss};
+  const e=q.need&&q.need(v);if(e)return {miss:[e]};
+  const o=q.f(v);
+  if(/NaN|undefined|Infinity|—/.test([o.v,o.t,...o.rows.map(r=>r.v)].join("|")))return {bad:["數值組合算不出合理結果，請檢查單位"]};
+  return o;
+}
+
+return {MQ,MG,MF,runQ,fieldsOf};
+})();
+// ---------- 其他計算機：畫面 ----------
+// 與上方檢驗欄同名的欄位（XC.F 內、F 也有的 k）直接讀寫上方那一格；其他共用欄存 XS[k]；專屬欄存 XS["id.k"]
+const XU=(()=>{
+  let cur=null,cat="",S={},SRC={},pins=[];
+  const {MQ,MG,MF,runQ,fieldsOf}=XC,FK=new Set(F.map(f=>f.k));
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const key=(q,k)=>MF[k]?k:q.id+"."+k;
+  const get=(q,f)=>{
+    if(FK.has(f.k)){const x=$("f-"+f.k).value;return f.k==="plt"&&x!==""&&$("u-plt").value==="10"&&!isNaN(x)?String(Math.round(x*1e4)/1e3):x}
+    const r=S[key(q,f.k)];return r===undefined?"":r};
+  const clampG=g=>Math.min(Math.max(g,.5),250);
+  // eGFR 沒填時，用上方的 Cr、年齡、性別算
+  const autoG=()=>{const c=val("cr"),a=val("age"),s=$("f-sex").value;return c!==null&&c>0&&a!==null&&a>=18&&s&&c>=.1&&c<=30&&a<=110?clampG(egfrCalc(c,a,s)):null};
+  const rawOf=q=>{const r={};for(const f of fieldsOf(q)){r[f.k]=get(q,f);if(f.k==="egfr"&&r.egfr===""){const g=autoG();if(g!==null)r.egfr=String(g)}}
+    // finerenone 的「下降超過 30%」確認綁定當時的 eGFR；腎功能一變就要重選
+    if(q.id==="finer"&&r.dr!==""&&S["finer.dr@"]!==r.egfr)r.dr=S["finer.dr"]="";return r};
+  const set=(q,f,x)=>{
+    if(FK.has(f.k)){const e=$("f-"+f.k);if(f.k==="plt")$("u-plt").value="1";e.value=x;$("box-"+f.k).classList.remove("filled");$("src-"+f.k).textContent="";$("src-"+f.k).classList.remove("got")}
+    else{S[key(q,f.k)]=x;delete SRC[f.k];if(q.id==="finer"&&f.k==="dr")S["finer.dr@"]=(g=>S.egfr||(g===null?"":String(g)))(autoG())}
+    touched(f.k,x);
+    calc()};
+  // 算一項，並補上跨欄提醒：手填 eGFR 與 Cr 推算差很多、血和尿不同天、自動推算的前提
+  const ev=q=>{const raw=rawOf(q),fs=fieldsOf(q),rj=fs.filter(f=>REJ[f.k]),o=runQ(q,raw);
+    if(rj.length)return {rej:1,miss:rj.map(f=>`${f.n}（貼上的最新結果沒有帶入，請確認後重新填寫）`)};
+    const odd=k=>$("f-"+k).value.trim()!==""&&(val(k)===null||val(k)<0);
+    if(q.id==="pcracr"&&odd("uacr"))return {miss:["上方的 UACR（內容看不懂或不合理，請更正；有直接檢驗結果就先不用 UPCR 推估）"]};
+    if(q.id==="pcracr"&&REJ.uacr)return {rej:1,miss:["UACR（貼上的直接檢驗結果還沒確認，先不用 UPCR 推估）"]};
+    if(fs.some(f=>f.k==="egfr")&&(odd("cr")||odd("age")||(val("age")!==null&&(val("age")<=0||val("age")>110))||(val("cr")!==null&&(val("cr")<.1||val("cr")>30))))return {miss:["上方的 Creatinine 或年齡（內容看不懂或超出範圍，請更正）"]};
+    if(o.miss||o.bad)return o;const g=autoG();
+    if(fs.some(f=>f.k==="egfr")&&g!==null){const mine=String(S.egfr??"").trim()===""?null:Number(S.egfr);
+      if(mine===null)o.m.push(`eGFR ${g.toFixed(1)} 由上方 Cr 推算；Cr 還在變動、AKI 或透析中不能用。`);
+      else if(Math.abs(mine-g)/g>.15||((q.id==="cyc"||q.id==="finer")&&runQ(q,{...raw,egfr:String(g)}).v!==o.v)){if((q.id==="cyc"||q.id==="finer")&&!(q.id==="finer"&&o.v==="暫停"))return {miss:[`確認 eGFR：手填 ${mine} 和上方 Cr 推算的 ${g.toFixed(1)} 不一致，請更正其中一個（若手填的是 cystatin C 等其他算法，請先清空上方 Cr）`]};o.c="warn";o.t=`手填 eGFR ${mine} 和上方 Cr 推算的 ${g.toFixed(1)} 不一致，請先確認；${o.t}`}}
+    const d=k=>fs.filter(f=>raw[f.k]!==""&&PD[f.k]>0&&URK.has(f.k)===k).map(f=>PD[f.k]),A=d(true),B=d(false);
+    if(A.length&&B.length&&A.some(x=>B.some(y=>x!==y))){if(o.c==="ok")o.c="mod";o.m.unshift("貼上的血和尿不是同一天，這項要用同時採的檢體。")}
+    return o};
+  const resCard=(q,o,pin)=>{
+    let h=`<div class="card ${o.c}"><h3>${esc(q.n)}</h3><div class="v">${esc(o.v)} <small>${esc(o.u)}</small></div><div class="i"><b>${esc(o.t)}</b></div>`;
+    if(o.rows.length)h+=`<table class="xrows">${o.rows.map(r=>`<tr><td>${esc(r.l)}${r.s?`<small>${esc(r.s)}</small>`:""}</td><td>${esc(r.v)} ${esc(r.u)}</td></tr>`).join("")}</table>`;
+    if(o.grid)h+=`<table class="xgrid"><tr>${o.grid.h.map(x=>`<th>${esc(x)}</th>`).join("")}</tr>${o.grid.r.map((r,i)=>`<tr>${r.map((x,j)=>`<td class="${o.grid.k&&j?"k"+o.grid.k[i][j-1]+(o.grid.at[0]===i&&o.grid.at[1]===j-1?" at":""):""}">${esc(x)}</td>`).join("")}</tr>`).join("")}</table>`;
+    if(o.m.length)h+=`<ul class="xmsg">${o.m.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+    return h+`<div class="ft">公式：${esc(q.how)}<br>出處：${esc(q.ref)}</div>${pin||""}</div>`};
+  const line=(q,o)=>o.miss||o.bad?`${q.n}: 資料不足或超出範圍，沒有結果`:`${q.n}: ${o.v}${o.u?" "+o.u:""}${o.t?`（${o.t}）`:""}${o.c==="warn"&&o.m.length?`；注意：${o.m[0]}`:""}`;
+  const byId=id=>MQ.find(q=>q.id===id);
+  const pinned=()=>pins.map(byId).map(q=>[q,ev(q)]);
+  function list(){
+    const w=$("xq").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    $("xcat").innerHTML=[["","全部"],...MG].map(([k,n])=>`<button type="button" data-c="${k}" class="${!w.length&&cat===k?"on":""}">${n} <small>${k?MQ.filter(q=>q.g===k).length:MQ.length}</small></button>`).join("");
+    const L=w.length?MQ.filter(q=>{const t=(q.n+" "+q.d+" "+q.kw+" "+q.id).toLowerCase().replace(/₂/g,"2").replace(/₄/g,"4");return w.every(x=>t.includes(x))}):MQ.filter(q=>!cat||q.g===cat);
+    $("xlist").innerHTML=L.map(q=>`<button type="button" data-q="${q.id}" class="${cur&&cur.id===q.id?"on":""}">${esc(q.n)}<small>${esc(q.d)}</small></button>`).join("")||`<p class="msg">找不到符合的計算機。</p>`}
+  function open(id){
+    cur=byId(id);const q=cur,fs=fieldsOf(q),a=fs.filter(f=>f.t!=="chk"),b=fs.filter(f=>f.t==="chk");
+    $("xpanel").innerHTML=`<div class="xp" id="xp"><h3>${esc(q.n)}</h3><p class="xd">${esc(q.d)}</p><div class="grid">${a.map(f=>{
+      const lab=`<label for="x-${f.k}">${esc(f.n)} <small>${esc(f.u||"")}${f.opt?"（選填）":""}</small></label>`;
+      const inp=f.t==="sel"?`<select id="x-${f.k}">${f.d===undefined?'<option value="">—</option>':""}${f.o.map(o=>`<option value="${o[0]}">${esc(o[1])}</option>`).join("")}</select>`:f.t==="date"?`<input id="x-${f.k}" type="date">`:`<input id="x-${f.k}" inputmode="${f.lo<0?"text":"decimal"}" autocomplete="off"${f.def!==undefined?` placeholder="${f.def}"`:""}>`;
+      return `<div class="f" id="xb-${f.k}">${lab}${inp}<div class="src" id="xs-${f.k}"></div></div>`}).join("")}</div>${b.length?`<div class="xck">${b.map(f=>`<label><input type="checkbox" id="x-${f.k}"><span>${esc(f.n)}</span></label>`).join("")}</div>`:""}<div id="xres" aria-live="polite"></div><div class="bar"><button type="button" class="ghost" id="xclr">清除這一項（共用檢驗值保留）</button><button type="button" class="ghost" id="xclose">關閉</button></div></div>`;
+    fs.forEach(f=>{const e=$("x-"+f.k);e.addEventListener(f.t==="num"?"input":"change",()=>set(q,f,f.t==="chk"?(e.checked?"1":""):e.value))});
+    $("xclr").onclick=()=>{fs.forEach(f=>{if(!MF[f.k])delete S[key(q,f.k)]});calc()};
+    $("xclose").onclick=()=>{cur=null;$("xpanel").innerHTML="";list()};
+    list();sync();$("xp").scrollIntoView({block:"start",behavior:"smooth"})}
+  function sync(){
+    if(!cur)return;const q=cur,fs=fieldsOf(q),o=ev(q),bad=o.bad||[];
+    fs.forEach(f=>{const e=$("x-"+f.k),x=get(q,f);
+      if(f.t==="chk"){e.checked=x==="1";return}
+      const w=x===""&&f.t==="sel"&&f.d!==undefined?f.d:x;if(e!==document.activeElement||f.t==="sel"||(x===""&&e.value!==""))if(e.value!==w)e.value=w;
+      $("xb-"+f.k).classList.toggle("bad",bad.some(z=>z===f.n||z.startsWith(f.n+"（")));
+      const g=f.k==="egfr"&&x===""?autoG():null;
+      $("xs-"+f.k).textContent=g!==null?`沒填時用 ${g.toFixed(1)}（由上方 Cr 算出）`:SRC[f.k]&&MF[f.k]&&!FK.has(f.k)?SRC[f.k]:FK.has(f.k)?"與上方檢驗值連動":f.def!==undefined?`沒填時用 ${f.def}`:""});
+    const p=pins.includes(q.id);
+    const nh=o.bad?`<div class="card warn"><div class="i"><b class="warn-t">請檢查數值或單位</b>：${esc(o.bad.join("、"))}</div></div>`:o.miss?`<div class="card na"><div class="i" style="color:var(--faint)">還缺：${esc(o.miss.join("、"))}${o.rej?`<div class="bar"><button type="button" class="ghost" onclick="skipRej()">沒帶入的那幾項不用，照其他數值計算</button></div>`:""}</div></div>`:resCard(q,o,`<div class="bar"><button type="button" class="${p?"":"ghost"}" id="xpin">${p?"已放進摘要與列印（按一下取消）":"放進摘要與列印"}</button></div>`);
+    if(nh!==$("xres")._h){$("xres").innerHTML=nh;$("xres")._h=nh}   // 沒變就不重畫，否則欄位失焦時按鈕會被換掉、那一下按不到
+    if($("xpin"))$("xpin").onclick=()=>{pins=p?pins.filter(x=>x!==q.id):[...pins,q.id];calc()}}
+  function init(){
+    $("xq").addEventListener("input",list);
+    $("xcat").addEventListener("click",e=>{const b=e.target.closest("button");if(b){cat=b.dataset.c;$("xq").value="";list()}});
+    $("xlist").addEventListener("click",e=>{const b=e.target.closest("button");if(b)open(b.dataset.q)});
+    list()}
+  return {init,sync,open,esc,
+    lines:()=>pinned().map(([q,o])=>line(q,o)),
+    print:()=>{const L=pinned().filter(([,o])=>!o.miss&&!o.bad);return L.length?`<h4>其他計算機</h4><div class="res">${L.map(([q,o])=>`<div>${resCard(q,o)}<p style="font-size:11px;color:var(--sub);padding:2px 6px">輸入：${esc(fieldsOf(q).map(f=>{const x=rawOf(q)[f.k];if(x===""||x===undefined)return f.t==="sel"&&f.d?`${f.n} ${f.o.find(z=>z[0]===f.d)[1]}（預設）`:f.def!==undefined&&f.t!=="chk"?`${f.n} ${f.def}（預設）`:"";return f.t==="chk"?(x==="1"?f.n:""):f.t==="sel"?`${f.n} ${(f.o.find(z=>z[0]===x)||["",""])[1]}`:`${f.n} ${f.k==="uacr"&&cenU()?cenU():f.k==="egfr"?Math.round(x*10)/10:x}${f.u?" "+f.u:""}`}).filter(Boolean).join("・"))}</p></div>`).join("")}</div>`:""},
+    clear:()=>{S={};SRC={};pins=[]},
+    // 貼上解析：共用欄位（上方沒有的）存進來；超出合理範圍就不收
+    take:(k,x,src)=>{const f=MF[k];if(!f||FK.has(k)||!(x>=f.lo&&x<=f.hi))return false;S[k]=String(x);SRC[k]=src;return true},
+    drop:k=>{delete S[k];delete SRC[k]},
+    dropParsed:()=>{for(const k in SRC){delete S[k];delete SRC[k]}}}
+})();
+buildUI();calc();XU.init();
 </script>
 </body></html>
